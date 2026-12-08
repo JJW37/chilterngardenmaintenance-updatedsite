@@ -106,7 +106,7 @@
       if (progressBar && index >= 0) progressBar.style.width = (((index + 1) / chapters.length) * 100) + '%';
       if (progressTitle) {
         var link = chapterLinks.filter(function (item) { return item.getAttribute('data-service-chapter-link') === chapterKey; })[0];
-        progressTitle.textContent = link ? link.textContent.trim() : 'Service studio';
+        progressTitle.textContent = link ? link.textContent.trim() : 'Garden Services';
       }
     }
 

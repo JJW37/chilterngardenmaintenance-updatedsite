@@ -199,11 +199,12 @@
         var readTime = Math.max(3, Math.round(wordCount / 200 * 8));
         var level = readingLevel(a.slug);
         var levelClass = level.toLowerCase().replace(' ', '-');
+        var levelLabel = {'Easy read':'Quick Guide','Intermediate read':'Detailed Guide','Hard read':'In-depth Guide'}[level] || level;
         card.innerHTML =
           '<div class="article-card-popular__meta">' +
             '<span class="article-card-popular__tag">' + a.category + '</span>' +
             '<span class="article-card-popular__read">' + readTime + ' min read</span>' +
-            '<span class="article-card-popular__level article-card-popular__level--' + levelClass + '">' + level + '</span>' +
+            '<span class="article-card-popular__level article-card-popular__level--' + levelClass + '">' + levelLabel + '</span>' +
           '</div>' +
           '<h3>' + a.title + '</h3>' +
           '<p>' + truncate(a.intro, 12) + '</p>' +

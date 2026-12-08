@@ -29,8 +29,8 @@
 
   var modeLabels = {
     calculator: 'Interactive garden diagnostic',
-    service: 'Service studio',
-    quote: 'Project enquiry studio',
+    service: 'Garden Services',
+    quote: 'Project enquiry',
     plant: 'Chiltern plant library',
     guide: 'Practical garden guide',
     knowledge: 'Garden knowledge',
