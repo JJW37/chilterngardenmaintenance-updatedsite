@@ -64,9 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (secondaryName) secondaryName.textContent = "Management";
     }
     brand.querySelectorAll(".brand-logo").forEach(function (logo) {
-      var logoUrl = new URL(logo.getAttribute("src") || "/images/cgm-logo-square.png", window.location.href);
-      logoUrl.pathname = logoUrl.pathname.replace(/[^/]+$/, "chiltern-garden-management-mark.svg");
-      logo.src = logoUrl.href;
+      // Use the original CGM emblem, identical to the client login page.
+      logo.src = siteBasePath + "/images/cgm-logo-square.png";
       logo.alt = "Chiltern Garden Management logo";
     });
   });
