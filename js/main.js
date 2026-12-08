@@ -20,6 +20,19 @@
   document.head.appendChild(script);
 })();
 
+// Shared Stage I mobile accessibility layer, including legacy article/town pages.
+(function loadMobileAccessibility() {
+  var parts = window.location.pathname.split('/');
+  if (parts.some(function (part) { return part === 'portal' || part === 'login' || part === 'cgm-client-portal-dev'; })) return;
+  if (document.querySelector('link[data-cgm-mobile-accessibility]')) return;
+  var base = window.location.hostname.toLowerCase() === 'jjw37.github.io' ? '/chilterngardenmaintenance-updatedsite' : '';
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = base + '/css/mobile-accessibility.css?v=20261208-stage1';
+  link.setAttribute('data-cgm-mobile-accessibility','');
+  document.head.appendChild(link);
+})();
+
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 

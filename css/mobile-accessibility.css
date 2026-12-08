@@ -1,0 +1,140 @@
+/* CGM Stage I — public mobile usability.
+   Keep desktop, private portal, calculator logic and form submission unchanged.
+   No display override except the existing visible hero contact buttons. */
+@media screen and (max-width: 768px) {
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) {
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .editorial-lede,.page-header-lede,.section-lede,.editorial-feature__text p,
+    .editorial-intro p:not(.editorial-meta),.editorial-row__intro,
+    .tip-card.editorial-row .editorial-row__intro,.article-card-popular p,
+    .problem-diagnosis__result-value,.svc-selector__intro,.svc-selector__panel-blurb,
+    .article-body p,.article-body li,.article-content p,.article-content li,
+    .footer-desc,.footer-link
+  ) {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .editorial-kicker,.editorial-meta,.editorial-feature__caption,.photo-interlude__kicker,
+    .photo-interlude__caption,.proof-strip__label,.swipe-row__hint,
+    .problem-diagnosis__result-kicker,.problem-diagnosis__result-label,
+    .problem-diagnosis__option-num,.service-card-mobile__sub,
+    .article-card-popular__meta,.article-card-popular__tag,.article-card-popular__level,
+    .editorial-row__meta,.editorial-row__pill,.editorial-row__tag,
+    .tip-card.editorial-row .editorial-row__pill,.tip-card.editorial-row .editorial-row__tag,
+    .article-meta-bar__pill,.article-meta-bar__item,.article-meta-bar__date,
+    .plant-cat-chip__count,.tip-category-nav__label,.loc-filter-chip__count,
+    .diagnosis-resource small,.diagnosis-resource em,.estimator-route-card__tag,
+    .seasonal-calendar-card__tag,.knowledge-chapter-rail a span,.estimator-chapter-rail a span,
+    .brand-title span,.footer-bottom
+  ) {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .hero .hero-actions,.page-header .hero-actions
+  ) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    align-items: stretch;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .hero .hero-actions > a.btn,.page-header .hero-actions > a.btn
+  ):not([hidden]) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 155px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    text-align: center;
+    white-space: normal;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .hero .hero-actions > a.btn-whatsapp,.page-header .hero-actions > a.btn-whatsapp
+  ):not([hidden]) {
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #176b45 !important;
+    border: 1px solid #d4e6d9 !important;
+    color: #fff !important;
+    pointer-events: auto;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .hero .hero-actions > a.btn-whatsapp,.page-header .hero-actions > a.btn-whatsapp
+  ) svg { width: 20px; height: 20px; flex: 0 0 20px; }
+  /* Increase actual touch areas; do not reveal hidden buttons or inputs. */
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    main .btn,.mobile-menu-toggle,.mobile-menu a,.mobile-gk-toggle,
+    .bottom-action-bar__btn,.cookie-banner__actions button,.cookie-banner__actions a,
+    .problem-diagnosis-accordion__summary,.problem-diagnosis__option,
+    .svc-selector__option,.svc-selector__next-step,.plant-cat-chip,.plant-cat-chips__toggle,
+    .loc-filter-chip,.tip-category-nav__btn,.toc-toggle,.tip-expand-btn,
+    .loc-cta__whatsapp,.service-card-mobile,.swipe-row__item,.card-link,
+    .content-command-bar__button,.services-icon-button,.estimator-command-bar__actions button,
+    .estimator-library__filters button,.knowledge-chapter-rail a,.estimator-chapter-rail a,
+    .content-chapter-rail a,.services-chapter-rail a,.about-chapter-rail a,
+    .compare-drawer__btn,.compare-modal__close,.town-card__compare,
+    .location-search__submit,.location-search__clear,.coverage-atlas__ctrl-btn
+  ):not([hidden]) {
+    min-height: 44px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .mobile-menu-toggle,.tip-category-nav__btn,.compare-modal__close,
+    .location-search__submit,.location-search__clear,.coverage-atlas__ctrl-btn
+  ) { min-width: 44px !important; }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .content-chapter-rail a,.services-chapter-rail a,.knowledge-chapter-rail a,
+    .estimator-chapter-rail a,.about-chapter-rail a,.card-link
+  ) { align-items: center; }
+  /* Labels stay on top of the images, with contrast and readable size. */
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) .ba-slider__label {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    padding: 6px 10px !important;
+    background: #102019;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.85);
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) .ba-slider__label--after {
+    background: #e2c88c;
+    color: #102019;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) .ba-slider__handle-knob {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) .ba-slider__hint {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  /* Keep existing card links and normal scrolling; allow longer copy to wrap. */
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .article-card-popular,.tip-card.editorial-row
+  ) { min-width: 0; }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .article-card-popular__meta,.editorial-row__tags,.editorial-row__meta
+  ) { flex-wrap: wrap; gap: 6px; }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    .article-card-popular h3,.editorial-row__title
+  ) { font-size: 17px !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    #tipSearch,#plantSearch,#locSearchInput
+  ) { font-size: 16px !important; min-height: 44px; }
+  html body:not(:is(.portal-page,.login-page,.admin-login-page,.admin-dashboard-page)) :is(
+    a,button,input,select,textarea,[tabindex="0"]
+  ):focus-visible { outline: 2px solid #b89243; outline-offset: 3px; }
+}
