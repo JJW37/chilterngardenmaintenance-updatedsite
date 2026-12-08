@@ -40,3 +40,37 @@ body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail,
 }
 @media (prefers-reduced-motion:reduce) { body :is(.services-command-bar__progress,.content-command-bar__progress,.about-command-bar__progress,.portfolio-showroom .command-bar__progress,.estimator-command-bar__line,.knowledge-command-bar__line) i { transition:none !important; } }
 @media print { body :is(.services-command-bar, .content-command-bar, .estimator-command-bar, .knowledge-command-bar, .about-command-bar, .portfolio-showroom .command-bar), body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) { display:none !important; } }
+
+/* Keep section navigation in the viewport, below the actual site header.
+   Preserve the initial location of chapter rails (above or below the hero). */
+body.cgm-sticky-section-page:not(.portfolio-showroom--locked):not(.portfolio-showroom--lightbox) {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+body.cgm-sticky-section-page > .header { position:sticky !important; top:0 !important; }
+body.cgm-sticky-section-page #main-content {
+  overflow-x:clip !important;
+  overflow-y:visible !important;
+}
+body.cgm-sticky-section-page :is(.services-command-bar,.content-command-bar,.estimator-command-bar,.knowledge-command-bar,.about-command-bar,.portfolio-showroom .command-bar) {
+  position:sticky !important;
+  top:var(--cgm-sticky-header,64px) !important;
+  z-index:90 !important;
+}
+body.cgm-sticky-section-page :is(.services-chapter-rail,.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail,.about-chapter-rail,.portfolio-showroom .chapter-rail) {
+  position:sticky !important;
+  top:calc(var(--cgm-sticky-header,64px) + var(--cgm-sticky-bar,64px)) !important;
+  z-index:89 !important;
+}
+body.cgm-sticky-section-page .cgm-section-navigation {
+  position:sticky !important; top:var(--cgm-sticky-header,64px) !important; z-index:90 !important;
+}
+body.cgm-sticky-section-page .cgm-section-navigation :is(.content-command-bar,.content-chapter-rail) {
+  position:relative !important; top:auto !important; z-index:auto !important;
+}
+body.cgm-sticky-section-page .cgm-sticky-anchor {
+  scroll-margin-top:calc(var(--cgm-sticky-header,64px) + var(--cgm-sticky-bar,64px) + var(--cgm-sticky-rail,48px) + 12px) !important;
+}
+@media print {
+  body.cgm-sticky-section-page .cgm-section-navigation { display:none !important; }
+}

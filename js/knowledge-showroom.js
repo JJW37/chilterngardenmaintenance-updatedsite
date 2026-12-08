@@ -34,7 +34,7 @@
       var target = document.getElementById(id);
       if (!target) return;
       var siteHeader = document.querySelector('.header');
-      var headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+      var headerHeight = Number(document.body.dataset.cgmStickyOffset) || (siteHeader ? siteHeader.offsetHeight : 0);
       window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - headerHeight - 6, behavior: 'smooth' });
       target.setAttribute('tabindex', '-1');
       window.setTimeout(function () { target.focus({ preventScroll: true }); }, 520);
