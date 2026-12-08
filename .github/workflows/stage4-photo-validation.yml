@@ -2,10 +2,10 @@ name: Validate Stage IV photo comparisons
 on:
   push:
     branches: [stage4-photo-comparisons]
-    paths: ['CGM-stage4-photo-assets.zip', 'Gardenrenovationbefore.*', 'Gardenandlawnrenovationafter.*', 'Hedgecutbefore.*', 'Hedgecutafter.*', 'Pressurewashbefore.*', 'pressurewashafter.*', 'Deckingbefore.*', 'Deckingafter.*', 'lawn-before.*', 'lawn-after.*', 'hedge-before.*', 'hedge-after.*', 'patio-before.*', 'patio-after.*', 'deck-before.*', 'deck-after.*']
+    paths: ['.github/workflows/stage4-photo-validation.yml', 'images/project/stage4-comparisons/**', 'manifest.json']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   validate:
     if: github.ref == 'refs/heads/stage4-photo-comparisons'
@@ -13,99 +13,31 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Prepare the original photographs or verify the ZIP
+      - name: Verify extracted asset package
         shell: bash
         run: |
           python3 -m venv /tmp/cgm-photo-env
           /tmp/cgm-photo-env/bin/pip install Pillow==11.3.0
           /tmp/cgm-photo-env/bin/python - <<'PY'
           from pathlib import Path
-          import hashlib, json, zipfile, shutil
-          from PIL import Image, ImageOps
-          root=Path('.')
-          package=root/'CGM-stage4-photo-assets.zip'
+          import json,hashlib
+          from PIL import Image
           prefix=Path('images/project/stage4-comparisons')
-          mapping={
-           'lawn-restoration-before':('gardenrenovationbefore','lawn-before'),
-           'lawn-restoration-after':('gardenandlawnrenovationafter','lawn-after'),
-           'hedge-cutting-before':('hedgecutbefore','hedge-before'),
-           'hedge-cutting-after':('hedgecutafter','hedge-after'),
-           'patio-pressure-washing-before':('pressurewashbefore','patio-before'),
-           'patio-pressure-washing-after':('pressurewashafter','patio-after'),
-           'deck-cleaning-before':('deckingbefore','deck-before'),
-           'deck-cleaning-after':('deckingafter','deck-after'),
-          }
-          exts={'.webp','.png','.jpg','.jpeg'}
-          if package.exists():
-              assert hashlib.sha256(package.read_bytes()).hexdigest()=='766aa62caaca5d8c67873e2992209fd187bca5468c5f91597afcb173a363c7f7','ZIP checksum mismatch'
-              expected=set()
-              for stem in mapping:
-                  expected.update([str(prefix/'originals'/f'{stem}.webp'),str(prefix/f'{stem}-480w.webp'),str(prefix/f'{stem}-{"720" if stem=="lawn-restoration-before" else "960"}w.webp')])
-              with zipfile.ZipFile(package) as z:
-                  assert set(z.namelist())==expected|{'manifest.json'}
-                  manifest=json.loads(z.read('manifest.json'))
-                  assert set(manifest)==expected
-                  for name in sorted(expected):
-                      raw=z.read(name)
-                      assert len(raw)==manifest[name]['bytes']
-                      assert hashlib.sha256(raw).hexdigest()==manifest[name]['sha256']
-                      assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
-                      p=Path(name);p.parent.mkdir(parents=True,exist_ok=True)
-                      assert not p.exists()
-                      p.write_bytes(raw)
-              sources=[package]
-          else:
-              candidates=[p for p in root.iterdir() if p.is_file() and p.suffix.lower() in exts]
-              pairs={}
-              for stem,aliases in mapping.items():
-                  matches=[p for p in candidates if p.stem.lower() in aliases]
-                  assert len(matches)==1,f'Upload exactly one photo for {stem}; found {matches}'
-                  pairs[stem]=matches[0]
-              assert len(set(pairs.values()))==8
-              sources=list(pairs.values())
-              for stem,src in pairs.items():
-                  with Image.open(src) as raw:
-                      raw.load()
-                      im=ImageOps.exif_transpose(raw).convert('RGB')
-                  w,h=im.size
-                  assert min(w,h)>=300,(src,im.size)
-                  # Preserve the supplied original bytes, including its original file format.
-                  dest=prefix/'originals'/(stem+src.suffix.lower())
-                  dest.parent.mkdir(parents=True,exist_ok=True)
-                  assert not dest.exists()
-                  shutil.copyfile(src,dest)
-                  assert hashlib.sha256(src.read_bytes()).digest()==hashlib.sha256(dest.read_bytes()).digest()
-                  if stem=='lawn-restoration-before':
-                      # Remove black screenshot letterboxing without changing the garden.
-                      small=im.convert('L').resize((64,h))
-                      rows=[y for y in range(h) if max(small.crop((0,y,64,y+1)).getdata())>28]
-                      assert rows,src
-                      if rows[-1]-rows[0]+1<h*.85:
-                          im=im.crop((0,rows[0],w,rows[-1]+1))
-                  if stem=='hedge-cutting-before' and im.height>im.width:
-                      crop_h=round(im.width*.75)
-                      top=round((im.height-crop_h)*.50)
-                      im=im.crop((0,top,im.width,top+crop_h))
-                  # Same aspect ratios as the reviewed component markup; crop, never stretch.
-                  ratio=1600/739 if stem.startswith('lawn-restoration') else 4/3
-                  w,h=im.size
-                  if w/h>ratio:
-                      nw=round(h*ratio);left=(w-nw)//2;im=im.crop((left,0,left+nw,h))
-                  elif w/h<ratio:
-                      nh=round(w/ratio);top=(h-nh)//2;im=im.crop((0,top,w,top+nh))
-                  for width in (480,720 if stem=='lawn-restoration-before' else 960):
-                      height=round(width/ratio)
-                      out=prefix/f'{stem}-{width}w.webp'
-                      assert not out.exists()
-                      im.resize((width,height),Image.Resampling.LANCZOS).save(out,'WEBP',quality=82,method=6)
-                      with Image.open(out) as check:
-                          check.load()
-                          assert check.size==(width,height)
-                  print(f'Prepared {stem}: {src.name}, {im.size}')
-          Path('/tmp/cgm-stage4-upload-paths.txt').write_text('\n'.join(str(p) for p in sources)+'\n')
-          assert len(list((prefix/'originals').glob('*')))==8
-          assert len(list(prefix.glob('*.webp')))==16
-          print('Verified 8 original images and 16 responsive WebP variants.')
+          stems=[f'{name}-{state}' for name in ('lawn-restoration','hedge-cutting','patio-pressure-washing','deck-cleaning') for state in ('before','after')]
+          expected=set()
+          for stem in stems:
+              expected.update([str(prefix/'originals'/f'{stem}.webp'),str(prefix/f'{stem}-480w.webp'),str(prefix/f'{stem}-{"720" if stem=="lawn-restoration-before" else "960"}w.webp')])
+          manifest=json.loads(Path('manifest.json').read_text())
+          assert set(manifest)==expected
+          for name in sorted(expected):
+              raw=Path(name).read_bytes()
+              assert len(raw)==manifest[name]['bytes'],name
+              assert hashlib.sha256(raw).hexdigest()==manifest[name]['sha256'],name
+              with Image.open(name) as im:
+                  im.load()
+                  assert im.format=='WEBP' and list(im.size)==manifest[name]['size'],name
+          assert {str(p) for p in prefix.rglob('*.webp')}==expected
+          print('All 24 extracted photographs match manifest and decode correctly.')
           PY
           node --check js/stage4-comparisons.js
       - name: Install browser tooling
@@ -163,13 +95,3 @@ jobs:
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           node /tmp/cgm-browser/check.cjs
-      - name: Commit only validated photos on the isolated branch
-        shell: bash
-        run: |
-          git add images/project/stage4-comparisons/
-          while IFS= read -r file; do git rm -- "$file"; done < /tmp/cgm-stage4-upload-paths.txt
-          git diff --cached --check
-          git config user.name 'CGM photo comparison validation'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Stage IV: add verified original and responsive project photographs"
-          git push origin HEAD:stage4-photo-comparisons
