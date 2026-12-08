@@ -73,16 +73,26 @@ jobs:
                   const dims=await f.evaluate(e=>({width:e.clientWidth,height:e.clientHeight,images:[...e.querySelectorAll('img')].map(i=>({loaded:i.naturalWidth>0,src:i.currentSrc})),over:e.getBoundingClientRect().right>innerWidth+1}));
                   assert.ok(dims.width>0&&dims.height>0&&!dims.over,path+JSON.stringify(dims));
                   assert.ok(dims.images.every(x=>x.loaded&&x.src.includes('/stage4-comparisons/')));
+                  console.log('Testing',width,path||'homepage',i,await input.getAttribute('aria-label'));
                   await input.focus();
                   await input.press('Home');
                   assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'0%');
                   await input.press('End');
                   assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'100%');
-                  const box=await f.boundingBox();
-                  const x=box.x+box.width*.5,y=box.y+box.height*.5;
-                  if(width===390) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
-                  assert.ok(Math.abs(Number(await input.inputValue())-50)<=8,path+' pointer interaction');
-                  if(width!==390){await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(box.x+box.width*.75,y,{steps:8});await page.mouse.up();assert.ok(Number(await input.inputValue())>=65);}
+                  // Focus/keyboard and lazy loading can shift layout. Centre the frame,
+                  // then use locator actionability rather than a stale viewport coordinate.
+                  await f.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+                  const originalURL=page.url();
+                  if(width===390) await input.tap({timeout:10000}); else await input.click({timeout:10000});
+                  assert.equal(page.url(),originalURL,path+' unexpected navigation');
+                  assert.ok(Math.abs(Number(await input.inputValue({timeout:5000}))-50)<=8,path+' pointer interaction');
+                  if(width!==390){
+                    const box=await f.boundingBox();
+                    const x=box.x+box.width*.5,y=box.y+box.height*.5;
+                    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(box.x+box.width*.75,y,{steps:8});await page.mouse.up();
+                    assert.ok(Number(await input.inputValue({timeout:5000}))>=65,path+' drag interaction');
+                  }
+                  assert.equal(page.url(),originalURL,path+' unexpected navigation after interaction');
                   checked++;
                 }
                 if(!path)assert.equal(await page.locator('#baSlider').count(),1,'Existing hedge slider preserved');
