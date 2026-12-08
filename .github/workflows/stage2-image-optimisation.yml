@@ -1,0 +1,124 @@
+name: Stage II bulk public image optimisation
+on:
+  push:
+    branches: [stage2-bulk-image-optimisation]
+    paths: ['.github/workflows/stage2-image-optimisation.yml']
+permissions:
+  contents: write
+jobs:
+  optimise:
+    if: github.ref == 'refs/heads/stage2-bulk-image-optimisation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install image encoder
+        run: python3 -m pip install --user Pillow==11.3.0
+      - name: Generate and validate responsive variants and public markup
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re, subprocess
+          from PIL import Image
+          root = Path('.')
+          public_dirs = {'about','assessment','booking','calculators','contact','garden-passport','guides','locations','plants','portfolio','products','services','tips'}
+          public_names = {p.name for folder in public_dirs for p in Path(folder).glob('*.html')}
+          public_names |= {'index.html','cookies.html','privacy.html','terms.html'}
+          pages = sorted({p for folder in public_dirs for p in Path(folder).rglob('*.html')} | {p for p in root.glob('*.html') if p.name in public_names})
+          assert all(not set(p.parts) & {'portal','login','cgm-client-portal-dev'} for p in pages)
+          assert len(pages) >= 650, len(pages)
+          variants = {}
+          assets = sorted(Path('images-ppt').glob('*.webp'))
+          assert len(assets) == 130, len(assets)
+          total_original = 0
+          total_small = 0
+          for src in assets:
+              total_original += src.stat().st_size
+              with Image.open(src) as im:
+                  im.load()
+                  if getattr(im, 'n_frames', 1) != 1 or im.getexif().get(274, 1) != 1:
+                      total_small += src.stat().st_size
+                      continue
+                  w,h = im.size
+                  candidates = []
+                  for width in (480,800):
+                      if width >= w or src.stat().st_size < 35000:
+                          continue
+                      size = (width, max(1, round(h*width/w)))
+                      dest = Path('images-ppt/responsive') / f'{src.stem}-{width}w.webp'
+                      dest.parent.mkdir(exist_ok=True)
+                      kwargs = {'quality':82,'method':6}
+                      if im.info.get('icc_profile'): kwargs['icc_profile'] = im.info['icc_profile']
+                      im.resize(size,Image.Resampling.LANCZOS).save(dest,format='WEBP',**kwargs)
+                      with Image.open(dest) as check:
+                          check.load()
+                          assert check.size == size
+                      if dest.stat().st_size >= src.stat().st_size * .90:
+                          dest.unlink()
+                          continue
+                      candidates.append((width,dest.name,dest.stat().st_size))
+                  if candidates:
+                      variants[src.name] = (w,candidates)
+                      total_small += min(x[2] for x in candidates)
+                  else:
+                      total_small += src.stat().st_size
+          tag_re = re.compile(r'<img\b[^>]*>',re.I)
+          logo_re = re.compile(r'\bsrc="([^"]*/images/)cgm-logo-square\.png"')
+          photo_re = re.compile(r'\bsrc="([^"]*/images-ppt/)([a-f0-9]+\.webp)"')
+          counts = {'pages':0,'logo_tags':0,'plant_tags':0}
+          changed_pages = []
+          for p in pages:
+              old = p.read_bytes().decode('utf-8')
+              added = []
+              def modify(match):
+                  tag = match.group()
+                  if re.search(r'\bsrcset\s*=',tag,re.I): return tag
+                  a = logo_re.search(tag)
+                  attrs = ''
+                  if a and re.search(r'\bclass="[^"]*\bbrand-logo\b[^"]*"',tag):
+                      attrs = f' srcset="{a[1]}cgm-logo-nav.png 120w" sizes="48px"'
+                      counts['logo_tags'] += 1
+                  else:
+                      a = photo_re.search(tag)
+                      if a and a[2] in variants:
+                          original_width, candidates = variants[a[2]]
+                          paths = [f'{a[1]}responsive/{name} {width}w' for width,name,_ in candidates]
+                          paths.append(f'{a[1]}{a[2]} {original_width}w')
+                          card = bool(re.search(r'\bwidth="400"',tag))
+                          sizes = '(max-width: 480px) calc(100vw - 48px), (max-width: 800px) 45vw, 400px' if card else '(max-width: 800px) calc(100vw - 104px), 560px'
+                          attrs = ' srcset="' + ', '.join(paths) + '" sizes="' + sizes + '"'
+                          counts['plant_tags'] += 1
+                  if not attrs: return tag
+                  added.append(attrs)
+                  return tag[:-1]+attrs+'>'
+              new = tag_re.sub(modify,old)
+              if new == old: continue
+              restored = new
+              for a in set(added): restored = restored.replace(a,'')
+              # An identical existing srcset must not be stripped by verification.
+              # If present, instead compare per-image tag substitutions exactly.
+              if restored != old:
+                  old_tags = list(tag_re.finditer(old)); new_tags = list(tag_re.finditer(new))
+                  assert len(old_tags) == len(new_tags)
+                  for x,y in zip(old_tags,new_tags):
+                      if x.group()!=y.group():
+                          assert any(y.group()==x.group()[:-1]+a+'>' for a in added),p
+                  assert tag_re.sub('',old)==tag_re.sub('',new),p
+              p.write_bytes(new.encode('utf-8'))
+              counts['pages'] += 1
+              changed_pages.append(str(p))
+          assert counts['logo_tags'] >= 400, counts
+          assert counts['plant_tags'] >= 200, counts
+          report = {'counts':counts,'source_plant_assets':len(assets),'responsive_plant_assets':len(variants),'source_bytes':total_original,'smallest_variant_bytes':total_small,'new_variant_count':sum(len(v[1]) for v in variants.values())}
+          print(json.dumps(report,indent=2))
+          with open('/tmp/cgm-stage2-report.json','w') as f: json.dump(report,f)
+          PY
+          git diff --check
+          git add -- '*.html' 'images-ppt/responsive/*.webp'
+          git diff --cached --stat
+          git diff --cached --name-only | python3 -c 'import sys; from pathlib import Path; paths=[Path(x.strip()) for x in sys.stdin if x.strip()]; assert paths and all(p.suffix==".html" or str(p).startswith("images-ppt/responsive/") for p in paths); assert not any(set(p.parts)&{"portal","login","cgm-client-portal-dev"} or p.name=="login.html" for p in paths)'
+          git config user.name 'CGM image optimisation'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Stage II: optimise article, plant and legacy page image loading" -m "$(cat /tmp/cgm-stage2-report.json)"
+          git push origin HEAD:stage2-bulk-image-optimisation
