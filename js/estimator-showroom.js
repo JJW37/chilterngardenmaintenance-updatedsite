@@ -170,7 +170,7 @@
     function scrollToSection(id) {
       var target = document.getElementById(id);
       if (!target) return;
-      var offset = (document.querySelector('.header') || {}).offsetHeight || 0;
+      var offset = Number(document.body.dataset.cgmStickyOffset) || (document.querySelector('.header') || {}).offsetHeight || 0;
       window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset - 6, behavior: 'smooth' });
       target.setAttribute('tabindex', '-1');
       window.setTimeout(function () { target.focus({ preventScroll: true }); }, 520);

@@ -23,7 +23,7 @@
     function scrollToTarget(id) {
       var target = document.getElementById(id);
       if (!target) return;
-      var headerOffset = (header ? header.offsetHeight : 0) + 120;
+      var headerOffset = Number(document.body.dataset.cgmStickyOffset) || (header ? header.offsetHeight : 0) + 120;
       var top = window.scrollY + target.getBoundingClientRect().top - headerOffset;
       window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
     }
