@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://www.chilterngardenmaintenance.com/login/">
   <link rel="stylesheet" href="/css/styles.css?v=20260808p1">
   <link rel="stylesheet" href="/css/portal.css?v=20260808p1">
+  <link rel="stylesheet" href="/css/household-header.css?v=20261208-login1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
@@ -26,7 +27,7 @@
 </style>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="header">
+<header class="header cgm-household-header">
   <div class="container">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/">
@@ -52,6 +53,21 @@
       </div>
     </nav>
   </div>
+  <nav id="mobileMenu" class="mobile-menu" hidden aria-label="Mobile navigation">
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/services/" class="">Services</a><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/" class="">Portfolio</a>
+      <div class="mobile-gk-section">
+        <button class="mobile-gk-toggle" type="button" aria-expanded="false" aria-controls="mobileGK">Garden Knowledge <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mobile-gk-chevron"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mobile-gk-items" id="mobileGK" hidden><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/tips/" class="">Gardening Knowledge</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/plants/" class="">Chiltern Plant Library</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/calculators/" class="">Garden Tools &amp; Planners</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/guides/" class="">Garden Guides</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/garden-passport/" class="">Garden Passport</a></div>
+      </div>
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/locations/" class="">Locations</a><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/about/maintenance.html" class="">The CGM Method</a>
+      <a href="/login/" data-client-login-link>Client Login</a>
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/booking/" class="">Get a Quote</a>
+      <a href="https://wa.me/447467657459" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
 </header>
 
 <main id="main-content" class="portal-shell">
@@ -186,6 +202,42 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 
-<script src="/js/main.js?v=20260727a"></script>
+<script>
+(function () {
+  var toggle = document.getElementById('mobileMenuToggle');
+  var menu = document.getElementById('mobileMenu');
+  var knowledge = menu.querySelector('.mobile-gk-toggle');
+  var items = document.getElementById('mobileGK');
+  function setOpen(open) {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    toggle.querySelector('span').textContent = open ? '×' : '☰';
+    if (!open && knowledge && items) {
+      items.hidden = true;
+      knowledge.setAttribute('aria-expanded', 'false');
+      knowledge.classList.remove('gk-open');
+    }
+  }
+  toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+  if (knowledge && items) knowledge.addEventListener('click', function () {
+    items.hidden = !items.hidden;
+    knowledge.setAttribute('aria-expanded', String(!items.hidden));
+    knowledge.classList.toggle('gk-open', !items.hidden);
+  });
+  menu.addEventListener('click', function (event) {
+    if (event.target.closest('a[href]')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener('click', function (event) {
+    if (!menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1100 && !menu.hidden) setOpen(false);
+  });
+})();
+</script>
 </body>
 </html>
