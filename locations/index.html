@@ -32,6 +32,75 @@
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/content-studio.css?v=20260810a">
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/section-navigation.css?v=20261208a">
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/mobile-accessibility.css?v=20261208-stage1" data-cgm-mobile-accessibility>
+  <style>
+    /* Locations summary only: readable, always-visible yearly calendar. */
+    #townDataGrid .town-data-card--calendar-table {
+      grid-column: 1 / -1;
+      min-width: 0;
+      background: #f7f8f4 !important;
+      border: 1px solid #d2ddd3 !important;
+    }
+    #townDataGrid .town-data-card--calendar-table > .town-data-card__label {
+      color: #234b36 !important;
+      font-size: .82rem !important;
+    }
+    #townDataGrid .town-calendar-table-wrap {
+      min-width: 0;
+      margin-top: .6rem;
+      border: 1px solid #cbd8ce;
+      border-radius: 6px;
+      background: #fff;
+    }
+    #townDataGrid .town-calendar-table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background: #fff;
+      color: #24392e !important;
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+    #townDataGrid .town-calendar-table th,
+    #townDataGrid .town-calendar-table td {
+      padding: .7rem .75rem;
+      border-bottom: 1px solid #d2ddd3;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+      vertical-align: top;
+    }
+    #townDataGrid .town-calendar-table thead th {
+      background: #234b36 !important;
+      color: #fff !important;
+      font-size: .76rem;
+      letter-spacing: .03em;
+    }
+    #townDataGrid .town-calendar-table thead th:first-child { width: 17%; }
+    #townDataGrid .town-calendar-table thead th:nth-child(2) { width: 43%; }
+    #townDataGrid .town-calendar-table tbody th {
+      background: #315941 !important;
+      color: #fff !important;
+      font-weight: 700;
+    }
+    #townDataGrid .town-calendar-table tbody td {
+      background: #fff !important;
+      color: #24392e !important;
+    }
+    #townDataGrid .town-calendar-table tbody tr:nth-child(even) td {
+      background: #eef3ed !important;
+    }
+    #townDataGrid .town-calendar-table tbody tr:last-child > * { border-bottom: 0; }
+    @media (max-width: 600px) {
+      #townDataGrid .town-data-card--calendar-table { padding: .55rem !important; }
+      #townDataGrid .town-calendar-table { font-size: .8125rem; line-height: 1.45; }
+      #townDataGrid .town-calendar-table th,
+      #townDataGrid .town-calendar-table td { padding: .5rem .35rem; }
+      #townDataGrid .town-calendar-table thead th { font-size: .7rem; }
+      #townDataGrid .town-calendar-table thead th:first-child { width: 26%; }
+      #townDataGrid .town-calendar-table thead th:nth-child(2) { width: 36%; }
+    }
+  </style>
 </head>
 <body class="locations-page">
 
@@ -2051,44 +2120,9 @@
         '<p class="town-data-card__sub">' + (town.soil_type || 'Data coming soon') + '</p>' +
         '</div>';
 
-      // 4. Seasonal calendar strip (data-driven from town.calendar)
-      var months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+      // 4. Full yearly calendar for the selected town.
       var monthFull = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       var calData = town.calendar || [];
-      var tagToCat = { 'frost': 'frost', 'sow-plant': 'sow', 'flowering': 'flower', 'prune': 'prune' };
-      var cats = ['frost', 'sow', 'flower', 'prune'];
-      var calHtml = months.map(function(letter, i) {
-        var entry = calData[i] || { t: [], h: '' };
-        var activeCats = {};
-        (entry.t || []).forEach(function(tag) {
-          if (tagToCat[tag]) activeCats[tagToCat[tag]] = true;
-        });
-        var barsHtml = cats.map(function(cat) {
-          var active = activeCats[cat] ? ' is-active' : '';
-          return '<span class="cal-cell__bar cal-cell__bar--' + cat + active + '"></span>';
-        }).join('');
-        var titleAttr = monthFull[i] + (entry.h ? (': ' + entry.h) : '');
-        // escape any double quotes in the headline for use in title attribute
-        titleAttr = titleAttr.replace(/"/g, '&quot;');
-        return '<div class="cal-cell cal-cell--data" title="' + titleAttr + '">' +
-               '<span class="cal-cell__month">' + letter + '</span>' +
-               '<span class="cal-cell__bars">' + barsHtml + '</span>' +
-               '</div>';
-      }).join('');
-      cardsHtml += '<div class="town-data-card town-data-card--widget">' +
-        '<span class="town-data-card__label">Seasonal calendar</span>' +
-        '<div class="cal-strip">' + calHtml + '</div>' +
-        '<div class="cal-legend">' +
-        '<span class="cal-legend__item"><span class="cal-dot cal-dot--frost"></span> Frost</span>' +
-        '<span class="cal-legend__item"><span class="cal-dot cal-dot--sow"></span> Sow/Plant</span>' +
-        '<span class="cal-legend__item"><span class="cal-dot cal-dot--flower"></span> Flowering</span>' +
-        '<span class="cal-legend__item"><span class="cal-dot cal-dot--prune"></span> Prune</span>' +
-        '</div>' +
-        '</div>';
-
-      // Keep a complete, keyboard-readable yearly table alongside the visual
-      // calendar. It uses the very same town.calendar data as the town page,
-      // so a selection can never leave the summary panel without monthly data.
       var calendarRows = monthFull.map(function(month, i) {
         var entry = calData[i] || { t: [], h: 'Seasonal guidance coming soon.' };
         var activities = (entry.t || []).map(function(tag) {
@@ -2108,13 +2142,10 @@
       }).join('');
       cardsHtml += '<div class="town-data-card town-data-card--calendar-table">' +
         '<span class="town-data-card__label">Month-by-month garden work</span>' +
-        '<details class="town-calendar-details">' +
-          '<summary>View the full 12-month calendar for ' + town.name + '</summary>' +
-          '<div class="town-calendar-table-wrap"><table class="town-calendar-table">' +
-            '<thead><tr><th scope="col">Month</th><th scope="col">Seasonal activity</th><th scope="col">Local focus</th></tr></thead>' +
-            '<tbody>' + calendarRows + '</tbody>' +
-          '</table></div>' +
-        '</details>' +
+        '<div class="town-calendar-table-wrap"><table class="town-calendar-table" aria-label="12-month garden calendar for ' + town.name + '">' +
+          '<thead><tr><th scope="col">Month</th><th scope="col">Seasonal activity</th><th scope="col">Local focus</th></tr></thead>' +
+          '<tbody>' + calendarRows + '</tbody>' +
+        '</table></div>' +
         '</div>';
 
       // 5. Text data cards
