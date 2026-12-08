@@ -15,7 +15,7 @@
   document.head.appendChild(style);
 
   var script = document.createElement('script');
-  script.src = '/chilterngardenmaintenance-updatedsite/js/premium-experience.js?v=20260810-knowledgefix';
+  script.src = '/chilterngardenmaintenance-updatedsite/js/premium-experience.js?v=20261208-stage3';
   script.defer = true;
   document.head.appendChild(script);
 })();
