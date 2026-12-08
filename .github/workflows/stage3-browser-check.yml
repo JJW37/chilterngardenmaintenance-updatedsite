@@ -55,7 +55,7 @@ jobs:
                 results.push({path,width,barHeight:r.barHeight,railHeight:r.railHeight,links:r.linkCount});
               }
               await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/tips/add-wildlife-value-to-formal-garden.html',{waitUntil:'domcontentloaded'});
-              assert.equal(await page.locator('.article-meta-bar__pill').first().textContent(),'Quick Guide');
+              assert.equal(await page.locator('.article-meta-bar__pill--easy').first().textContent(),'Quick Guide');
               await page.close();
             }
             console.log(JSON.stringify({passed:results.length,results},null,2));await browser.close();
