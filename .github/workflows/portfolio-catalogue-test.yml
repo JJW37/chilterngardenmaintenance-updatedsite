@@ -1,0 +1,124 @@
+name: Validate portfolio catalogue
+on:
+  push:
+    branches: [portfolio-stage4b-catalogue]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check repeatable catalogue build and preserved links
+        run: |
+          node scripts/build-portfolio.cjs
+          git diff --exit-code
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          data=json.loads(Path('data/portfolio-projects.json').read_text())
+          projects=data['projects']
+          assert len(projects)==5
+          landing=Path('portfolio/index.html').read_text()
+          old=subprocess.check_output(['git','show','e976783f22f39bf74ad99199413fbd2cc0a3f419:portfolio/index.html'],text=True)
+          assert landing[landing.index('id="portfolio-transformations"'):landing.index('<section class="pe-section pe-wrap pe-managed"')]==old[old.index('id="portfolio-transformations"'):old.index('<section class="pe-section pe-wrap pe-managed"')]
+          assert landing[landing.index('<footer'):]==old[old.index('<footer'):]
+          assert len(re.findall(r'data-pe-project=',landing))==5
+          assert 'data-pe-filter="planters"' not in landing
+          assert 'data-pe-filter="managed-gardens"' not in landing
+          for p in projects:
+              path=Path('portfolio/'+p['id']+'.html')
+              h=path.read_text()
+              assert len(re.findall(r'data-cgm-comparison(?:\s|>)',h))==len(p['pairs'])
+              assert h.count('data-pe-photo data-pe-caption')==2*len(p['pairs'])
+              assert 'https://jjw37.github.io/chilterngardenmaintenance-updatedsite/'+str(path) in h
+              assert '<loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/'+str(path)+'</loc>' in Path('sitemap.xml').read_text()
+              for image in [p['cover']]+[i for pair in p['pairs'] for i in (pair['before'],pair['after'])]:
+                  assert Path(image['src']).is_file(),image
+                  for src in image.get('srcset','').split(','):
+                      if src: assert Path(src.strip().split(' ')[0]).is_file(),src
+              for src in re.findall(r'(?:src|href)="/chilterngardenmaintenance-updatedsite/([^"?#]*)',h):
+                  assert Path(src).exists(),(path,src)
+          assert len(list(Path('images/project/premium-oxfordshire-garden-uplift').glob('view-*.jpg')))==45
+          print('5 static projects, all image paths, sitemap and originals verified.')
+          PY
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise filters, all galleries and comparisons
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat >/tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const prefix='http://localhost:8765/chilterngardenmaintenance-updatedsite/portfolio/';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390,isMobile:width===390,deviceScaleFactor:1});
+              await page.route('**/*',r=>r.request().url().startsWith('http://localhost:8765/')?r.continue():r.abort());
+              await page.goto(prefix,{waitUntil:'domcontentloaded'});
+              const cards=page.locator('[data-pe-project]');
+              assert.equal(await cards.count(),5);
+              for(const [key,n] of [['decking',1],['lawns',1],['renovation',2],['hedges',2],['clearance',1],['pressure-washing',1],['all',5]]){
+                const b=page.locator('[data-pe-filter="'+key+'"]');
+                await b.click();
+                assert.equal(await b.getAttribute('aria-pressed'),'true');
+                assert.equal(await page.locator('[data-pe-project]:visible').count(),n,key);
+                assert.equal(await page.locator('[data-pe-count]').textContent(),n+' '+(n===1?'project':'projects'));
+              }
+              const urls=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));
+              assert.equal(await page.locator('[data-cgm-comparison]').count(),4);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'landing overflow');
+              for(const url of urls){
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                const frames=page.locator('[data-cgm-comparison]');
+                const count=await frames.count();
+                assert.equal(count,url.includes('oxfordshire')?6:1);
+                await page.locator('.portfolio-editorial img:not([data-pe-image])').evaluateAll(async images=>{for(const i of images){i.loading='eager';await i.decode();}});
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'project overflow '+url);
+                for(let i=0;i<count;i++){
+                  const frame=frames.nth(i),input=frame.locator('input[type=range]');
+                  await input.focus();await input.press('Home');
+                  assert.equal(await frame.evaluate(e=>e.style.getPropertyValue('--split')),'0%');
+                  await input.press('End');
+                  assert.equal(await frame.evaluate(e=>e.style.getPropertyValue('--split')),'100%');
+                  await frame.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+                  if(width===390)await input.tap();else await input.click();
+                  assert.ok(Math.abs(Number(await input.inputValue())-50)<=8,'pointer midpoint');
+                }
+                const opener=page.locator('[data-pe-open]');
+                await opener.click();
+                const dialog=page.locator('[data-pe-dialog]');
+                assert.ok(await dialog.isVisible());
+                assert.equal(await page.locator('[data-pe-position]').textContent(),'2 / '+count*2);
+                await page.locator('[data-pe-image]').evaluate(i=>i.decode());
+                await page.locator('[data-pe-prev]').click();
+                assert.equal(await page.locator('[data-pe-position]').textContent(),'1 / '+count*2);
+                await page.keyboard.press('ArrowRight');
+                assert.equal(await page.locator('[data-pe-position]').textContent(),'2 / '+count*2);
+                await page.keyboard.press('Escape');
+                assert.ok(!(await dialog.isVisible()));
+                assert.ok(await opener.evaluate(e=>document.activeElement===e),'focus not returned');
+                await page.locator('[data-pe-photo]').first().click();
+                assert.equal(await page.locator('[data-pe-position]').textContent(),'1 / '+count*2);
+                await page.locator('[data-pe-close]').click();
+                console.log(width,url,count,'comparisons, gallery passed');
+              }
+              await page.close();
+            }
+            const nojs=await browser.newPage({javaScriptEnabled:false});
+            await nojs.goto(prefix);
+            assert.equal(await nojs.locator('[data-pe-project]:visible').count(),5);
+            assert.equal(await nojs.locator('[data-pe-filters]:visible').count(),0);
+            await browser.close();
+            console.log('Desktop, mobile and no-JavaScript tests passed.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
