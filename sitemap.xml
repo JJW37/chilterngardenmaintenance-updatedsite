@@ -2370,4 +2370,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/decking-replacement-project.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/lawn-restoration-project.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/patio-pressure-washing-project.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/hedge-cutting-project.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

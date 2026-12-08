@@ -1,0 +1,324 @@
+{
+  "categories": [
+    [
+      "renovation",
+      "Garden renovation"
+    ],
+    [
+      "lawns",
+      "Lawns"
+    ],
+    [
+      "decking",
+      "Decking"
+    ],
+    [
+      "pressure-washing",
+      "Pressure washing"
+    ],
+    [
+      "hedges",
+      "Hedges"
+    ],
+    [
+      "clearance",
+      "Clearance"
+    ],
+    [
+      "planters",
+      "Planters"
+    ],
+    [
+      "managed-gardens",
+      "Managed gardens"
+    ],
+    [
+      "fencing",
+      "Fencing"
+    ]
+  ],
+  "projects": [
+    {
+      "id": "premium-oxfordshire-garden-uplift",
+      "title": "Oxfordshire garden uplift",
+      "label": "Garden renovation",
+      "categories": [
+        "renovation",
+        "hedges"
+      ],
+      "location": "Oxfordshire",
+      "featured": true,
+      "order": 0,
+      "summary": "Borders, hedges and garden entrance.",
+      "featureTitle": "Thoughtful garden renovation.",
+      "featureDescription": "A closer look at the renewal of an established garden, from its arrival courtyard to the borders, hedges and practical details.",
+      "service": "services/soft-landscaping.html",
+      "cover": {
+        "src": "images/project/premium-oxfordshire-garden-uplift/view-04-after.jpg",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Arrival courtyard after the Oxfordshire garden uplift"
+      },
+      "pairs": [
+        {
+          "title": "Arrival courtyard",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-04-before.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Arrival courtyard before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-04-after.jpg",
+            "width": 1600,
+            "height": 1200,
+            "alt": "Arrival courtyard after the Oxfordshire garden uplift"
+          }
+        },
+        {
+          "title": "Driveway border",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-03-before.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Driveway border before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-03-after.jpg",
+            "width": 1600,
+            "height": 1200,
+            "alt": "Driveway border after the Oxfordshire garden uplift"
+          }
+        },
+        {
+          "title": "Garden entrance",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-09-before.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Garden entrance before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-09-after.jpg",
+            "width": 1600,
+            "height": 1200,
+            "alt": "Garden entrance after the Oxfordshire garden uplift"
+          }
+        },
+        {
+          "title": "Planting beside the house",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-10-before.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Planting beside the house before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-10-after.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Planting beside the house after the Oxfordshire garden uplift"
+          }
+        },
+        {
+          "title": "Hedge shaping",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-12-before.jpg",
+            "width": 738,
+            "height": 556,
+            "alt": "Hedge shaping before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-12-after.jpg",
+            "width": 738,
+            "height": 556,
+            "alt": "Hedge shaping after the Oxfordshire garden uplift"
+          }
+        },
+        {
+          "title": "Timber compost enclosure",
+          "description": "",
+          "before": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-13-before.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Timber compost enclosure before the Oxfordshire garden uplift"
+          },
+          "after": {
+            "src": "images/project/premium-oxfordshire-garden-uplift/view-13-after-2.jpg",
+            "width": 738,
+            "height": 554,
+            "alt": "Timber compost enclosure after the Oxfordshire garden uplift"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decking-replacement-project",
+      "title": "Decking replacement",
+      "label": "Decking replacement",
+      "categories": [
+        "decking"
+      ],
+      "location": null,
+      "completed": null,
+      "order": 1,
+      "summary": "Old timber decking replaced with a new deck, creating a refreshed outdoor seating area.",
+      "service": "services/decking-replacement.html",
+      "cover": {
+        "src": "images/project/stage4-comparisons/deck-cleaning-after-960w.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "New timber decking following replacement",
+        "srcset": "images/project/stage4-comparisons/deck-cleaning-after-480w.webp 480w, images/project/stage4-comparisons/deck-cleaning-after-960w.webp 960w"
+      },
+      "pairs": [
+        {
+          "title": "Decking replacement",
+          "description": "Old timber decking replaced with a new deck, creating a refreshed outdoor seating area.",
+          "before": {
+            "src": "images/project/stage4-comparisons/deck-cleaning-before-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "Old weathered timber decking before replacement",
+            "srcset": "images/project/stage4-comparisons/deck-cleaning-before-480w.webp 480w, images/project/stage4-comparisons/deck-cleaning-before-960w.webp 960w"
+          },
+          "after": {
+            "src": "images/project/stage4-comparisons/deck-cleaning-after-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "New timber decking following replacement",
+            "srcset": "images/project/stage4-comparisons/deck-cleaning-after-480w.webp 480w, images/project/stage4-comparisons/deck-cleaning-after-960w.webp 960w"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lawn-restoration-project",
+      "title": "Lawn restoration",
+      "label": "Lawn restoration",
+      "categories": [
+        "lawns",
+        "renovation"
+      ],
+      "location": null,
+      "completed": null,
+      "order": 2,
+      "summary": "A tired lawn and overgrown borders returned to a more open, ordered garden.",
+      "service": "services/lawn-recovery.html",
+      "cover": {
+        "src": "images/project/stage4-comparisons/lawn-restoration-after-960w.webp",
+        "width": 960,
+        "height": 443,
+        "alt": "Restored lawn with defined mulched borders and stepping stones",
+        "srcset": "images/project/stage4-comparisons/lawn-restoration-after-480w.webp 480w, images/project/stage4-comparisons/lawn-restoration-after-960w.webp 960w"
+      },
+      "pairs": [
+        {
+          "title": "Lawn and garden restoration",
+          "description": "A tired lawn and overgrown borders returned to a more open, ordered garden.",
+          "before": {
+            "src": "images/project/stage4-comparisons/lawn-restoration-before-720w.webp",
+            "width": 720,
+            "height": 333,
+            "alt": "Patchy lawn and overgrown borders before garden restoration",
+            "srcset": "images/project/stage4-comparisons/lawn-restoration-before-480w.webp 480w, images/project/stage4-comparisons/lawn-restoration-before-720w.webp 720w"
+          },
+          "after": {
+            "src": "images/project/stage4-comparisons/lawn-restoration-after-960w.webp",
+            "width": 960,
+            "height": 443,
+            "alt": "Restored lawn with defined mulched borders and stepping stones",
+            "srcset": "images/project/stage4-comparisons/lawn-restoration-after-480w.webp 480w, images/project/stage4-comparisons/lawn-restoration-after-960w.webp 960w"
+          }
+        }
+      ]
+    },
+    {
+      "id": "patio-pressure-washing-project",
+      "title": "Patio cleaning",
+      "label": "Pressure washing",
+      "categories": [
+        "pressure-washing"
+      ],
+      "location": null,
+      "completed": null,
+      "order": 3,
+      "summary": "Surface dirt removed from stone paving, revealing the natural tones of the slabs.",
+      "service": "services/pressure-washing.html",
+      "cover": {
+        "src": "images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Cleaned stone patio after pressure washing",
+        "srcset": "images/project/stage4-comparisons/patio-pressure-washing-after-480w.webp 480w, images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp 960w"
+      },
+      "pairs": [
+        {
+          "title": "Patio pressure washing",
+          "description": "Surface dirt removed from stone paving, revealing the natural tones of the slabs.",
+          "before": {
+            "src": "images/project/stage4-comparisons/patio-pressure-washing-before-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "Stone patio with surface staining before cleaning",
+            "srcset": "images/project/stage4-comparisons/patio-pressure-washing-before-480w.webp 480w, images/project/stage4-comparisons/patio-pressure-washing-before-960w.webp 960w"
+          },
+          "after": {
+            "src": "images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "Cleaned stone patio after pressure washing",
+            "srcset": "images/project/stage4-comparisons/patio-pressure-washing-after-480w.webp 480w, images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp 960w"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hedge-cutting-project",
+      "title": "Hedge cutting",
+      "label": "Hedge cutting",
+      "categories": [
+        "hedges",
+        "clearance"
+      ],
+      "location": null,
+      "completed": null,
+      "order": 4,
+      "summary": "A projecting hedge cut back to restore a clearer boundary and usable garden space.",
+      "service": "services/hedge-cutting.html",
+      "cover": {
+        "src": "images/project/stage4-comparisons/hedge-cutting-after-960w.webp",
+        "width": 960,
+        "height": 720,
+        "alt": "Hedge cut back to a more defined boundary",
+        "srcset": "images/project/stage4-comparisons/hedge-cutting-after-480w.webp 480w, images/project/stage4-comparisons/hedge-cutting-after-960w.webp 960w"
+      },
+      "pairs": [
+        {
+          "title": "Hedge cutting and clearance",
+          "description": "A projecting hedge cut back to restore a clearer boundary and usable garden space.",
+          "before": {
+            "src": "images/project/stage4-comparisons/hedge-cutting-before-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "Overgrown hedge branches extending into the lawn",
+            "srcset": "images/project/stage4-comparisons/hedge-cutting-before-480w.webp 480w, images/project/stage4-comparisons/hedge-cutting-before-960w.webp 960w"
+          },
+          "after": {
+            "src": "images/project/stage4-comparisons/hedge-cutting-after-960w.webp",
+            "width": 960,
+            "height": 720,
+            "alt": "Hedge cut back to a more defined boundary",
+            "srcset": "images/project/stage4-comparisons/hedge-cutting-after-480w.webp 480w, images/project/stage4-comparisons/hedge-cutting-after-960w.webp 960w"
+          }
+        }
+      ]
+    }
+  ]
+}
