@@ -26,6 +26,8 @@
   <!-- Google Analytics 4, stub loaded from analytics.js, full library loaded after cookie consent -->
   <script src="/chilterngardenmaintenance-updatedsite/js/analytics.js?v=20260713a"></script>
   
+  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/content-studio.css?v=20260810a">
+  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/section-navigation.css?v=20261208a">
 </head>
 <body>
 
@@ -43,7 +45,7 @@
         </a>
         <div class="nav-links" aria-label="Site links">
           <a href="/chilterngardenmaintenance-updatedsite/services/" class="">Services</a>
-          <a href="/chilterngardenmaintenance-updatedsite/portfolio/" class="">Portfolio</a>
+          <a href="/chilterngardenmaintenance-updatedsite/portfolio/">Portfolio</a>
           <div class="nav-dropdown">
             <button class="nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Garden Knowledge <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="nav-dropdown-menu"><a href="/chilterngardenmaintenance-updatedsite/tips/" class="">Gardening Knowledge</a>
@@ -53,7 +55,7 @@
 <a href="/chilterngardenmaintenance-updatedsite/garden-passport/" class="">Garden Passport</a></div>
           </div>
           <a href="/chilterngardenmaintenance-updatedsite/locations/" class="">Locations</a>
-          <a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" class="">The CGM Method</a>
+          <a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" class="active">The CGM Method</a>
         </div>
         <div class="nav-cta">
           <a class="btn btn-ghost" href="/chilterngardenmaintenance-updatedsite/login/" data-client-login-link aria-label="Open the secure client login" style="margin-right:.5rem;">Client Login</a>
@@ -63,7 +65,7 @@
       </nav>
     </div>
     <nav id="mobileMenu" class="mobile-menu" hidden aria-label="Mobile navigation">
-      <a href="/chilterngardenmaintenance-updatedsite/services/" class="">Services</a><a href="/chilterngardenmaintenance-updatedsite/portfolio/" class="">Portfolio</a>
+      <a href="/chilterngardenmaintenance-updatedsite/services/" class="">Services</a><a href="/chilterngardenmaintenance-updatedsite/portfolio/">Portfolio</a>
       <div class="mobile-gk-section">
         <button class="mobile-gk-toggle" type="button" aria-expanded="false" aria-controls="mobileGK">Garden Knowledge <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mobile-gk-chevron"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="mobile-gk-items" id="mobileGK" hidden><a href="/chilterngardenmaintenance-updatedsite/tips/" class="">Gardening Knowledge</a>
@@ -72,16 +74,25 @@
 <a href="/chilterngardenmaintenance-updatedsite/guides/" class="">Garden Guides</a>
 <a href="/chilterngardenmaintenance-updatedsite/garden-passport/" class="">Garden Passport</a></div>
       </div>
-      <a href="/chilterngardenmaintenance-updatedsite/locations/" class="">Locations</a><a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" class="">The CGM Method</a>
+      <a href="/chilterngardenmaintenance-updatedsite/locations/" class="">Locations</a><a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" class="active">The CGM Method</a>
       <a href="/chilterngardenmaintenance-updatedsite/login/" data-client-login-link>Client Login</a>
       <a href="/chilterngardenmaintenance-updatedsite/booking/" class="">Get a Quote</a>
       <a href="https://wa.me/447467657459" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </header>
 <main id="main-content">
+  <div class="cgm-section-navigation">
+    <div class="content-command-bar" aria-label="The CGM Method controls">
+      <a class="content-command-bar__brand" href="#method-hero"><b>CG</b><span>The CGM Method</span></a>
+      <div class="content-command-bar__center" aria-live="polite"><span data-cgm-section-progress>01 / 07</span><span class="content-command-bar__progress"><i data-cgm-section-bar style="width:14.285714285714286%"></i></span><span data-cgm-section-title>The CGM Method</span></div>
+      <div class="content-command-bar__actions"><a class="content-command-bar__button" href="#method-stages">Five stages</a><a class="content-command-bar__button" href="#method-visit">Our visits</a></div>
+    </div>
+    <nav class="content-chapter-rail" aria-label="The CGM Method sections"><a href="#method-hero" data-cgm-section-link class="is-active" aria-current="step">The CGM Method</a><a href="#method-difference" data-cgm-section-link>The difference</a><a href="#method-principles" data-cgm-section-link>Principles</a><a href="#method-stages" data-cgm-section-link>Five stages</a><a href="#method-progress" data-cgm-section-link>Long-term care</a><a href="#method-visit" data-cgm-section-link>Maintenance visit</a><a href="#method-faq" data-cgm-section-link>FAQs</a></nav>
+  </div>
+
 
   <!-- ============== HERO (editorial, full-bleed image, asymmetric text) ============== -->
-  <section class="hero" style="min-height:72vh;display:flex;align-items:flex-end;padding:0;">
+  <section class="hero" style="min-height:72vh;display:flex;align-items:flex-end;padding:0;" id="method-hero" data-cgm-section-chapter>
     <div class="hero-bg" style="background:#102019;"><img src="/chilterngardenmaintenance-updatedsite/images/project/garden-tools-still-life.webp" alt="Garden tools arranged on a wooden bench" style="opacity:0.55;" loading="eager"></div>
     <div class="container" style="position:relative;z-index:2;width:100%;padding:6rem 1.5rem 5rem;">
       <div style="max-width:46rem;">
@@ -99,7 +110,7 @@
   </section>
 
   <!-- ============== EDITORIAL INTRO ============== -->
-  <section class="section-editorial">
+  <section class="section-editorial" id="method-difference" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-intro">
         <div class="editorial-intro__kicker-block">
@@ -164,7 +175,7 @@
   </section>
 
   <!-- ============== EDITORIAL FEATURE: 4 principles ============== -->
-  <section class="section-editorial-loose">
+  <section class="section-editorial-loose" id="method-principles" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:3rem;">
         <div class="editorial-intro__kicker-block">
@@ -212,7 +223,7 @@
   </section>
 
   <!-- ============== EDITORIAL PROCESS: 5 stages ============== -->
-  <section class="section-editorial-loose">
+  <section class="section-editorial-loose" id="method-stages" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:3rem;">
         <div class="editorial-intro__kicker-block">
@@ -254,7 +265,7 @@
   </section>
 
   <!-- ============== EDITORIAL FEATURE: the long-term trajectory ============== -->
-  <section class="section-editorial-loose section-tinted">
+  <section class="section-editorial-loose section-tinted" id="method-progress" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-feature editorial-feature--text-only">
         <div class="editorial-feature__text">
@@ -269,7 +280,7 @@
   </section>
 
   <!-- ============== WHAT'S INCLUDED IN A STANDARD VISIT ============== -->
-  <section class="section-editorial">
+  <section class="section-editorial" id="method-visit" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:2.5rem;">
         <div class="editorial-intro__kicker-block">
@@ -331,7 +342,7 @@
   </section>
 
   <!-- ============== FAQ ============== -->
-  <section class="section-editorial section-tinted">
+  <section class="section-editorial section-tinted" id="method-faq" data-cgm-section-chapter>
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:2.5rem;">
         <div class="editorial-intro__kicker-block">
@@ -482,7 +493,7 @@
     <div class="reading-progress__bar" id="readingProgressBar"></div>
   </div>
 
-  <script src="/chilterngardenmaintenance-updatedsite/js/main.js?v=20260713a"></script>
+  <script src="/chilterngardenmaintenance-updatedsite/js/main.js?v=20261208-nav2"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/editorial-enhancements.js?v=20260723a"></script>
 <script src="/chilterngardenmaintenance-updatedsite/js/card-tilt.js?v=20260719b"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/cgm-v5-enhancements.js?v=20260724a"></script>
@@ -490,5 +501,6 @@
   <script src="/chilterngardenmaintenance-updatedsite/js/predictive-search.js?v=20260719b"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/mobile-dock.js?v=20260719b"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/cgm-ba-slider.js?v=20260810-lawn"></script>
+  <script src="/chilterngardenmaintenance-updatedsite/js/section-navigation.js?v=20261208a"></script>
 </body>
 </html>

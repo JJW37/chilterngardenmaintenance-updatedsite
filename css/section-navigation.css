@@ -1,0 +1,17 @@
+/* Section navigation: Portfolio studio design, scoped to Locations and CGM Method. */
+.cgm-section-navigation {
+  --studio-white:#fbfaf7; --studio-gold:#c39b62; --studio-pad:clamp(1.1rem,4vw,5rem);
+  position:sticky; top:var(--cgm-header-height,64px); z-index:80;
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+}
+.cgm-section-navigation .content-command-bar,
+.cgm-section-navigation .content-chapter-rail { position:relative; top:auto; }
+.cgm-section-navigation .content-command-bar__button { text-decoration:none; }
+.cgm-section-navigation .content-chapter-rail a.is-active { border-bottom:1px solid var(--studio-gold); }
+[data-cgm-section-chapter] { scroll-margin-top:var(--cgm-section-offset,180px); }
+@media (max-width:768px) {
+  .cgm-section-navigation .content-command-bar__brand span { display:inline; }
+  .cgm-section-navigation .content-command-bar__actions { gap:.35rem; }
+  .cgm-section-navigation .content-chapter-rail { top:auto; }
+}
+@media print { .cgm-section-navigation { display:none; } }

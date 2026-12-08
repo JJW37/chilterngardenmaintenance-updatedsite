@@ -20,35 +20,7 @@ html.cgm-premium-experience body {
     linear-gradient(180deg, #fffdf8 0%, var(--cgm-premium-paper) 46rem, #f5f2e8 100%);
 }
 
-/* The prior hard horizontal dividers made otherwise warm pages feel boxed in. */
-html.cgm-premium-experience .header {
-  border-bottom: 0 !important;
-  background: rgba(253, 251, 246, .88);
-  box-shadow: 0 10px 30px rgba(16, 32, 25, .06);
-}
-
-html.cgm-premium-experience .header::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 164, 94, .65), transparent);
-  pointer-events: none;
-}
-
-html.cgm-premium-experience .nav-links a,
-html.cgm-premium-experience .nav-dropdown-toggle {
-  border-radius: 999px;
-}
-
-html.cgm-premium-experience .nav-links a:hover,
-html.cgm-premium-experience .nav-links a.active,
-html.cgm-premium-experience .nav-dropdown-toggle:hover {
-  background: rgba(45, 90, 61, .08);
-}
-
+/* The primary site header uses the common styles.css rules on all routes. */
 html.cgm-premium-experience .breadcrumbs {
   max-width: min(1200px, calc(100% - 3rem));
   margin: 1.3rem auto .8rem;
@@ -189,8 +161,8 @@ html.cgm-premium-experience .plant-hero__eyebrow::before {
   content: "";
 }
 
-html.cgm-premium-experience .btn,
-html.cgm-premium-experience button.btn,
+html.cgm-premium-experience .btn:not(.header *),
+html.cgm-premium-experience button.btn:not(.header *),
 html.cgm-premium-experience .quote-bottom-cta__btn {
   position: relative;
   min-height: 2.9rem;
@@ -204,8 +176,8 @@ html.cgm-premium-experience .quote-bottom-cta__btn {
   transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
 }
 
-html.cgm-premium-experience .btn:hover,
-html.cgm-premium-experience .btn:focus-visible,
+html.cgm-premium-experience .btn:not(.header *):hover,
+html.cgm-premium-experience .btn:not(.header *):focus-visible,
 html.cgm-premium-experience .quote-bottom-cta__btn:hover,
 html.cgm-premium-experience .quote-bottom-cta__btn:focus-visible {
   transform: translateY(-2px);
@@ -213,22 +185,22 @@ html.cgm-premium-experience .quote-bottom-cta__btn:focus-visible {
   text-decoration: none;
 }
 
-html.cgm-premium-experience .btn-primary,
+html.cgm-premium-experience .btn-primary:not(.header *),
 html.cgm-premium-experience .quote-bottom-cta__btn--primary {
   border-color: var(--forest-deep);
   background: linear-gradient(135deg, #214b32, #102019);
   color: #fff;
 }
 
-html.cgm-premium-experience .btn-primary::after,
+html.cgm-premium-experience .btn-primary:not(.header *)::after,
 html.cgm-premium-experience .quote-bottom-cta__btn--primary::after {
   margin-left: .5rem;
   color: var(--gold-light);
   content: "↗";
 }
 
-html.cgm-premium-experience .btn-ghost,
-html.cgm-premium-experience .btn-outline-light {
+html.cgm-premium-experience .btn-ghost:not(.header *),
+html.cgm-premium-experience .btn-outline-light:not(.header *) {
   background: rgba(255, 255, 255, .78);
   color: var(--forest-deep);
 }
