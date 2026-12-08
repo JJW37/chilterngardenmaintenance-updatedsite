@@ -11,10 +11,54 @@
   <link rel="stylesheet" href="/css/portal.css?v=20260829portalredesign1">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/household-header.css?v=20261208a">
 </head>
 <body class="portal-page" data-portal-page="invoices">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="header"><div class="container"><nav class="nav" aria-label="Primary"><a class="brand" href="/"><img class="brand-logo" src="/images/cgm-logo-square.png" alt="Chiltern Garden Maintenance logo" width="48" height="48"><span class="brand-title"><strong>Chiltern Garden</strong><span>Maintenance</span></span></a><div class="nav-cta"><button id="logoutBtn" class="btn-portal btn-ghost" type="button">Sign out</button></div></nav></div></header>
+  
+  <header class="header cgm-household-header" data-cgm-household-header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/">
+          <img class="brand-logo" src="/images/cgm-logo-square.png" alt="Chiltern Garden Management logo" width="48" height="48">
+          <span class="brand-title"><strong>Chiltern Garden</strong><span>Management</span></span>
+        </a>
+        <div class="nav-links" aria-label="Site links">
+          <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/services/">Services</a>
+          <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/">Portfolio</a>
+          <div class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Garden Knowledge <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-dropdown-menu"><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/tips/">Gardening Knowledge</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/plants/">Chiltern Plant Library</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/calculators/">Garden Tools &amp; Planners</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/guides/">Garden Guides</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/garden-passport/">Garden Passport</a></div>
+          </div>
+          <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/locations/">Locations</a>
+          <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/about/maintenance.html">The CGM Method</a>
+        </div>
+        <div class="nav-cta">
+          <button id="logoutBtn" class="btn btn-ghost cgm-header-signout" type="button">Sign out</button>
+          <a class="btn btn-primary" href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/booking/">Get a Quote</a>
+          <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">&#9776;</span></button>
+        </div>
+      </nav>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" hidden aria-label="Mobile navigation">
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/services/">Services</a><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/portfolio/">Portfolio</a>
+      <div class="mobile-gk-section">
+        <button class="mobile-gk-toggle" type="button" aria-expanded="false" aria-controls="mobileGK">Garden Knowledge <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mobile-gk-chevron"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mobile-gk-items" id="mobileGK" hidden><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/tips/">Gardening Knowledge</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/plants/">Chiltern Plant Library</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/calculators/">Garden Tools &amp; Planners</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/guides/">Garden Guides</a>
+<a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/garden-passport/">Garden Passport</a></div>
+      </div>
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/locations/">Locations</a><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/about/maintenance.html">The CGM Method</a>
+      <button type="button" class="cgm-mobile-signout" data-mobile-signout>Sign out</button>
+      <a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/booking/">Get a Quote</a>
+      <a href="https://wa.me/447467657459" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
   <main id="main-content" class="portal-shell"><div class="container">
     <div id="loadingState" class="portal-loading"><div class="loading-dots"><span></span><span></span><span></span></div><p>Loading your invoices…</p></div>
     <div id="notAuthState" class="portal-empty-screen" hidden><h1>Please sign in</h1><p>You need to sign in to view your private invoices.</p><a class="btn-portal btn-primary" href="/login/">Go to login</a></div>
@@ -26,6 +70,6 @@
     </div>
   </div></main>
   <footer class="footer" style="background:var(--forest-dark);color:#c5d1be;padding:1.5rem 0;"><div class="container" style="text-align:center;font-size:.82rem;">&copy; <span id="year"></span> Chiltern Garden Maintenance. Private client portal.</div></footer>
-  <script src="/js/portal-shared.js?v=20260811invoices1"></script><script src="/js/portal-invoices.js?v=20260829portalredesign1"></script>
+  <script src="/js/portal-shared.js?v=20261208header1"></script><script src="/js/portal-invoices.js?v=20260829portalredesign1"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+/* Client Garden Passport header only. Mirrors public navigation; private page layout is unchanged. */
+.cgm-household-header .nav { flex-wrap:nowrap; gap:.6rem; }
+.cgm-household-header .brand { flex:0 0 auto; white-space:nowrap; }
+.cgm-household-header .nav-links { flex-wrap:nowrap; gap:.2rem; }
+.cgm-household-header .nav-links > a, .cgm-household-header .nav-dropdown-toggle { white-space:nowrap; font-size:.82rem; padding:.4rem .55rem; }
+.cgm-household-header .nav-cta { flex:0 0 auto; gap:.5rem; }
+.cgm-household-header .nav-cta .btn { white-space:nowrap; font-size:.85rem; padding:.65rem .9rem; }
+.cgm-household-header .cgm-header-signout { background:transparent; border-color:transparent; color:var(--forest-deep); }
+.cgm-household-header .nav-dropdown.is-open .nav-dropdown-menu { display:flex; }
+.cgm-household-header .nav-dropdown.is-open .nav-dropdown-toggle svg { transform:rotate(180deg); }
+.cgm-household-header .mobile-menu[hidden], .cgm-household-header .mobile-gk-items[hidden] { display:none !important; }
+@media (min-width:1101px) {
+  .cgm-household-header .nav { padding:.5rem 0 !important; }
+  .cgm-household-header .mobile-menu, .cgm-household-header .mobile-menu-toggle { display:none !important; }
+}
+@media (max-width:1100px) {
+  .cgm-household-header .nav { padding:.5rem 0 !important; }
+  .cgm-household-header .nav-links, .cgm-household-header .nav-cta > .btn { display:none !important; }
+  .cgm-household-header .mobile-menu-toggle { display:inline-flex !important; }
+  .cgm-household-header .brand-logo { width:36px; height:36px; }
+  .cgm-household-header .brand-title strong { font-size:1rem; }
+  .cgm-household-header .mobile-menu:not([hidden]) { display:flex !important; flex-direction:column; position:absolute !important; top:100% !important; bottom:auto !important; left:0 !important; right:0 !important; padding:.5rem 1.25rem 1rem !important; max-height:calc(100vh - 65px) !important; max-height:calc(100dvh - 65px) !important; overflow-y:auto !important; background:linear-gradient(180deg,#fdfbf6,#f6efe2) !important; z-index:10000 !important; box-shadow:0 12px 30px rgba(16,32,25,.16); }
+  .cgm-household-header .cgm-mobile-signout { display:block; width:100%; padding:.75rem 1.4rem; border:0; border-bottom:1px solid var(--border-soft); text-align:left; background:transparent; color:var(--forest-deep); font:inherit; font-weight:600; text-transform:uppercase; cursor:pointer; }
+}
+@media print { .cgm-household-header { display:none !important; } }

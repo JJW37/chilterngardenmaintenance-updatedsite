@@ -27,6 +27,50 @@
   }
 
   function configurePublicWebsiteNavigation() {
+    var householdHeader = document.querySelector('[data-cgm-household-header]');
+    if (householdHeader) {
+      if (householdHeader.dataset.navigationBound === 'true') return;
+      householdHeader.dataset.navigationBound = 'true';
+      var toggle = householdHeader.querySelector('#mobileMenuToggle');
+      var menu = householdHeader.querySelector('#mobileMenu');
+      var knowledge = householdHeader.querySelector('.nav-dropdown-toggle');
+      var mobileKnowledge = householdHeader.querySelector('.mobile-gk-toggle');
+      var mobileItems = householdHeader.querySelector('#mobileGK');
+      function closeMenu() {
+        menu.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        toggle.querySelector('span').textContent = '☰';
+      }
+      toggle.addEventListener('click', function () {
+        if (!menu.hidden) return closeMenu();
+        menu.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close navigation menu');
+        toggle.querySelector('span').textContent = '×';
+      });
+      knowledge.addEventListener('click', function () {
+        var open = knowledge.getAttribute('aria-expanded') === 'true';
+        knowledge.setAttribute('aria-expanded', String(!open));
+        knowledge.parentElement.classList.toggle('is-open', !open);
+      });
+      mobileKnowledge.addEventListener('click', function () {
+        mobileItems.hidden = !mobileItems.hidden;
+        mobileKnowledge.setAttribute('aria-expanded', String(!mobileItems.hidden));
+        mobileKnowledge.classList.toggle('gk-open', !mobileItems.hidden);
+      });
+      householdHeader.querySelector('[data-mobile-signout]').addEventListener('click', function () {
+        closeMenu();
+        householdHeader.querySelector('#logoutBtn').click();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        if (!menu.hidden) { closeMenu(); toggle.focus(); }
+        knowledge.setAttribute('aria-expanded', 'false');
+        knowledge.parentElement.classList.remove('is-open');
+      });
+      return;
+    }
     var header = document.querySelector('.header .nav');
     if (!header) return;
 
