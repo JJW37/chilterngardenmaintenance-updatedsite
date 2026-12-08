@@ -1,0 +1,107 @@
+name: Validate Stage IV photo comparisons
+on:
+  push:
+    branches: [stage4-photo-comparisons]
+    paths: [CGM-stage4-photo-assets.zip]
+permissions:
+  contents: write
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/stage4-photo-comparisons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify exact asset package and extract
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          package=Path('CGM-stage4-photo-assets.zip')
+          assert hashlib.sha256(package.read_bytes()).hexdigest()=='766aa62caaca5d8c67873e2992209fd187bca5468c5f91597afcb173a363c7f7'
+          prefix='images/project/stage4-comparisons/'
+          stems=[f'{name}-{state}' for name in ('lawn-restoration','hedge-cutting','patio-pressure-washing','deck-cleaning') for state in ('before','after')]
+          expected=set()
+          for stem in stems:
+              expected.update([prefix+'originals/'+stem+'.webp',prefix+stem+'-480w.webp',prefix+stem+('-720w.webp' if stem=='lawn-restoration-before' else '-960w.webp')])
+          with zipfile.ZipFile(package) as z:
+              assert set(z.namelist())==expected|{'manifest.json'}
+              manifest=json.loads(z.read('manifest.json'))
+              assert set(manifest)==expected
+              for name in sorted(expected):
+                  raw=z.read(name)
+                  assert len(raw)==manifest[name]['bytes']
+                  assert hashlib.sha256(raw).hexdigest()==manifest[name]['sha256']
+                  assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+                  p=Path(name);p.parent.mkdir(parents=True,exist_ok=True)
+                  assert not p.exists()
+                  p.write_bytes(raw)
+          print('Verified 8 exact original uploads and 16 responsive WebP files.')
+          PY
+          node --check js/stage4-comparisons.js
+      - name: Install browser tooling
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check all comparison pages on desktop and mobile
+        shell: bash
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat >/tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            let checked=0;
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390,isMobile:width===390,deviceScaleFactor:1});
+              await page.route('**/*',r=>r.request().url().startsWith('http://localhost:8765/')?r.continue():r.abort());
+              for(const [path,count] of [['',4],['services/pressure-washing.html',2],['portfolio/pressure-washing.html',2],['pressure-washing.html',2]]){
+                await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/'+path,{waitUntil:'domcontentloaded'});
+                const frames=page.locator('[data-cgm-comparison]');
+                assert.equal(await frames.count(),count,path);
+                for(let i=0;i<count;i++){
+                  const f=frames.nth(i);
+                  await f.scrollIntoViewIfNeeded();
+                  const input=f.locator('input[type=range]');
+                  await input.waitFor({state:'visible'});
+                  assert.equal(await input.isEnabled(),true);
+                  await f.locator('img').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));});
+                  const dims=await f.evaluate(e=>({width:e.clientWidth,height:e.clientHeight,images:[...e.querySelectorAll('img')].map(i=>({loaded:i.naturalWidth>0,src:i.currentSrc})),over:e.getBoundingClientRect().right>innerWidth+1}));
+                  assert.ok(dims.width>0&&dims.height>0&&!dims.over,path+JSON.stringify(dims));
+                  assert.ok(dims.images.every(x=>x.loaded&&x.src.includes('/stage4-comparisons/')));
+                  await input.focus();
+                  await input.press('Home');
+                  assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'0%');
+                  await input.press('End');
+                  assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'100%');
+                  const box=await f.boundingBox();
+                  const x=box.x+box.width*.5,y=box.y+box.height*.5;
+                  if(width===390) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
+                  assert.ok(Math.abs(Number(await input.inputValue())-50)<=8,path+' pointer interaction');
+                  if(width!==390){await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(box.x+box.width*.75,y,{steps:8});await page.mouse.up();assert.ok(Number(await input.inputValue())>=65);}
+                  checked++;
+                }
+                if(!path)assert.equal(await page.locator('#baSlider').count(),1,'Existing hedge slider preserved');
+                console.log(width,path||'homepage',count,'passed');
+              }
+              await page.close();
+            }
+            console.log('Passed '+checked+' component checks.');
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
+      - name: Commit only validated photos on the isolated branch
+        shell: bash
+        run: |
+          git add images/project/stage4-comparisons/
+          git rm CGM-stage4-photo-assets.zip
+          git diff --cached --check
+          git config user.name 'CGM photo comparison validation'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Stage IV: add verified original and responsive project photographs"
+          git push origin HEAD:stage4-photo-comparisons
