@@ -12390,7 +12390,8 @@ article li {
   color: #fff;
 }
 .quick-facts h2 { color: #fff !important; }
-.quick-facts h2 svg { color: var(--gold, #b89243); }
+/* Town Quick Facts: remove decorative heading information icon, retain fact icons. */
+.quick-facts h2 > svg { display: none !important; }
 .quick-facts-grid {
   gap: 0.75rem;
 }
