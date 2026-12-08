@@ -1,0 +1,64 @@
+name: Stage III browser smoke checks
+on:
+  push:
+    branches: [stage3-design-consistency]
+    paths: ['.github/workflows/stage3-browser-check.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install browser tools
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify local preview
+        shell: bash
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat > /tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const paths=['services/','locations/','portfolio/','calculators/','tips/','plants/','guides/','garden-passport/','about/','about/maintenance.html','portfolio/premium-oxfordshire-garden-uplift.html','premium-oxfordshire-garden-uplift.html'];
+          const bars='.services-command-bar,.content-command-bar,.estimator-command-bar,.knowledge-command-bar,.about-command-bar,.portfolio-showroom .command-bar';
+          const rails='.services-chapter-rail,.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail,.about-chapter-rail,.portfolio-showroom .chapter-rail';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const results=[];
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+              await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8765/')?route.continue():route.abort());
+              for(const path of paths){
+                await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/'+path,{waitUntil:'domcontentloaded'});
+                await page.locator(bars).first().waitFor({state:'visible'});
+                const r=await page.evaluate(({bars,rails})=>{
+                  const b=document.querySelector(bars),r=document.querySelector(rails);
+                  if(!b||!r)return {missing:true};
+                  const bs=getComputedStyle(b),rs=getComputedStyle(r),br=b.getBoundingClientRect(),rr=r.getBoundingClientRect();
+                  const links=[...r.querySelectorAll('a[href^="#"]')];
+                  const actions=[...b.querySelectorAll('button,a')].filter(e=>e.getBoundingClientRect().height&&e.closest('[class$="__actions"]'));
+                  return {barColor:bs.backgroundColor,railColor:rs.backgroundColor,barHeight:br.height,railHeight:rr.height,barLeft:br.left,barRight:br.right,railRight:rr.right,viewport:innerWidth,linkCount:links.length,missingTargets:links.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),actionHeights:actions.map(a=>a.getBoundingClientRect().height),studio:/\bstudio\b/i.test(b.innerText+' '+r.innerText),cssLoaded:!!document.querySelector('link[href*="section-navigation-consistency.css"]')};
+                },{bars,rails});
+                assert.ok(!r.missing&&r.cssLoaded,path);
+                assert.equal(r.barColor,'rgb(19, 42, 32)',path);
+                assert.equal(r.railColor,'rgb(28, 57, 43)',path);
+                assert.ok(r.barHeight>=63&&r.railHeight>=47,path);
+                assert.ok(r.barLeft>=-1&&r.barRight<=width+1&&r.railRight<=width+1,path+JSON.stringify(r));
+                assert.ok(r.linkCount>0&&!r.studio,path);
+                assert.deepEqual(r.missingTargets,[],path);
+                assert.ok(r.actionHeights.every(h=>h>=43),path);
+                results.push({path,width,barHeight:r.barHeight,railHeight:r.railHeight,links:r.linkCount});
+              }
+              await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/tips/add-wildlife-value-to-formal-garden.html',{waitUntil:'domcontentloaded'});
+              assert.equal(await page.locator('.article-meta-bar__pill').first().textContent(),'Quick Guide');
+              await page.close();
+            }
+            console.log(JSON.stringify({passed:results.length,results},null,2));await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
