@@ -1,0 +1,94 @@
+name: Validate editorial portfolio
+on:
+  push:
+    branches: [portfolio-editorial-stage4b]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install browser tooling
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Validate structure and preserve original assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          old='6de2099125680f216cf85f3b99049499b5cafc2b'
+          paths=subprocess.check_output(['git','diff','--name-only',old,'HEAD'],text=True).splitlines()
+          assert set(paths)=={'portfolio/index.html','portfolio/premium-oxfordshire-garden-uplift.html','css/portfolio-editorial.css','.github/workflows/portfolio-editorial-test.yml'},paths
+          for path,count in [('portfolio/index.html',4),('portfolio/premium-oxfordshire-garden-uplift.html',6)]:
+              h=Path(path).read_text()
+              assert len(re.findall(r'data-cgm-comparison(?:\s|>)',h))==count,path
+              assert '<link rel="canonical"' in h
+              assert 'content-command-bar' not in h and 'data-guided-dock' not in h
+              for src in re.findall(r'(?:src|href)="/chilterngardenmaintenance-updatedsite/([^"?#]*)',h):
+                  assert Path(src).exists(),(path,src)
+          project=Path('portfolio/premium-oxfordshire-garden-uplift.html').read_text()
+          imgs=set(re.findall(r'/images/project/premium-oxfordshire-garden-uplift/(view-[^" ]+\.jpg)',project[project.index('<main'):project.index('</main>')]))
+          assert len(imgs)==12,imgs
+          originals=list(Path('images/project/premium-oxfordshire-garden-uplift').glob('view-*.jpg'))
+          assert len(originals)==45,len(originals)
+          print('Twelve selected photographs; all 45 originals preserved; internal links valid.')
+          PY
+      - name: Browser checks at mobile and desktop widths
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat >/tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            let checked=0;
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390,isMobile:width===390,deviceScaleFactor:1});
+              await page.route('**/*',r=>r.request().url().startsWith('http://localhost:8765/')?r.continue():r.abort());
+              for(const [path,count] of [['portfolio/',4],['portfolio/premium-oxfordshire-garden-uplift.html',6]]){
+                await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/'+path,{waitUntil:'domcontentloaded'});
+                const frames=page.locator('[data-cgm-comparison]');
+                assert.equal(await frames.count(),count,path);
+                await page.locator('.portfolio-editorial img').evaluateAll(async images=>{for(const i of images){i.loading='eager';await i.decode();}});
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+path);
+                for(let i=0;i<count;i++){
+                  const f=frames.nth(i), input=f.locator('input[type=range]');
+                  await f.scrollIntoViewIfNeeded();
+                  assert.equal(await input.isEnabled(),true);
+                  await input.focus();
+                  await input.press('Home');
+                  assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'0%');
+                  await input.press('End');
+                  assert.equal(await f.evaluate(e=>e.style.getPropertyValue('--split')),'100%');
+                  await f.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+                  const original=page.url();
+                  if(width===390)await input.tap({timeout:10000});else await input.click({timeout:10000});
+                  assert.equal(page.url(),original);
+                  assert.ok(Math.abs(Number(await input.inputValue({timeout:5000}))-50)<=8,path+' pointer');
+                  if(width!==390){
+                    const b=await f.boundingBox();
+                    await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);await page.mouse.down();await page.mouse.move(b.x+b.width*.75,b.y+b.height*.5,{steps:8});await page.mouse.up();
+                    assert.ok(Number(await input.inputValue())>=65,path+' drag');
+                  }
+                  checked++;
+                }
+                if(count===4){
+                  assert.equal(await page.locator('.pe-card').count(),5);
+                  assert.equal(await page.locator('.review-carousel__slide').count(),7);
+                  await page.locator('#reviewDots button').nth(1).click();
+                  assert.ok((await page.locator('#reviewTrack').getAttribute('style')).includes('-100%'));
+                }
+                console.log(width,path,count,'comparisons passed');
+              }
+              await page.close();
+            }
+            assert.equal(checked,20);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
