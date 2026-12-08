@@ -1,0 +1,189 @@
+name: Verify sticky section navigation
+on:
+  push:
+    branches: [stage3-sticky-navigation-fix]
+    paths: ['.github/workflows/sticky-navigation.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply scoped sticky navigation correction
+        shell: bash
+        run: |
+          cat >> css/section-navigation-consistency.css <<'CSS'
+          
+          /* Keep section navigation in the viewport, below the actual site header.
+             Preserve the initial location of chapter rails (above or below the hero). */
+          body.cgm-sticky-section-page:not(.portfolio-showroom--locked):not(.portfolio-showroom--lightbox) {
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+          }
+          body.cgm-sticky-section-page > .header { position:sticky !important; top:0 !important; }
+          body.cgm-sticky-section-page #main-content {
+            overflow-x:clip !important;
+            overflow-y:visible !important;
+          }
+          body.cgm-sticky-section-page :is(.services-command-bar,.content-command-bar,.estimator-command-bar,.knowledge-command-bar,.about-command-bar,.portfolio-showroom .command-bar) {
+            position:sticky !important;
+            top:var(--cgm-sticky-header,64px) !important;
+            z-index:90 !important;
+          }
+          body.cgm-sticky-section-page :is(.services-chapter-rail,.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail,.about-chapter-rail,.portfolio-showroom .chapter-rail) {
+            position:sticky !important;
+            top:calc(var(--cgm-sticky-header,64px) + var(--cgm-sticky-bar,64px)) !important;
+            z-index:89 !important;
+          }
+          body.cgm-sticky-section-page .cgm-section-navigation {
+            position:sticky !important; top:var(--cgm-sticky-header,64px) !important; z-index:90 !important;
+          }
+          body.cgm-sticky-section-page .cgm-section-navigation :is(.content-command-bar,.content-chapter-rail) {
+            position:relative !important; top:auto !important; z-index:auto !important;
+          }
+          body.cgm-sticky-section-page .cgm-sticky-anchor {
+            scroll-margin-top:calc(var(--cgm-sticky-header,64px) + var(--cgm-sticky-bar,64px) + var(--cgm-sticky-rail,48px) + 12px) !important;
+          }
+          @media print {
+            body.cgm-sticky-section-page .cgm-section-navigation { display:none !important; }
+          }
+          CSS
+          cat > js/sticky-section-navigation.js <<'JS'
+          (function () {
+            'use strict';
+            function init() {
+              var body = document.body;
+              if (!body || !body.classList.contains('cgm-sticky-section-page')) return;
+              var header = document.querySelector('header.header');
+              var bar = document.querySelector('.services-command-bar,.content-command-bar,.estimator-command-bar,.knowledge-command-bar,.about-command-bar,.portfolio-showroom .command-bar');
+              var rail = document.querySelector('.services-chapter-rail,.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail,.about-chapter-rail,.portfolio-showroom .chapter-rail');
+              if (!header || !bar || !rail) return;
+              var root = document.documentElement;
+              function measure() {
+                var h = header.getBoundingClientRect().height;
+                var b = bar.getBoundingClientRect().height;
+                var r = rail.getBoundingClientRect().height;
+                root.style.setProperty('--cgm-sticky-header', h + 'px');
+                root.style.setProperty('--cgm-sticky-bar', b + 'px');
+                root.style.setProperty('--cgm-sticky-rail', r + 'px');
+                body.dataset.cgmStickyOffset = String(h + b + r + 12);
+              }
+              [bar,rail].forEach(function(nav) {
+                nav.querySelectorAll('a[href^="#"],[data-studio-action]').forEach(function(link) {
+                  var id = link.getAttribute('data-studio-action') || (link.getAttribute('href') || '').slice(1);
+                  var target = document.getElementById(id);
+                  if (target) target.classList.add('cgm-sticky-anchor');
+                });
+              });
+              document.querySelectorAll('[data-service-chapter],[data-about-chapter],[data-estimator-chapter],[data-knowledge-chapter],[data-studio-chapter],[data-cgm-section-chapter],[data-chapter]').forEach(function(section) {
+                section.classList.add('cgm-sticky-anchor');
+              });
+              measure();
+              window.addEventListener('resize',measure,{passive:true});
+              window.addEventListener('load',measure,{once:true});
+              if (typeof ResizeObserver === 'function') {
+                var observer = new ResizeObserver(measure);
+                [header,bar,rail].forEach(function(el){observer.observe(el);});
+              }
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+            else init();
+          }());
+          JS
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          paths=['services/index.html','locations/index.html','portfolio/index.html','calculators/index.html','tips/index.html','plants/index.html','guides/index.html','garden-passport/index.html','about/index.html','about/maintenance.html','portfolio/premium-oxfordshire-garden-uplift.html','premium-oxfordshire-garden-uplift.html']
+          for name in paths:
+              p=Path(name)
+              old=p.read_bytes().decode('utf-8')
+              assert old.count('section-navigation-consistency.css?v=20261208-stage3')==1,name
+              new=old.replace('section-navigation-consistency.css?v=20261208-stage3','section-navigation-consistency.css?v=20261208-sticky2')
+              def add_class(m):
+                  tag=m.group()
+                  if re.search(r'\bclass="',tag): return re.sub(r'\bclass="','class="cgm-sticky-section-page ',tag,count=1)
+                  return tag[:-1]+' class="cgm-sticky-section-page">'
+              new,n=re.subn(r'<body\b[^>]*>',add_class,new,count=1)
+              assert n==1,name
+              script='  <script src="/chilterngardenmaintenance-updatedsite/js/sticky-section-navigation.js?v=20261208-sticky2" defer></script>\n'
+              assert new.count('</head>')==1,name
+              new=new.replace('</head>',script+'</head>')
+              # Only section navigation controllers which calculate scroll offsets by hand.
+              for file in ('content-studio','knowledge-showroom','estimator-showroom'):
+                  new=re.sub(r'(/js/'+file+r'\.js)\?v=[^"\s>]+',r'\1?v=20261208-sticky2',new)
+              p.write_bytes(new.encode('utf-8'))
+              assert re.findall(r'<(?:meta|img|form|input)\b[^>]*>',old)==re.findall(r'<(?:meta|img|form|input)\b[^>]*>',new),name
+          for path,old,new in [
+           ('js/content-studio.js','var headerOffset = (header ? header.offsetHeight : 0) + 120;','var headerOffset = Number(document.body.dataset.cgmStickyOffset) || (header ? header.offsetHeight : 0) + 120;'),
+           ('js/knowledge-showroom.js','var headerHeight = siteHeader ? siteHeader.offsetHeight : 0;','var headerHeight = Number(document.body.dataset.cgmStickyOffset) || (siteHeader ? siteHeader.offsetHeight : 0);'),
+           ('js/estimator-showroom.js',"var offset = (document.querySelector('.header') || {}).offsetHeight || 0;","var offset = Number(document.body.dataset.cgmStickyOffset) || (document.querySelector('.header') || {}).offsetHeight || 0;")]:
+              p=Path(path); s=p.read_text(); assert s.count(old)==1,path; p.write_text(s.replace(old,new))
+          print('Updated and verified 12 public pages')
+          PY
+          for f in js/sticky-section-navigation.js js/content-studio.js js/knowledge-showroom.js js/estimator-showroom.js; do node --check "$f"; done
+          git diff --check
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Scroll test every section page at both widths
+        shell: bash
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat > /tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const paths=['services/','locations/','portfolio/','calculators/','tips/','plants/','guides/','garden-passport/','about/','about/maintenance.html','portfolio/premium-oxfordshire-garden-uplift.html','premium-oxfordshire-garden-uplift.html'];
+          const bars='.services-command-bar,.content-command-bar,.estimator-command-bar,.knowledge-command-bar,.about-command-bar,.portfolio-showroom .command-bar';
+          const rails='.services-chapter-rail,.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail,.about-chapter-rail,.portfolio-showroom .chapter-rail';
+          (async()=>{
+           const browser=await chromium.launch({headless:true});
+           const failures=[], results=[];
+           for(const width of [390,1440]){
+            const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+            await page.route('**/*',route=>route.request().url().startsWith('http://localhost:8765/')?route.continue():route.abort());
+            for(const path of paths){
+             try {
+              await page.goto('http://localhost:8765/chilterngardenmaintenance-updatedsite/'+path,{waitUntil:'load'});
+              await page.waitForFunction(()=>Number(document.body.dataset.cgmStickyOffset)>0);
+              await page.waitForTimeout(100);
+              const r=await page.evaluate(async({bars,rails})=>{
+                const b=document.querySelector(bars),r=document.querySelector(rails),h=document.querySelector('.header'),m=document.getElementById('main-content');
+                const wait=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                const tests=[];
+                const sample=()=>({y:scrollY,headerTop:h.getBoundingClientRect().top,headerBottom:h.getBoundingClientRect().bottom,barTop:b.getBoundingClientRect().top,barBottom:b.getBoundingClientRect().bottom,railTop:r.getBoundingClientRect().top,mainBottom:m.getBoundingClientRect().bottom});
+                const first=sample(), limit=m.getBoundingClientRect().bottom+scrollY-500;
+                for(const y of [300,Math.min(limit,Math.max(1500,r.getBoundingClientRect().top+scrollY+300)),Math.min(limit,Math.max(2200,limit*.65))]){
+                  if(y<100)continue;
+                  window.scrollTo({top:y,behavior:'instant'});await wait();tests.push(sample());
+                }
+                return {first,tests,barPosition:getComputedStyle(b).position,railPosition:getComputedStyle(r).position,wrapper:!!b.closest('.cgm-section-navigation'),bodyOverflow:getComputedStyle(document.body).overflowX};
+              },{bars,rails});
+              console.log(path,width,JSON.stringify(r));
+              for(const t of r.tests){
+                assert.ok(Math.abs(t.headerTop)<3,path+' primary header');
+                assert.ok(Math.abs(t.barTop-t.headerBottom)<3,path+' bar');
+              }
+              const last=r.tests.at(-1);
+              assert.ok(Math.abs(last.railTop-last.barBottom)<3,path+' rail');
+              results.push({path,width});
+             }catch(e){failures.push({path,width,error:String(e)});}
+            }
+            await page.close();
+           }
+           await browser.close();console.log(JSON.stringify({passed:results.length,failures},null,2));assert.equal(failures.length,0);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
+      - name: Commit verified fix
+        run: |
+          git add -- '*.html' css/section-navigation-consistency.css js/sticky-section-navigation.js js/content-studio.js js/knowledge-showroom.js js/estimator-showroom.js
+          git diff --cached --check
+          git config user.name 'CGM navigation verification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Make secondary navigation sticky below the main header across all section pages"
+          git push origin HEAD:stage3-sticky-navigation-fix
