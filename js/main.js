@@ -82,6 +82,44 @@ document.addEventListener("DOMContentLoaded", function () {
     footer.appendChild(domain);
   });
 
+
+  // Canonical public navigation; never change private portal pages.
+  if (!window.location.pathname.split("/").some(function (part) {
+        return part === "portal" || part === "login" || part === "cgm-client-portal-dev";
+      }) &&
+      !document.body.classList.contains("portal-page") &&
+      !document.body.classList.contains("login-page") &&
+      !document.body.classList.contains("admin-login-page") &&
+      !document.body.classList.contains("admin-dashboard-page")) {
+    var publicHeader = document.querySelector("header.header");
+    if (publicHeader && publicHeader.querySelector(".nav .brand")) {
+      var template = document.createElement("template");
+      template.innerHTML = "<header class=\"header\">\n    <div class=\"container\">\n      <nav class=\"nav\" aria-label=\"Primary\">\n        <a class=\"brand\" href=\"/chilterngardenmaintenance-updatedsite/\">\n          <img class=\"brand-logo\" src=\"/chilterngardenmaintenance-updatedsite/images/cgm-logo-square.png\" alt=\"Chiltern Garden Maintenance logo\" width=\"48\" height=\"48\">\n          <span class=\"brand-title\"><strong>Chiltern Garden</strong><span>Maintenance</span></span>\n        </a>\n        <div class=\"nav-links\" aria-label=\"Site links\">\n          <a href=\"/chilterngardenmaintenance-updatedsite/services/\">Services</a>\n          <a href=\"/chilterngardenmaintenance-updatedsite/portfolio/\">Portfolio</a>\n          <div class=\"nav-dropdown\">\n            <button class=\"nav-dropdown-toggle\" type=\"button\" aria-haspopup=\"true\" aria-expanded=\"false\">Garden Knowledge <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"margin-left:2px;\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n            <div class=\"nav-dropdown-menu\"><a href=\"/chilterngardenmaintenance-updatedsite/tips/\">Gardening Knowledge</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/plants/\">Chiltern Plant Library</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/calculators/\">Garden Tools &amp; Planners</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/guides/\">Garden Guides</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/garden-passport/\">Garden Passport</a></div>\n          </div>\n          <a href=\"/chilterngardenmaintenance-updatedsite/locations/\">Locations</a>\n          <a href=\"/chilterngardenmaintenance-updatedsite/about/maintenance.html\">The CGM Method</a>\n        </div>\n        <div class=\"nav-cta\">\n          <a class=\"btn btn-ghost\" href=\"/chilterngardenmaintenance-updatedsite/login/\" data-client-login-link aria-label=\"Open the secure client login\" style=\"margin-right:.5rem;\">Client Login</a>\n          <a class=\"btn btn-primary\" href=\"/chilterngardenmaintenance-updatedsite/booking/\">Get a Quote</a>\n          <button id=\"mobileMenuToggle\" class=\"mobile-menu-toggle\" type=\"button\" aria-controls=\"mobileMenu\" aria-expanded=\"false\" aria-label=\"Open navigation menu\"><span aria-hidden=\"true\">&#9776;</span></button>\n        </div>\n      </nav>\n    </div>\n    <nav id=\"mobileMenu\" class=\"mobile-menu\" hidden aria-label=\"Mobile navigation\">\n      <a href=\"/chilterngardenmaintenance-updatedsite/services/\">Services</a><a href=\"/chilterngardenmaintenance-updatedsite/portfolio/\">Portfolio</a>\n      <div class=\"mobile-gk-section\">\n        <button class=\"mobile-gk-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobileGK\">Garden Knowledge <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"mobile-gk-chevron\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n        <div class=\"mobile-gk-items\" id=\"mobileGK\" hidden><a href=\"/chilterngardenmaintenance-updatedsite/tips/\">Gardening Knowledge</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/plants/\">Chiltern Plant Library</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/calculators/\">Garden Tools &amp; Planners</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/guides/\">Garden Guides</a>\n<a href=\"/chilterngardenmaintenance-updatedsite/garden-passport/\">Garden Passport</a></div>\n      </div>\n      <a href=\"/chilterngardenmaintenance-updatedsite/locations/\">Locations</a><a href=\"/chilterngardenmaintenance-updatedsite/about/maintenance.html\">The CGM Method</a>\n      <a href=\"/chilterngardenmaintenance-updatedsite/login/\" data-client-login-link>Client Login</a>\n      <a href=\"/chilterngardenmaintenance-updatedsite/booking/\">Get a Quote</a>\n      <a href=\"https://wa.me/447467657459\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>\n    </nav>\n  </header>".split("/chilterngardenmaintenance-updatedsite/").join(siteBasePath + "/");
+      var standardHeader = template.content.firstElementChild;
+      var currentNav = publicHeader.querySelector(".nav");
+      var currentLinks = currentNav.querySelector(".nav-links");
+      var currentActions = currentNav.querySelector(".nav-cta");
+      var currentMobile = publicHeader.querySelector("#mobileMenu");
+      var activePaths = Array.prototype.map.call(publicHeader.querySelectorAll("a.active, a[aria-current='page']"), function (link) {
+        return link.getAttribute("href");
+      });
+      var standardLinks = standardHeader.querySelector(".nav-links");
+      var standardActions = standardHeader.querySelector(".nav-cta");
+      var standardMobile = standardHeader.querySelector("#mobileMenu");
+      [standardLinks, standardMobile].forEach(function (menu) {
+        menu.querySelectorAll("a").forEach(function (link) {
+          if (activePaths.indexOf(link.getAttribute("href")) !== -1) link.classList.add("active");
+        });
+      });
+      if (currentLinks) currentLinks.replaceWith(standardLinks);
+      else currentNav.insertBefore(standardLinks, currentActions || null);
+      if (currentActions) currentActions.replaceWith(standardActions);
+      else currentNav.appendChild(standardActions);
+      if (currentMobile) currentMobile.replaceWith(standardMobile);
+      else publicHeader.appendChild(standardMobile);
+    }
+  }
+
   // ---- Client portal entry point ----
   // One small enhancer keeps the public navigation consistent across the
   // static site without hand-editing hundreds of individual HTML files.

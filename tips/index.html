@@ -3168,45 +3168,55 @@
     // natural feel. This small pointer layer also allows click-dragging with
     // a mouse without changing the links' normal click behaviour.
     document.querySelectorAll('.tip-category-section > .editorial-list, .tip-featured-section > .editorial-list, .tip-popular-section > .editorial-list, .tip-newest-section > .editorial-list').forEach(function(slider) {
-      var dragging = false;
+      var pointerId = null;
       var moved = false;
+      var suppressDragClick = false;
       var startX = 0;
       var startScroll = 0;
       slider.addEventListener('pointerdown', function(e) {
-        // Phones and tablets use the browser's native momentum scrolling.
-        // Capturing touch pointers here prevented the category rail moving.
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        dragging = true;
+        pointerId = e.pointerId;
         moved = false;
+        suppressDragClick = false;
         startX = e.clientX;
         startScroll = slider.scrollLeft;
-        slider.classList.add('is-dragging');
-        try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+        // Capture only after deliberate dragging, never on a normal link press.
       });
       slider.addEventListener('pointermove', function(e) {
-        if (!dragging) return;
+        if (pointerId !== e.pointerId) return;
         var distance = e.clientX - startX;
-        if (Math.abs(distance) > 5) moved = true;
+        if (!moved && Math.abs(distance) > 6) {
+          moved = true;
+          slider.classList.add('is-dragging');
+          try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+        }
         if (moved) {
           e.preventDefault();
           slider.scrollLeft = startScroll - distance;
         }
       });
       function stopDragging(e) {
-        if (!dragging) return;
-        dragging = false;
+        if (pointerId !== e.pointerId) return;
+        suppressDragClick = moved && e.type === 'pointerup';
+        pointerId = null;
+        moved = false;
         slider.classList.remove('is-dragging');
-        if (moved) {
-          slider.addEventListener('click', function suppressClick(ev) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            slider.removeEventListener('click', suppressClick, true);
-          }, true);
-        }
-        try { slider.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { if (slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId); } catch (err) {}
       }
       slider.addEventListener('pointerup', stopDragging);
       slider.addEventListener('pointercancel', stopDragging);
+      slider.addEventListener('pointerleave', function(e) {
+        if (!moved) stopDragging(e);
+      });
+      slider.addEventListener('dragstart', function(e) {
+        if (pointerId !== null) e.preventDefault();
+      });
+      slider.addEventListener('click', function(e) {
+        if (!suppressDragClick || e.detail === 0) return;
+        suppressDragClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
       // NOTE: Do NOT capture vertical wheel scrolls and convert them to
       // horizontal. This was causing the page to feel "stuck" when the
       // mouse was over a category section — the user could not scroll
@@ -3583,7 +3593,7 @@
     <div class="reading-progress__bar" id="readingProgressBar"></div>
   </div>
 
-  <script src="/chilterngardenmaintenance-updatedsite/js/main.js?v=20261208-logo2"></script>
+  <script src="/chilterngardenmaintenance-updatedsite/js/main.js?v=20261208-nav1"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/editorial-enhancements.js?v=20260723a"></script>
 <script src="/chilterngardenmaintenance-updatedsite/js/card-tilt.js?v=20260719b"></script>
   <script src="/chilterngardenmaintenance-updatedsite/js/cgm-v5-enhancements.js?v=20260724a"></script>
