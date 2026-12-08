@@ -1,0 +1,194 @@
+{
+  "images/project/stage4-comparisons/deck-cleaning-after-480w.webp": {
+    "bytes": 38220,
+    "sha256": "30270d2b04a534b924d31462204869099993cabe12450f147e34a1b7c0b0cd0f",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/deck-cleaning-after-960w.webp": {
+    "bytes": 117998,
+    "sha256": "067a136b591be0531235fb4aadba55274bcf36f50f4bf36cfcfafecbe7682799",
+    "size": [
+      960,
+      720
+    ]
+  },
+  "images/project/stage4-comparisons/deck-cleaning-before-480w.webp": {
+    "bytes": 51438,
+    "sha256": "5cea202289055d5efad185821eca916c05412f76922701f466a520a2c7a5c079",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/deck-cleaning-before-960w.webp": {
+    "bytes": 170412,
+    "sha256": "a7213be3dd45f5e2bc19f1ebd090b11c26f00ff7a4a0e19733ae7d6b5725ffac",
+    "size": [
+      960,
+      720
+    ]
+  },
+  "images/project/stage4-comparisons/hedge-cutting-after-480w.webp": {
+    "bytes": 57680,
+    "sha256": "0857646f6974a718f3e39e7ef2e0b9804175f7928acd049c690fcc9884623d8e",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/hedge-cutting-after-960w.webp": {
+    "bytes": 190834,
+    "sha256": "8e90871dbab537a1a1615caa0eb5c72de3d3325b8a0dddcc03fd358d12294edb",
+    "size": [
+      960,
+      720
+    ]
+  },
+  "images/project/stage4-comparisons/hedge-cutting-before-480w.webp": {
+    "bytes": 53438,
+    "sha256": "3a0584aa1c45f90fae199a95152117f2fd822e4ce4f464b6b6479a58810a26ad",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/hedge-cutting-before-960w.webp": {
+    "bytes": 167208,
+    "sha256": "1e05c6538064e200306af24e1f7961b861d0887768cbcc0f64a62bd8b7deb36e",
+    "size": [
+      960,
+      720
+    ]
+  },
+  "images/project/stage4-comparisons/lawn-restoration-after-480w.webp": {
+    "bytes": 39772,
+    "sha256": "0a493c2f7494be5223bb4146f5dcd1b31fc7eb324d1046858ffb710722239139",
+    "size": [
+      480,
+      222
+    ]
+  },
+  "images/project/stage4-comparisons/lawn-restoration-after-960w.webp": {
+    "bytes": 139068,
+    "sha256": "b55fd07c28c87a87874f31d0316777cf3de65bf986e4c3822eae61db3fcb62c4",
+    "size": [
+      960,
+      443
+    ]
+  },
+  "images/project/stage4-comparisons/lawn-restoration-before-480w.webp": {
+    "bytes": 28072,
+    "sha256": "eb9b440e6de74d122eb4301878c6bf94cdf0f6b8a206ff148bdf91e04fb88564",
+    "size": [
+      480,
+      222
+    ]
+  },
+  "images/project/stage4-comparisons/lawn-restoration-before-720w.webp": {
+    "bytes": 56728,
+    "sha256": "7eea91c521e0658bc8deded9bcfa31e5f48341a93fc2996c85290f1e61c8fc8f",
+    "size": [
+      720,
+      333
+    ]
+  },
+  "images/project/stage4-comparisons/originals/deck-cleaning-after.webp": {
+    "bytes": 228092,
+    "sha256": "b2c9365d1852af5280e831707375d6ca215bf2cd3a21a144265c066d853d39fd",
+    "size": [
+      1600,
+      1200
+    ]
+  },
+  "images/project/stage4-comparisons/originals/deck-cleaning-before.webp": {
+    "bytes": 359292,
+    "sha256": "f82f3afe2ed1fa17b0e9c15a4da710924b0ee3519859e8af654f16c08220cd8b",
+    "size": [
+      1600,
+      1200
+    ]
+  },
+  "images/project/stage4-comparisons/originals/hedge-cutting-after.webp": {
+    "bytes": 378194,
+    "sha256": "19b968245ad567cb32c4eb357b1dd22301e730c60c20fa027651a35b242321b8",
+    "size": [
+      1600,
+      1200
+    ]
+  },
+  "images/project/stage4-comparisons/originals/hedge-cutting-before.webp": {
+    "bytes": 327274,
+    "sha256": "3a67aaa7cee1e976d7f6a73621078dd198c753ec71b5eda25459ca9c1427fa7f",
+    "size": [
+      1200,
+      1600
+    ]
+  },
+  "images/project/stage4-comparisons/originals/lawn-restoration-after.webp": {
+    "bytes": 273642,
+    "sha256": "afce56eb480caaf803810f33d36d93681aee609c4dc7b9b6877d59360264c0e6",
+    "size": [
+      1600,
+      739
+    ]
+  },
+  "images/project/stage4-comparisons/originals/lawn-restoration-before.webp": {
+    "bytes": 50530,
+    "sha256": "2ced5f9253020b07af7d595a39ef5c20e9664201b1067c8d6710d7d45936df5c",
+    "size": [
+      738,
+      1600
+    ]
+  },
+  "images/project/stage4-comparisons/originals/patio-pressure-washing-after.webp": {
+    "bytes": 348190,
+    "sha256": "703f4de0a292d22615520dae801a305952b32f3f9f0043dd596c6a3eabcfb59b",
+    "size": [
+      1600,
+      1200
+    ]
+  },
+  "images/project/stage4-comparisons/originals/patio-pressure-washing-before.webp": {
+    "bytes": 370840,
+    "sha256": "0de368eae6184095ed9e5339910ab2993483321451f578273754be29aab3aa16",
+    "size": [
+      1600,
+      1200
+    ]
+  },
+  "images/project/stage4-comparisons/patio-pressure-washing-after-480w.webp": {
+    "bytes": 52120,
+    "sha256": "3470abf8851e3d53e6b9da7dd2cb4446e8703c599b5d101dbc06700610cf8116",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp": {
+    "bytes": 174620,
+    "sha256": "46fbd8c65db3e7e998cb0be047ac62d4cd03cbec239fd7b12881876a73ecd3aa",
+    "size": [
+      960,
+      720
+    ]
+  },
+  "images/project/stage4-comparisons/patio-pressure-washing-before-480w.webp": {
+    "bytes": 57158,
+    "sha256": "058eb56adf99571b33c67c2f080c0fb629ae5466e9917b26329799407a8dee86",
+    "size": [
+      480,
+      360
+    ]
+  },
+  "images/project/stage4-comparisons/patio-pressure-washing-before-960w.webp": {
+    "bytes": 188870,
+    "sha256": "565bc0609924d16bc7e09bb4b61d5a05dd33546785fe728b370a4b2425f5160a",
+    "size": [
+      960,
+      720
+    ]
+  }
+}
