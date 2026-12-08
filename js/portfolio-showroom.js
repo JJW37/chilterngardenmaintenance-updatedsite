@@ -12,6 +12,14 @@
   };
   const pad = (number) => String(number).padStart(2, '0');
 
+  // Small previews for the two verified aliases of the same 45-photo collection.
+  // Full-resolution source paths remain in the stage, comparison and zoom viewers.
+  const thumbnailFile = (photo) => {
+    const match = photo.file.match(/^(.*\/images\/project\/)(?:premium-oxfordshire-garden-uplift|paddock-house)\/(view-\d{2}-(?:before|during|after)(?:-\d+)?)\.jpg$/);
+    return match && ["view-01-after","view-01-before","view-01-during","view-02-after","view-02-before","view-03-after","view-03-before","view-03-during","view-04-after","view-04-before","view-06-after","view-06-before","view-07-after","view-07-before","view-08-after","view-08-before","view-09-after","view-09-before","view-10-after","view-10-before","view-11-after","view-11-before","view-12-after","view-12-before","view-13-after","view-13-after-2","view-13-after-3","view-13-before","view-13-during","view-14-after","view-14-after-2","view-14-before","view-14-before-2","view-16-after","view-16-before","view-17-after","view-17-before","view-18-after","view-18-before","view-19-after","view-19-before","view-20-after","view-20-before","view-21-after","view-21-before"].includes(match[2])
+      ? match[1] + 'portfolio-thumbnails/' + match[2] + '.jpg' : photo.file;
+  };
+
   const state = {
     group: groups.includes(14) ? 14 : groups[0],
     stage: 'after',
@@ -65,7 +73,7 @@
   const renderStageRail = (items) => {
     const rail = $('[data-stage-rail]');
     if (!rail) return;
-    rail.innerHTML = items.map((photo) => `<button type="button" data-stage-photo="${photo.id}" data-photo-id="${photo.id}" class="${photo.stageKey === state.stage ? 'is-active' : ''}"><img src="${photo.file}" alt=""><span>${stageLabel(photo)}</span></button>`).join('');
+    rail.innerHTML = items.map((photo) => `<button type="button" data-stage-photo="${photo.id}" data-photo-id="${photo.id}" class="${photo.stageKey === state.stage ? 'is-active' : ''}"><img src="${thumbnailFile(photo)}" alt=""><span>${stageLabel(photo)}</span></button>`).join('');
   };
 
   const setCompareImages = (photoA, photoB, customLabels = null) => {
@@ -136,7 +144,7 @@
     const label = $('[data-compare-dock-label]');
     if (!dock || !thumbs || !label) return;
     dock.hidden = state.selected.length === 0;
-    thumbs.innerHTML = state.selected.map((id) => `<img src="${byId.get(id).file}" alt="">`).join('');
+    thumbs.innerHTML = state.selected.map((id) => `<img src="${thumbnailFile(byId.get(id))}" alt="">`).join('');
     label.textContent = `${state.selected.length} / 2 selected`;
   };
 
@@ -164,7 +172,7 @@
     if (empty) empty.hidden = filtered.length > 0;
     wall.innerHTML = filtered.map((photo) => `<article class="photo-card" data-photo-id="${photo.id}">
       <button class="photo-card__select${state.selected.includes(photo.id) ? ' is-selected' : ''}" type="button" data-select-photo="${photo.id}" aria-label="${state.selected.includes(photo.id) ? 'Remove from compare' : 'Add to compare'}">${state.selected.includes(photo.id) ? '✓' : '+'}</button>
-      <button class="photo-card__open" type="button" data-open-photo="${photo.id}"><div class="photo-card__image"><img src="${photo.file}" alt="${stageLabel(photo)} photograph, view ${pad(photo.group)}" loading="lazy"></div><div class="photo-card__info"><b>View ${pad(photo.group)}</b><span>${stageLabel(photo)}</span></div></button>
+      <button class="photo-card__open" type="button" data-open-photo="${photo.id}"><div class="photo-card__image"><img src="${thumbnailFile(photo)}" alt="${stageLabel(photo)} photograph, view ${pad(photo.group)}" loading="lazy"></div><div class="photo-card__info"><b>View ${pad(photo.group)}</b><span>${stageLabel(photo)}</span></div></button>
     </article>`).join('');
   };
 
@@ -178,7 +186,7 @@
     if (!filmstrip || !photos.length) return;
     const start = Math.max(0, Math.min(state.journeyIndex - 3, photos.length - 8));
     const visible = photos.slice(start, start + 8);
-    filmstrip.innerHTML = visible.map((photo) => `<button type="button" class="${photo.id === photos[state.journeyIndex]?.id ? 'is-active' : ''}" data-journey-photo="${photo.id}"><img src="${photo.file}" alt="View ${pad(photo.group)} ${stageLabel(photo)}" loading="lazy"></button>`).join('');
+    filmstrip.innerHTML = visible.map((photo) => `<button type="button" class="${photo.id === photos[state.journeyIndex]?.id ? 'is-active' : ''}" data-journey-photo="${photo.id}"><img src="${thumbnailFile(photo)}" alt="View ${pad(photo.group)} ${stageLabel(photo)}" loading="lazy"></button>`).join('');
   };
 
   const renderJourney = () => {
