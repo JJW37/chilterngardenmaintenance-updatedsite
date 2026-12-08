@@ -1,0 +1,171 @@
+name: Stage III design consistency
+on:
+  push:
+    branches: [stage3-design-consistency]
+    paths: ['.github/workflows/stage3-design-consistency.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.ref == 'refs/heads/stage3-design-consistency'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply and verify design consistency
+        shell: bash
+        run: |
+          cat > css/section-navigation-consistency.css <<'CSS'
+          /* CGM Stage III: consistent public section navigation. Existing sticky positioning,
+             responsive visibility, anchor targets and progress controllers are preserved. */
+          body :is(.services-command-bar, .content-command-bar, .estimator-command-bar, .knowledge-command-bar, .about-command-bar, .portfolio-showroom .command-bar) {
+            box-sizing:border-box; min-height:64px !important; padding:8px clamp(16px,3vw,48px) !important;
+            gap:12px !important; background:#132a20 !important; color:#fff !important;
+            border-bottom:1px solid #395447 !important; box-shadow:none !important;
+            font-family:Inter,system-ui,sans-serif !important;
+          }
+          body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) { min-width:0; color:#fff !important; gap:10px !important; font-family:Inter,system-ui,sans-serif !important; font-size:13px !important; line-height:1.3 !important; letter-spacing:.015em !important; font-weight:650 !important; text-transform:none !important; }
+          body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) > span, body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) strong { color:#fff !important; font-family:Inter,system-ui,sans-serif !important; font-size:13px !important; line-height:1.3 !important; letter-spacing:.015em !important; text-transform:none !important; white-space:normal !important; }
+          body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) small { font-size:12px !important; color:#d3e1d7 !important; letter-spacing:0 !important; }
+          body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) b, body :is(.estimator-command-bar__mark,.knowledge-command-bar__mark) { display:grid !important; flex:0 0 32px; width:32px !important; height:32px !important; place-items:center; border:1px solid #c7b082 !important; border-radius:50% !important; color:#f2e4bf !important; font:600 12px/1 Inter,system-ui,sans-serif !important; letter-spacing:0 !important; }
+          body :is(.services-command-bar__center, .content-command-bar__center, .estimator-command-bar__center, .knowledge-command-bar__center, .about-command-bar__center, .portfolio-showroom .command-bar__center), body :is(.estimator-command-bar__progress,.knowledge-command-bar__progress) { gap:8px !important; color:#e0ebe3 !important; font-size:12px !important; font-weight:500 !important; letter-spacing:0 !important; text-transform:none !important; }
+          body :is(.services-command-bar__center, .content-command-bar__center, .estimator-command-bar__center, .knowledge-command-bar__center, .about-command-bar__center, .portfolio-showroom .command-bar__center) > span:not(:nth-child(2)), body :is(.estimator-command-bar__progress,.knowledge-command-bar__progress) > :is(span:first-child,strong) { color:#e0ebe3 !important; font-family:Inter,system-ui,sans-serif !important; font-size:12px !important; font-weight:500 !important; letter-spacing:0 !important; text-transform:none !important; }
+          body :is(.services-command-bar__progress,.content-command-bar__progress,.about-command-bar__progress,.portfolio-showroom .command-bar__progress,.estimator-command-bar__line,.knowledge-command-bar__line) { width:clamp(48px,8vw,112px) !important; height:3px !important; border-radius:2px; background:#526b5d !important; }
+          body :is(.services-command-bar__progress,.content-command-bar__progress,.about-command-bar__progress,.portfolio-showroom .command-bar__progress,.estimator-command-bar__line,.knowledge-command-bar__line) i { background:#dfbf79 !important; border-radius:2px; }
+          body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) { gap:6px !important; align-items:center; min-width:0; }
+          body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) :is(button,a) { min-height:44px !important; padding:6px 9px !important; border:1px solid #819688 !important; border-radius:5px !important; color:#fff !important; background:transparent !important; font:600 12px/1.2 Inter,system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none !important; text-decoration:none !important; }
+          body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) :is(button,a):hover, body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) :is(button,a):focus-visible { background:#e5eedf !important; color:#132a20 !important; border-color:#e5eedf !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) { box-sizing:border-box; min-height:48px !important; padding:0 clamp(16px,3vw,48px) !important; gap:clamp(14px,2vw,28px) !important; justify-content:flex-start !important; background:#1c392b !important; border-top:0 !important; border-bottom:1px solid #476454 !important; box-shadow:none !important; font-family:Inter,system-ui,sans-serif !important; overflow-x:auto !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a { box-sizing:border-box; position:relative; min-height:48px !important; height:auto !important; padding:0 1px !important; display:inline-flex; align-items:center; gap:6px !important; flex:0 0 auto; color:#e0ebe3 !important; font:600 13px/1.3 Inter,system-ui,sans-serif !important; letter-spacing:0 !important; text-transform:none !important; text-decoration:none !important; border-bottom:2px solid transparent !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a span { color:#e0ebe3 !important; font-size:12px !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a::before, body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a::after { display:none !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a:is(.is-active,[aria-current="step"],[aria-current="location"],:hover,:focus-visible) { color:#fff !important; border-bottom-color:#dfbf79 !important; }
+          body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a:focus-visible, body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) :is(button,a):focus-visible { outline:2px solid #f1d58f !important; outline-offset:-3px !important; }
+          @media (max-width:900px) {
+            body :is(.services-command-bar, .content-command-bar, .estimator-command-bar, .knowledge-command-bar, .about-command-bar, .portfolio-showroom .command-bar) { grid-template-columns:minmax(0,1fr) auto !important; }
+            body :is(.services-command-bar__center, .content-command-bar__center, .estimator-command-bar__center, .knowledge-command-bar__center, .about-command-bar__center, .portfolio-showroom .command-bar__center), body :is(.estimator-command-bar__progress,.knowledge-command-bar__progress) { display:none !important; }
+          }
+          @media (max-width:700px) {
+            body :is(.services-command-bar, .content-command-bar, .estimator-command-bar, .knowledge-command-bar, .about-command-bar, .portfolio-showroom .command-bar) { padding:8px 12px !important; gap:6px !important; }
+            body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand), body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) > span, body :is(.services-command-bar__brand, .content-command-bar__brand, .estimator-command-bar__brand, .knowledge-command-bar__brand, .about-command-bar__brand, .portfolio-showroom .command-bar__brand) strong { font-size:12px !important; }
+            body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) { gap:4px !important; }
+            body :is(.services-command-bar__actions, .content-command-bar__actions, .estimator-command-bar__actions, .knowledge-command-bar__actions, .about-command-bar__actions, .portfolio-showroom .command-bar__actions) :is(button,a) { font-size:11px !important; padding:5px 7px !important; }
+            body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) { padding-inline:12px !important; gap:16px !important; }
+            body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) a { font-size:12px !important; }
+            body .premium-v2 :is(.content-chapter-rail,.estimator-chapter-rail,.knowledge-chapter-rail) { top:64px !important; }
+            body .content-chapter-rail { top:120px; }
+            body .cgm-section-navigation .content-chapter-rail { top:auto; }
+          }
+          @media (prefers-reduced-motion:reduce) { body :is(.services-command-bar__progress,.content-command-bar__progress,.about-command-bar__progress,.portfolio-showroom .command-bar__progress,.estimator-command-bar__line,.knowledge-command-bar__line) i { transition:none !important; } }
+          @media print { body :is(.services-command-bar, .content-command-bar, .estimator-command-bar, .knowledge-command-bar, .about-command-bar, .portfolio-showroom .command-bar), body :is(.services-chapter-rail, .content-chapter-rail, .estimator-chapter-rail, .knowledge-chapter-rail, .about-chapter-rail, .portfolio-showroom .chapter-rail) { display:none !important; } }
+          CSS
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json, collections
+          root=Path('.')
+          public_dirs={'about','assessment','booking','calculators','contact','garden-passport','guides','locations','plants','portfolio','products','services','tips'}
+          public_names={p.name for d in public_dirs for p in Path(d).glob('*.html')} | {'index.html','cookies.html','privacy.html','terms.html'}
+          pages=sorted({p for d in public_dirs for p in Path(d).rglob('*.html')}|{p for p in root.glob('*.html') if p.name in public_names})
+          assert len(pages)==709, len(pages)
+          labels={'easy read':'Quick Guide','intermediate read':'Detailed Guide','hard read':'In-depth Guide'}
+          studio=[
+           ('Enter the service studio','Explore our garden services'),
+           ('Open the estimator studio','Explore our garden tools'),
+           ('The studio will point you to','We will point you to'),
+           ('Garden service studio','Garden Services'),
+           ('Service studio','Garden Services'),
+           ('Locations studio','Areas We Cover'),
+           ('Portfolio studio','Our Portfolio'),
+           ('Chiltern Garden estimator studio','Chiltern Garden Tools &amp; Planners'),
+           ('Garden estimator studio','Garden Tools &amp; Planners'),
+           ('Estimator studio','Garden Tools &amp; Planners'),
+           ('Knowledge studio','Gardening Knowledge'),
+           ('Project enquiry studio','Project enquiry'),
+          ]
+          protected=re.compile(r'<!--[\s\S]*?-->|<(script|style|head|textarea)\b[^>]*>[\s\S]*?</\1\s*>',re.I)
+          tag_or_text=re.compile(r'<[^>]+>|[^<]+')
+          nav_pat=re.compile(r'class\s*=\s*["\x27][^"\x27]*(?:(?:services|content|estimator|knowledge|about)-command-bar|(?<![-\w])command-bar)(?=["\x27\s])',re.I)
+          nav_link='  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/section-navigation-consistency.css?v=20261208-stage3">\n'
+          counts=collections.Counter()
+          nav_pages=[]
+          changed_pages=[]
+          remaining=[]
+          for p in pages:
+              old=p.read_bytes().decode('utf-8')
+              has_nav=bool(nav_pat.search(old))
+              is_studio_ui=has_nav
+              def transform_segment(s):
+                  def token(m):
+                      v=m.group()
+                      if v.startswith('<'):
+                          if not is_studio_ui: return v
+                          def attr(a):
+                              z=a.group(2)
+                              for before,after in studio:
+                                  z=re.sub(re.escape(before),lambda _:after,z,flags=re.I)
+                              return a.group(1)+z+a.group(3)
+                          return re.sub(r'(\baria-label=")([^"]*)(")',attr,v)
+                      key=v.strip().lower()
+                      if key in labels:
+                          counts['reading_labels']+=1
+                          return v.replace(v.strip(),labels[key],1)
+                      if is_studio_ui:
+                          z=v
+                          for before,after in studio:
+                              z=re.sub(re.escape(before),lambda _:after,z,flags=re.I)
+                          if z!=v: counts['studio_text_nodes']+=1
+                          if re.search(r'\bstudio\b',z,re.I) and len(z.strip())<250:
+                              remaining.append((str(p),z.strip()))
+                          return z
+                      return v
+                  return tag_or_text.sub(token,s)
+              chunks=[]; i=0
+              for m in protected.finditer(old):
+                  chunks.append(transform_segment(old[i:m.start()]))
+                  chunks.append(m.group())
+                  i=m.end()
+              chunks.append(transform_segment(old[i:]))
+              new=''.join(chunks)
+              if has_nav:
+                  assert new.count('</head>')==1,p
+                  new=new.replace('</head>',nav_link+'</head>',1)
+                  nav_pages.append(str(p))
+              # Cache-bust only the exact JS assets changed by this release; preserve script order.
+              for file in ('homepage-article-pool.js','services-showroom.js','main.js'):
+                  new=re.sub(r'(/js/'+re.escape(file)+r')\?v=[^"\x27\s>]+',r'\1?v=20261208-stage3',new)
+              # No changes to existing IDs, classes, links, input names, form actions, metadata or schemas.
+              def protected_values(s):
+                  return re.findall(r'<(?:meta|title|link[^>]*rel="canonical"|form|input|select|textarea)\b[^>]*>|<script[^>]*type="application/ld\+json"[^>]*>[\s\S]*?</script>|(?:\b(?:id|class|href|name|action|data-[\w-]+)="[^"]*")',s,re.I)
+              baseline=new.replace(nav_link,'')
+              assert protected_values(old)==protected_values(baseline),p
+              assert re.findall(r'<img\b[^>]*>',old,re.I)==re.findall(r'<img\b[^>]*>',new,re.I),p
+              assert [m.group() for m in re.finditer(r'<script\b[^>]*>[\s\S]*?</script>',old,re.I) if not re.search(r'/js/(?:homepage-article-pool|services-showroom|main)\.js\?v=',m.group())]==[m.group() for m in re.finditer(r'<script\b[^>]*>[\s\S]*?</script>',new,re.I) if not re.search(r'/js/(?:homepage-article-pool|services-showroom|main)\.js\?v=',m.group())],p
+              if new!=old:
+                  p.write_bytes(new.encode('utf-8')); changed_pages.append(str(p))
+          assert counts['reading_labels']>=300,counts
+          assert len(nav_pages)>=10,nav_pages
+          assert not remaining,remaining[:30]
+          # Dynamic labels: preserve original CSS level class keys and article selection logic.
+          def change(path, replacements):
+              p=Path(path); s=p.read_text()
+              for before,after in replacements:
+                  assert s.count(before)==1,(path,before,s.count(before))
+                  s=s.replace(before,after)
+              p.write_text(s)
+          change('js/homepage-article-pool.js',[
+           ("var levelClass = level.toLowerCase().replace(' ', '-');","var levelClass = level.toLowerCase().replace(' ', '-');\n        var levelLabel = {'Easy read':'Quick Guide','Intermediate read':'Detailed Guide','Hard read':'In-depth Guide'}[level] || level;"),
+           ("+ level + '</span>' +","+ levelLabel + '</span>' +")])
+          change('js/services-showroom.js',[("'Service studio'","'Garden Services'")])
+          change('js/premium-experience.js',[("'Service studio'","'Garden Services'"),("'Project enquiry studio'","'Project enquiry'")])
+          change('js/main.js',[('premium-experience.js?v=20260810-knowledgefix','premium-experience.js?v=20261208-stage3')])
+          print(json.dumps({'eligible_public_pages':len(pages),'changed_pages':len(changed_pages),'navigation_pages':nav_pages,'counts':dict(counts)},indent=2))
+          Path('/tmp/stage3-report.json').write_text(json.dumps({'eligible_public_pages':len(pages),'changed_pages':len(changed_pages),'navigation_pages':nav_pages,'counts':dict(counts)}))
+          PY
+          for file in js/homepage-article-pool.js js/services-showroom.js js/premium-experience.js js/main.js; do node --check "$file"; done
+          git diff --check
+          git add -- '*.html' css/section-navigation-consistency.css js/homepage-article-pool.js js/services-showroom.js js/premium-experience.js js/main.js
+          git diff --cached --name-only | python3 -c 'import sys; from pathlib import Path; ps=[Path(x.strip()) for x in sys.stdin if x.strip()]; assert ps and all(p.suffix==".html" or str(p) in {"css/section-navigation-consistency.css","js/homepage-article-pool.js","js/services-showroom.js","js/premium-experience.js","js/main.js"} for p in ps); assert not any(set(p.parts)&{"portal","login","cgm-client-portal-dev"} or p.name=="login.html" for p in ps)'
+          git config user.name 'CGM design consistency'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Stage III: consistent section navigation and guide labels" -m "$(cat /tmp/stage3-report.json)"
+          git push origin HEAD:stage3-design-consistency
