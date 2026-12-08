@@ -8,7 +8,7 @@
   var modalBody;
   var resultEl;
   var isOpen = false;
-  var closing = false;
+  var previousFocus;
 
   function buildModal() {
     modal = document.createElement('div');
@@ -27,6 +27,14 @@
           '<a class="btn btn-ghost" href="/chilterngardenmaintenance-updatedsite/guides/">Garden Guides</a>' +
         '</div>' +
       '</div>';
+    // Calculator output must never wait for a scroll-triggered reveal.
+    // The clone is not observed by the page's IntersectionObserver.
+    var style = document.createElement('style');
+    style.textContent =
+      '.calc-result[data-cgm-reveal], .calc-result [data-cgm-reveal], .calc-result-modal__body .calc-result, .calc-result-modal__body [data-cgm-reveal] { opacity:1 !important; transform:none !important; visibility:visible !important; transition:none !important; }' +
+      '.calc-result-modal .calc-result-modal__title { color:#fff !important; }' +
+      '.calc-result-modal { background:rgba(21,40,28,.8) !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }';
+    document.head.appendChild(style);
     document.body.appendChild(modal);
     modalBody = modal.querySelector('#calcModalBody');
     modal.addEventListener('click', function (event) {
@@ -46,6 +54,12 @@
     clone.removeAttribute('id');
     clone.hidden = false;
     clone.style.display = '';
+    [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('[data-cgm-reveal]'))).forEach(function (node) {
+      node.removeAttribute('data-cgm-reveal');
+    });
+    clone.style.opacity = '1';
+    clone.style.transform = 'none';
+    clone.style.visibility = 'visible';
     modalBody.innerHTML = '';
     modalBody.appendChild(clone);
     return !!clone.textContent.trim();
@@ -53,20 +67,19 @@
 
   function openModal() {
     if (!copyExactResult() || isOpen) return;
+    previousFocus = document.activeElement;
     isOpen = true;
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    resultEl.style.display = 'none';
+    modal.querySelector('#calcModalClose').focus();
   }
 
   function closeModal() {
     if (!modal || !isOpen) return;
-    closing = true;
     isOpen = false;
     modal.classList.remove('is-open');
     document.body.style.overflow = '';
-    if (resultEl) resultEl.style.display = '';
-    window.setTimeout(function () { closing = false; }, 350);
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
   }
 
   function init() {
@@ -74,19 +87,9 @@
     if (!resultEl) return;
     buildModal();
     var observer = new MutationObserver(function () {
-      if (closing || isOpen) return;
       if (!resultEl.hidden && resultEl.textContent.trim().length > 30) openModal();
     });
-    observer.observe(resultEl, { childList: true, subtree: true, attributes: true, characterData: true, attributeFilter: ['hidden', 'style'] });
-    document.querySelectorAll('button, input[type="submit"], a.btn').forEach(function (button) {
-      var label = (button.textContent || button.value || '').toLowerCase();
-      if (!/(calculate|get estimate|assess|get my|show result)/.test(label)) return;
-      button.addEventListener('click', function () {
-        window.setTimeout(function () {
-          if (!closing && !isOpen && !resultEl.hidden && resultEl.textContent.trim().length > 30) openModal();
-        }, 250);
-      });
-    });
+    observer.observe(resultEl, { childList: true, subtree: true, attributes: true, characterData: true, attributeFilter: ['hidden'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
