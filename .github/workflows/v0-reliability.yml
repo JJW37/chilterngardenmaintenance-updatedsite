@@ -1,0 +1,41 @@
+name: V.0 reliability repairs
+on:
+  push:
+    branches: [stage-v0-reliability]
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Restore exact existing asset paths and anchors
+        run: python3 scripts/v0-repair.py
+      - name: Validate sitemap and internal references
+        run: python3 scripts/v0-audit.py
+      - name: Verify changes restricted to approved scope
+        run: |
+          git diff --check
+          git diff --exit-code -- booking/ portal/ login/ functions/ cgm-client-portal-dev/ sitemap.xml robots.txt
+          python3 - <<'PY'
+          import subprocess,re
+          from pathlib import Path
+          changed=subprocess.check_output(['git','diff','--name-only'],text=True).splitlines()
+          for path in changed:
+              if path.endswith('.html'):
+                  old=subprocess.check_output(['git','show','HEAD:'+path],text=True)
+                  new=Path(path).read_text()
+                  for pattern in [r'<title>.*?</title>',r'<link[^>]*rel="canonical"[^>]*>',r'<h1\b[^>]*>.*?</h1>']:
+                      assert re.findall(pattern,old,re.S)==re.findall(pattern,new,re.S),path
+          print('Preserved page titles, canonical URLs and headings.')
+          PY
+      - name: Commit verified repairs only on test branch
+        run: |
+          git config user.name "CGM reliability build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Restore missing media paths, repair section links and record domain-switch checks"
+          git push origin HEAD:stage-v0-reliability
