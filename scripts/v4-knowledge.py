@@ -44,7 +44,7 @@ for p in sorted(x for f in ('tips','plants','guides') for x in Path(f).rglob('*.
   if m:
    body=m[1];nav=re.search(r'<nav class="breadcrumbs"[\s\S]*?</nav>',body)
    if nav:
-    rest=body[:nav.start()]+body[nav.end():]
+    rest=(body[:nav.start()]+body[nav.end():]).strip()
     out=out[:m.start()]+'<section class="page-header page-header-editorial kv-article-hero"><div class="container">'+nav[0]+'<div>'+rest+'</div>'+art(choose(s))+'</div></section>'+out[m.end():]
  elif p in [Path('tips/index.html'),Path('plants/index.html')]:
   kind='library'

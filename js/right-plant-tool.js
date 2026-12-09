@@ -50,6 +50,10 @@
     if (!root) return;
     buildUI(root);
     wireEvents(root);
+    if(document.querySelector('.cgm-knowledge-v4')){
+      var grid=root.querySelector('.rprp-tool__grid');
+      if(grid){var d=document.createElement('details');d.className='kv-compact kv-condition-fields';d.open=!window.matchMedia('(max-width:768px)').matches;var s=document.createElement('summary');s.textContent='Refine light, height, colour and other conditions';grid.before(d);d.append(s,grid);}
+    }
     loadPlants();
     loadTowns();
   }
@@ -415,7 +419,7 @@
       if (pets === 'safe') {
         var safety = plant.safety || {};
         if (safety.toxicity === 'none' || safety.toxicity === 'low') {
-          reasons.push({priority: 2, text: 'Non-toxic - safe for pets and children.'});
+          reasons.push({priority: 2, text: 'Listed as low or no toxicity in our plant data; check species-specific safety.'});
         } else if (safety.toxicity === 'high' || safety.toxicity === 'moderate') {
           return;
         }
@@ -537,8 +541,8 @@
       name.textContent=p.name;reason.textContent=m.reasons.slice(0,2).map(function(r){return r.text;}).join(' ');link.textContent='View plant profile →';copy.append(name,reason,link);a.append(copy);grid.append(a);
     });
     var actions=document.createElement('div');actions.className='kv-match-actions';
-    if(matches.length){var all=document.createElement('button');all.type='button';all.className='btn btn-primary';all.textContent='Explore all '+totalMatched+' matches →';all.addEventListener('click',function(){dialog.close();root.dispatchEvent(new CustomEvent('cgm:plant-catalogue',{detail:{slugs:matches.map(function(m){return m.plant.slug;})}}));});actions.append(all);}
-    var edit=document.createElement('button');edit.type='button';edit.className='btn btn-ghost';edit.textContent='Refine conditions';edit.addEventListener('click',function(){dialog.close();var form=document.querySelector('.rprp-tool__form-wrap');if(form)form.open=true;document.getElementById('rprp-sun').focus();});actions.append(edit);
+    if(matches.length){var all=document.createElement('button');all.type='button';all.className='btn btn-primary';all.textContent='Explore all '+totalMatched+' matches →';all.addEventListener('click',function(){active=null;dialog.close();root.dispatchEvent(new CustomEvent('cgm:plant-catalogue',{detail:{slugs:matches.map(function(m){return m.plant.slug;})}}));});actions.append(all);}
+    var edit=document.createElement('button');edit.type='button';edit.className='btn btn-ghost';edit.textContent='Refine conditions';edit.addEventListener('click',function(){active=null;dialog.close();var form=document.querySelector('.rprp-tool__form-wrap');if(form)form.open=true;var advanced=document.querySelector('.kv-condition-fields');if(advanced)advanced.open=true;document.getElementById('rprp-sun').focus();});actions.append(edit);
     dialog.append(actions);root.append(dialog);dialog.querySelector('[data-kv-close]').addEventListener('click',function(){dialog.close();});dialog.addEventListener('close',function(){if(active&&active.isConnected)active.focus();});dialog.showModal();
     if(typeof gtag==='function')gtag('event','rprp_search',{results_count:Math.min(4,matches.length),total_matched:totalMatched,page_path:window.location.pathname});
   }

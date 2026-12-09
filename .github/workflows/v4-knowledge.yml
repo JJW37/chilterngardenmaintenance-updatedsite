@@ -17,6 +17,17 @@ jobs:
           node --check js/right-plant-tool.js
           git diff --check
           git diff --exit-code -- booking/ portal/ login/ functions/ sitemap.xml robots.txt
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test responsive pages and plant matching
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/v4-browser.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs
       - name: Save verified templates
         run: |
           git config user.name "CGM knowledge build"
