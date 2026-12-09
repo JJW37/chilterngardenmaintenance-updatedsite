@@ -1,0 +1,36 @@
+name: V.1 design system validation
+on:
+  push:
+    branches: [stage-v1-design-system]
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply shared visual foundation
+        run: python3 scripts/v1-apply.py
+      - name: Verify only visual opt-in changed
+        run: |
+          python3 scripts/v1-verify.py
+          git diff --check
+      - name: Install browsers
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Cross-device and interaction checks
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/v1-browser.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs
+      - name: Save verified changes to test branch
+        run: |
+          git config user.name "CGM design validation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Apply unified design foundation to verified public pages"
+          git push origin HEAD:stage-v1-design-system
