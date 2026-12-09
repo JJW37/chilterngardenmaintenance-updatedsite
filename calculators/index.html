@@ -32,8 +32,10 @@
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/section-navigation-consistency.css?v=20261208-sticky2">
   <script src="/chilterngardenmaintenance-updatedsite/js/sticky-section-navigation.js?v=20261208-sticky2" defer></script>
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/cgm-design-v1.css?v=20261209v1" data-cgm-design-system>
+  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/calculators-v6.css?v=20261209v6">
+  <script src="/chilterngardenmaintenance-updatedsite/js/calculators-v6.js?v=20261209v6" defer></script>
 </head>
-<body class="cgm-design-v1 cgm-sticky-section-page">
+<body class="cgm-calculator-v6 cgm-design-v1 cgm-sticky-section-page">
 
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;padding:.75rem 1.25rem;background:var(--forest,#102019);color:#fff;text-decoration:none;border-radius:0 0 8px 0;font-size:.9rem;font-family:var(--sans,system-ui,sans-serif);}
@@ -105,7 +107,6 @@
 
   <!-- ============== HERO (editorial, full-bleed image, asymmetric text) ============== -->
   <section class="hero estimator-hero" id="estimator-hero" data-estimator-chapter="hero" data-estimator-chapter-title="Start here" style="min-height:72vh;display:flex;align-items:flex-end;padding:0;">
-    <div class="hero-bg" style="background:#102019;"><img src="/chilterngardenmaintenance-updatedsite/images/project/tools-planning.webp" alt="Garden planning tools, measuring tape, notebook, seed packets on a wooden bench" style="opacity:0.55;" loading="eager"></div>
     <div class="container estimator-hero__container" style="position:relative;z-index:2;width:100%;padding:6rem 1.5rem 5rem;">
       <div class="estimator-hero__content" style="max-width:46rem;">
         <div class="editorial-kicker estimator-hero__kicker" style="color:rgba(255,255,255,0.9);background:rgba(21,40,28,0.55);padding:.45rem .85rem;border-radius:2px;backdrop-filter:blur(4px);display:inline-block;">
@@ -118,7 +119,7 @@
           <a class="btn btn-whatsapp btn-lg" href="https://wa.me/447467657459" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg> Ask us first</a>
         </div>
       </div>
-      <aside class="estimator-hero__index" aria-label="Garden Tools &amp; Planners facts">
+      <aside class="estimator-hero__index" aria-label="Garden Tools &amp; Planners facts"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="16" width="90" height="88" rx="6"/><path d="M15 42h90M60 42v62M15 73h90M26 29h25M30 53v9m-5-4h10M76 58h17M26 88h16M78 84l10 10m0-10-10 10"/></svg></div>
         <strong>Garden Tools &amp; Planners</strong>
         <div class="estimator-hero__stats">
           <div><b>07</b><span>garden diagnostics</span></div>
@@ -231,43 +232,43 @@
         </div>
       </div>
       <div class="editorial-calc-grid estimator-library__grid">
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess clear" href="/chilterngardenmaintenance-updatedsite/calculators/clearance.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess clear" href="/chilterngardenmaintenance-updatedsite/calculators/clearance.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 94H103M26 85V25M26 44l-13-13m13 24 15-19M48 85V42m0 18-14-13m14 3 15-20M76 85V30m0 24-15-14m15 7 17-18M96 85V56"/><path d="M12 105h96" stroke-dasharray="3 5"/></svg></div>
           <div class="editorial-calc-card__num">01 &middot; Clearance</div>
           <h3 class="editorial-calc-card__title">Garden Clearance Level</h3>
           <p class="editorial-calc-card__body">Assesses size, overgrowth, access, brambles, waste and goal. Outputs Level 1 (tidy) to Level 4 (complex recovery).</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess care" href="/chilterngardenmaintenance-updatedsite/calculators/maintenance.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess care" href="/chilterngardenmaintenance-updatedsite/calculators/maintenance.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="23" width="84" height="81" rx="5"/><path d="M18 45h84M38 15v16m44-16v16M31 60l4 5 8-10m11 7h32M31 77l4 5 8-10m11 7h32M31 94h55"/></svg></div>
           <div class="editorial-calc-card__num">02 &middot; Care</div>
           <h3 class="editorial-calc-card__title">Garden Care Assessment</h3>
           <p class="editorial-calc-card__body">Scores area, planting complexity, specialist features and responsibility level. Outputs CGM Care Level 1 (Essential) to 4 (Managed).</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore lawn plan" href="/chilterngardenmaintenance-updatedsite/calculators/lawn.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore lawn plan" href="/chilterngardenmaintenance-updatedsite/calculators/lawn.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 80H108M12 93H108M25 80Q24 47 15 40M25 80Q34 50 40 37M52 80Q48 41 43 25M52 80Q60 49 66 34M80 80Q78 48 72 40M80 80Q90 49 100 36M25 82l-8 10m35-10 10 10m18-10-6 10"/></svg></div>
           <div class="editorial-calc-card__num">03 &middot; Lawn</div>
           <h3 class="editorial-calc-card__title">Lawn Renovation Planner</h3>
           <p class="editorial-calc-card__body">Recommends a precise grass seed blend with cultivars and sowing rates. Includes a 10-step renovation method.</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore plan lawn" href="/chilterngardenmaintenance-updatedsite/calculators/wildflower.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore plan lawn" href="/chilterngardenmaintenance-updatedsite/calculators/wildflower.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 101V42M60 101V28M90 101V53M30 75Q16 75 16 63Q29 63 30 75M60 71Q75 69 77 58Q64 58 60 71M90 83Q104 81 104 69Q91 69 90 83"/><circle cx="30" cy="35" r="10"/><circle cx="60" cy="20" r="12"/><circle cx="90" cy="46" r="10"/></svg></div>
           <div class="editorial-calc-card__num">04 &middot; Wildflower</div>
           <h3 class="editorial-calc-card__title">Wildflower Seed Selector</h3>
           <p class="editorial-calc-card__body">Matches soil, light, colour and look to a wildflower seed mix with botanical names and percentages. Includes a Chiltern chalk meadow mix.</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess restore clear" href="/chilterngardenmaintenance-updatedsite/calculators/pressure-wash.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="assess restore clear" href="/chilterngardenmaintenance-updatedsite/calculators/pressure-wash.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 81H105V104H15ZM45 81v23m30-23v23M15 92h90M28 18l31 31m-9-9 9-9 16 16-9 9M69 55l20 13M65 61l12 17M75 50l23 6"/></svg></div>
           <div class="editorial-calc-card__num">05 &middot; Pressure Wash</div>
           <h3 class="editorial-calc-card__title">Pressure Washing Level</h3>
           <p class="editorial-calc-card__body">Assesses surface area, algae, time since last wash, moss and water supply. Outputs Level 1 (light clean) to 4 (major recovery).</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="plan screen" href="/chilterngardenmaintenance-updatedsite/calculators/privacy-planner.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="plan screen" href="/chilterngardenmaintenance-updatedsite/calculators/privacy-planner.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 99H108M17 98V47H103V98M27 47v51m17-51v51m17-51v51m17-51v51m17-51v51M22 42Q19 17 39 17Q60 9 68 28Q86 9 100 24V42"/><path d="M12 30h14m-7-7 7 7-7 7"/></svg></div>
           <div class="editorial-calc-card__num">06 &middot; Privacy</div>
           <h3 class="editorial-calc-card__title">Privacy Plant Planner</h3>
           <p class="editorial-calc-card__body">Premium diagnostic. Scores 18 screening plants against your conditions. Produces ranked list, arrangement, privacy score and seasonal calendar.</p>
           <span class="editorial-calc-card__cta">Open tool &rarr;</span>
         </a>
-        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore lawn assess" href="/chilterngardenmaintenance-updatedsite/calculators/lawn-recovery.html">
+        <a class="editorial-calc-card" data-estimator-card data-estimator-tags="restore lawn assess" href="/chilterngardenmaintenance-updatedsite/calculators/lawn-recovery.html"><div class="cv-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 80H107M13 94H107M27 80V52m0 18-12-9m12 2 11-15M60 80V36m0 18-13-14m13 9 15-20M92 80V20m0 24-11-13m11 7 12-17"/><path d="M17 32 48 20l25 3 28-13m-10 0h10v10"/></svg></div>
           <div class="editorial-calc-card__num">07 &middot; Lawn Recovery</div>
           <h3 class="editorial-calc-card__title">Lawn Recovery Predictor</h3>
           <p class="editorial-calc-card__body">Diagnoses across 14 factors including moss, weeds, bare patches, shade, drainage. Produces recovery score, named diagnosis, action plan and timeline.</p>
