@@ -1,0 +1,36 @@
+name: V.6 calculator studio
+on:
+  push:
+    branches: [stage-v6-calculator-studio]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply and validate calculator templates
+        run: |
+          python3 scripts/v6-calculators.py
+          node --check js/calculators-v6.js
+          git diff --check
+          git diff --exit-code -- booking/ portal/ login/ functions/ sitemap.xml robots.txt
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Validate all tools and exact result copies
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/v6-browser.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs
+      - name: Save verified templates
+        run: |
+          git config user.name "CGM calculator build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calculators/
+          git commit -m "Apply verified calculator studio templates"
+          git push origin HEAD:stage-v6-calculator-studio
