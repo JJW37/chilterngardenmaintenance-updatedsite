@@ -1,0 +1,27 @@
+name: B.8 website audit
+on:
+  push:
+    branches: [stage4b-final-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Full sitemap and source audit
+        run: python3 scripts/audit-site-b8.py
+      - name: Verify public development deployment
+        run: python3 scripts/audit-public-b8.py
+      - name: Install browsers
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Browser and synthetic quote checks
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/audit-browser-b8.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs
