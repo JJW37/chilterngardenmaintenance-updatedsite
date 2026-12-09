@@ -1,0 +1,60 @@
+name: Check passport and panorama refinement
+on:
+  push:
+    branches: [passport-and-panorama-refinement]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate repeatable catalogue
+        run: |
+          node scripts/build-portfolio.cjs
+          git diff --exit-code
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check both pages on desktop and mobile
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat >/tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='http://localhost:8765/chilterngardenmaintenance-updatedsite/';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:width===390?2:1,hasTouch:width===390,isMobile:width===390});
+              await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+              await page.goto(base+'garden-passport/',{waitUntil:'domcontentloaded'});
+              const main=page.locator('.gp-client');
+              assert.equal(await main.locator('h1').textContent(),'Your Garden Passport.');
+              assert.ok((await main.textContent()).includes('exclusively'));
+              assert.ok(!/£|subscription|order your tags|pricing/i.test(await main.textContent()));
+              const pic=main.locator('.gp-plaque img');await pic.evaluate(i=>i.decode());
+              assert.ok(await pic.isVisible());
+              assert.ok((await pic.evaluate(i=>i.currentSrc)).includes('passport-qr-01.webp'));
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'passport overflow');
+              const contrast=await main.locator('h1').evaluate(e=>({color:getComputedStyle(e).color,background:getComputedStyle(e.closest('main')).backgroundColor}));
+              console.log('Passport',width,contrast,await pic.boundingBox());
+              await page.goto(base+'portfolio/oxford-garden-renovation-management.html',{waitUntil:'domcontentloaded'});
+              const panos=page.locator('.pe-panorama-image');assert.equal(await panos.count(),2);
+              for(const p of await panos.all()){
+                const d=await p.evaluate(async i=>{i.loading='eager';await i.decode();return {src:i.currentSrc,w:i.getBoundingClientRect().width,natural:i.naturalWidth,srcset:i.getAttribute('srcset')}});
+                assert.ok(!d.src.includes('-small'));assert.ok(d.natural>=1492);assert.ok(d.w<=d.natural+1);assert.equal(d.srcset,null);
+                console.log('Panorama',width,d);
+              }
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'project overflow');
+              if(width===390){const el=page.locator('[data-pe-panorama]').first();await el.evaluate(e=>e.scrollLeft=150);assert.ok(await el.evaluate(e=>e.scrollLeft>0));}
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
