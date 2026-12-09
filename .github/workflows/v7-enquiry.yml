@@ -1,0 +1,23 @@
+name: V.7 enquiry browser validation
+on:
+  push:
+    branches: [stage-v7-enquiry-journey]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Validate enquiry UI and mocked submissions
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/v7-enquiry-browser.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs

@@ -27,8 +27,9 @@
   <script src="/chilterngardenmaintenance-updatedsite/js/analytics.js?v=20260713a"></script>
   
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/mobile-accessibility.css?v=20261208-stage1" data-cgm-mobile-accessibility>
+  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/enquiry-v7.css?v=20261209v7">
 </head>
-<body class="booking-page">
+<body class="booking-page cgm-enquiry-v7">
 
 <style>
 .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;padding:.75rem 1.25rem;background:var(--forest,#102019);color:#fff;text-decoration:none;border-radius:0 0 8px 0;font-size:.9rem;font-family:var(--sans,system-ui,sans-serif);}
@@ -85,8 +86,9 @@
     <div class="quote-hero-bg"><img src="/chilterngardenmaintenance-updatedsite/images/hero-garden.jpg" alt="Beautiful Chiltern garden"></div>
     <div class="container">
       <h1>Get a Quote</h1>
-      <p>Tell us about your problem, and what solution you need. We will try to respond within 12 to 36 hours, Monday to Sunday. You can get in contact either by WhatsApp or by using the quote form below.</p>
+      <p>Tell us what you would like to improve in your garden. We aim to respond within 12 to 36 hours, Monday to Sunday.</p>
       <div class="hero-actions" style="margin-top:1.5rem;">
+        <a class="btn btn-primary btn-lg qv-start" href="#quote-request">Start your enquiry <span aria-hidden="true">↓</span></a>
         <a class="btn btn-whatsapp btn-lg" href="https://wa.me/447467657459" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg> WhatsApp Now</a>
       </div>
     </div>
@@ -96,13 +98,14 @@
     <div class="container">
       <div class="article-layout">
         <article class="article-body">
-          <h2>Quote Request Form</h2>
-          <p>Fill in the quote form below and we will aim to get back to you within 12 to 36 hours, Monday to Sunday. Thank you and we look forward to speaking with you.</p>
+          <h2 id="quote-request">Quote Request Form</h2>
+          <p class="qv-intro">Share your contact details and tell us what needs doing. Photos are optional and you can add as much or as little detail as you have.</p>
+          <div class="qv-reassurance" aria-label="Enquiry process"><span><b>01</b> Tell us about your garden</span><span><b>02</b> We review your enquiry</span><span><b>03</b> Arrange a free site visit</span></div>
 
-          <details class="quote-form-disclosure" id="quoteFormDisclosure">
+          <details class="quote-form-disclosure" id="quoteFormDisclosure" open>
             <summary class="quote-form-disclosure__summary">
-              <span class="quote-form-disclosure__label">Expand quote form</span>
-              <span class="quote-form-disclosure__hint">Takes about two minutes</span>
+              <span class="quote-form-disclosure__label">Your enquiry details</span>
+              <span class="quote-form-disclosure__hint">Approximately two minutes</span>
             </summary>
             <div class="quote-form-disclosure__body">
           <form id="quoteForm" action="mailto:hello@chilterngardenmaintenance.com" method="post" enctype="text/plain">
