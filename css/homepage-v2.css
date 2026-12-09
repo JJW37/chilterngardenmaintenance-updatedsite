@@ -1,0 +1,79 @@
+/* V.2 — homepage only. Retains all existing tools, comparisons and content. */
+.cgm-home-v2 {--home-green:#173629;--home-ivory:#faf8f2;--home-sage:#edf0e9;--home-rule:#d4dbd0;--home-gold:#a18447;color:#24382c}
+.cgm-home-v2 .hero.cgm-home-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0!important;max-height:none!important;padding:0!important;background:var(--home-green);color:#fff;align-items:stretch;overflow:hidden;isolation:isolate}
+.cgm-home-v2 .cgm-home-hero::before,.cgm-home-v2 .cgm-home-hero::after{display:none!important}
+.cgm-home-v2 .cgm-home-hero__copy{display:flex;align-items:center;padding:clamp(36px,5vw,82px);min-width:0}
+.cgm-home-v2 .cgm-home-hero__inner{width:100%;max-width:650px;margin-inline:auto}
+.cgm-home-v2 .cgm-home-eyebrow{font:600 12px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e2cf9d;margin-bottom:18px}
+.cgm-home-v2 .cgm-home-hero h1{font-size:clamp(42px,4.5vw,74px);line-height:1.03;color:#fff!important;margin:0 0 24px;text-shadow:none!important;text-wrap:balance}
+.cgm-home-v2 .cgm-home-hero h1 em{font-weight:400;color:#e2cf9d}
+.cgm-home-v2 .cgm-home-hero .editorial-lede{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.65;color:#f3f1e9!important;max-width:38rem;text-shadow:none}
+.cgm-home-v2 .cgm-home-hero .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.cgm-home-v2 .cgm-home-hero .hero-actions .btn-primary{background:#faf8f2!important;color:#173629!important;border-color:#faf8f2!important}
+.cgm-home-v2 .cgm-home-hero .hero-actions .btn-whatsapp{background:transparent!important;color:#fff!important;border:1px solid #bdcbbb!important}
+.cgm-home-v2 .cgm-home-hero__link{color:#f4e2b5;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.cgm-home-v2 .cgm-home-hero__photo{position:relative;min-width:0;min-height:500px;margin:0;overflow:hidden;background:#213a2c}
+.cgm-home-v2 .cgm-home-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.cgm-home-v2 .cgm-home-hero__photo figcaption{position:absolute;inset:auto 0 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center;padding:20px 24px;color:#fff;background:linear-gradient(transparent,rgba(15,31,23,.93));font:500 13px/1.5 var(--sans)}
+.cgm-home-v2 .cgm-home-hero__photo figcaption a{color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.cgm-home-v2 .editorial-intro{gap:clamp(16px,3vw,44px)}
+.cgm-home-v2 .editorial-intro .editorial-lede{font-family:var(--sans);font-size:16px;line-height:1.65;max-width:65ch}
+.cgm-home-v2 .cgm-home-intro{padding-block:clamp(30px,4vw,55px)}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;padding:0!important;background:none!important;border:0!important;overflow:visible!important}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell{grid-column:span 3;min-width:0;min-height:165px;display:flex!important;flex-direction:column;background:#fff!important;border:1px solid var(--home-rule)!important;border-radius:6px!important;box-shadow:none!important;padding:20px!important;transform:none!important}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell:nth-child(n+8){grid-column:span 4}
+.cgm-home-v2 .cgm-home-services .cgm-home-service-photo{grid-column:span 4;overflow:hidden;padding:0!important}
+.cgm-home-v2 .cgm-home-service-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.cgm-home-v2 .cgm-home-service-copy{padding:20px;display:flex;flex:1;flex-direction:column}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell h3{font-size:clamp(24px,2.1vw,30px);color:var(--home-green)!important;line-height:1.14;font-weight:600}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell p{font-size:14px;color:#45564b!important;line-height:1.6}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__num{color:#725b32!important;letter-spacing:.09em}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__arrow{color:var(--home-green)!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell:hover{border-color:#8ca28b!important;box-shadow:0 4px 16px rgba(23,54,41,.08)!important}
+.cgm-home-v2 .cgm-home-services .editorial-service-grid__cell::after,.cgm-home-v2 .cgm-home-services .editorial-service-grid-wrap__hint{display:none!important}
+.cgm-home-v2 .cgm-home-original-proof{padding-bottom:24px}
+.cgm-home-v2 .cgm-home-comparisons{background:var(--home-ivory);padding-block:clamp(30px,4vw,56px)}
+.cgm-home-v2 .cgm-home-comparisons .cgm-project-comparison{border:1px solid var(--home-rule);border-radius:6px;box-shadow:none}
+.cgm-home-v2 .cgm-home-comparisons .cgm-project-comparison h3{font-family:var(--serif);font-size:clamp(24px,2.5vw,32px);color:var(--home-green)}
+.cgm-home-v2 .cgm-home-method{background:var(--home-sage)}
+.cgm-home-v2 .cgm-home-method__grid{display:block;max-width:820px;margin-inline:auto}
+.cgm-home-v2 .cgm-home-method .editorial-feature__text{padding:0}
+.cgm-home-v2 .cgm-home-method .method-title-premium{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin-bottom:24px}
+.cgm-home-v2 .cgm-home-method .editorial-body{max-width:70ch}
+.cgm-home-v2 .cgm-home-proof{padding:28px 0!important}
+.cgm-home-v2 .cgm-home-proof .proof-strip{background:transparent;box-shadow:none;border:1px solid var(--home-rule);border-radius:6px}
+.cgm-home-v2 .cgm-home-proof .proof-strip__value{font-size:clamp(28px,3vw,44px)}
+.cgm-home-v2 .cgm-home-proof .proof-strip__label{font-size:13px;line-height:1.5}
+.cgm-home-v2 .cgm-home-tools .editorial-card-grid{gap:16px;background:none;border:0}
+.cgm-home-v2 .cgm-home-tools .editorial-card-grid__cell{border:1px solid var(--home-rule);border-radius:6px;box-shadow:none;min-width:0;padding:24px}
+.cgm-home-v2 .cgm-home-tool-icon{display:inline-flex;align-items:center;justify-content:center;color:#31533e;width:48px;height:48px;border-radius:50%;background:#edf0e9;margin-bottom:14px}
+.cgm-home-v2 .cgm-home-tools .editorial-card-grid__cell:last-child .cgm-home-tool-icon{background:#304b3c;color:#ead9ad}
+.cgm-home-v2 .cgm-home-tools .editorial-card-grid__cell h3{font-size:25px;line-height:1.15}
+.cgm-home-v2 .cgm-home-tools .editorial-card-grid__cell p{font-size:15px;line-height:1.55}
+.cgm-home-v2 .cgm-home-diagnosis .problem-diagnosis-accordion{border-radius:6px}
+.cgm-home-v2 .cgm-home-interlude{min-height:clamp(280px,40vw,420px)}
+.cgm-home-v2 .cgm-home-final{padding:clamp(36px,6vw,76px) 0}
+@media(min-width:769px) and (max-width:1000px){
+ .cgm-home-v2 .cgm-home-hero__copy{padding:32px}
+ .cgm-home-v2 .cgm-home-services .editorial-service-grid__cell:nth-child(n+4){grid-column:span 6}
+ .cgm-home-v2 .cgm-home-services .cgm-home-service-photo{grid-column:span 4}
+}
+@media(max-width:768px){
+ .cgm-home-v2 .hero.cgm-home-hero{grid-template-columns:minmax(0,1fr)}
+ .cgm-home-v2 .cgm-home-hero__copy{padding:32px 20px 22px}
+ .cgm-home-v2 .cgm-home-hero h1{font-size:clamp(40px,10vw,56px)}
+ .cgm-home-v2 .cgm-home-hero__photo{min-height:0;aspect-ratio:4/3}
+ .cgm-home-v2 .cgm-home-hero__photo figcaption{padding:12px 16px}
+ .cgm-home-v2 .cgm-home-services .editorial-service-grid,.cgm-home-v2 .cgm-home-services .editorial-service-grid-wrap{display:none!important}
+ .cgm-home-v2 .cgm-home-services .service-list-mobile{gap:12px!important}
+ .cgm-home-v2 .cgm-home-services .service-card-mobile{display:flex!important;gap:12px!important;align-items:center;justify-content:flex-start!important;padding:12px!important;background:#fff;border-color:var(--home-rule);border-radius:6px}
+ .cgm-home-v2 .cgm-home-services .service-card-mobile>img{width:88px;height:78px;flex:0 0 88px;object-fit:cover;border-radius:3px}
+ .cgm-home-v2 .cgm-home-services .service-card-mobile>div{flex:1;min-width:0}
+ .cgm-home-v2 .cgm-home-services .service-card-mobile__title{font-size:16px;line-height:1.25}
+ .cgm-home-v2 .cgm-home-services .service-card-mobile__sub{font-size:13px;line-height:1.4}
+ .cgm-home-v2 .cgm-home-method .method-title-premium{grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(26px,7vw,38px)}
+ .cgm-home-v2 .cgm-home-proof .proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cgm-home-v2 .cgm-home-proof .proof-strip__item{padding:16px 12px}
+ .cgm-home-v2 .cgm-home-tools .editorial-card-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+ .cgm-home-v2 .cgm-home-tools .editorial-card-grid__cell{padding:20px}
+}

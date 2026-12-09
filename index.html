@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/mobile-accessibility.css?v=20261208-stage1" data-cgm-mobile-accessibility>
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/stage4-comparisons.css?v=20261208">
   <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/cgm-design-v1.css?v=20261209v1" data-cgm-design-system>
+  <link rel="stylesheet" href="/chilterngardenmaintenance-updatedsite/css/homepage-v2.css?v=20261209v2">
 </head>
 <body class="cgm-design-v1">
 
@@ -94,25 +95,25 @@
       <a href="https://wa.me/447467657459" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </header>
-<main id="main-content">
+<main id="main-content" class="cgm-home-v2">
 
-  <!-- ============== HERO (editorial, full-bleed image, asymmetric text) ============== -->
-  <section class="hero" style="min-height:78vh;display:flex;align-items:flex-end;padding:0;">
-    <div class="hero-bg" style="background:#102019;"><img src="/chilterngardenmaintenance-updatedsite/images/hero-garden.jpg" alt="Beautifully maintained Chiltern garden in summer morning light" style="opacity:0.55;" srcset="/chilterngardenmaintenance-updatedsite/images/hero-garden-1024w.jpg 1024w, /chilterngardenmaintenance-updatedsite/images/hero-garden.jpg 1344w" sizes="(max-width: 768px) 1024px, 100vw" fetchpriority="high" loading="eager"></div>
-    <div class="container" style="position:relative;z-index:2;width:100%;padding:6rem 1.5rem 5rem;">
-      <div style="max-width:46rem;">
-        <h1 class="editorial-h1" style="color:#fff;text-shadow:0 2px 16px rgba(21,40,28,0.5);margin-top:1rem;">We improve gardens.<br><em style="font-family:var(--serif);font-weight:400;color:var(--gold-light);">Then keep them improving.</em></h1>
-        <p class="editorial-lede" style="color:rgba(255,255,255,0.94);max-width:36rem;text-shadow:0 1px 8px rgba(21,40,28,0.4);">Garden recovery, improvement and structured care across the Chilterns and Thames Valley. We assess the garden, understand what it needs, and plan work around its plants, conditions and seasons.</p>
-        <div class="hero-actions" style="margin-top:2rem;">
-          <a class="btn btn-primary btn-lg" href="/chilterngardenmaintenance-updatedsite/booking/">Show us your garden</a>
-          <a class="btn btn-whatsapp btn-lg" href="https://wa.me/447467657459" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg> WhatsApp</a>
-        </div>
+  <!-- ============== HERO: genuine CGM project, split editorial composition ============== -->
+  <section class="hero cgm-home-hero" aria-labelledby="home-hero-title">
+    <div class="cgm-home-hero__copy"><div class="cgm-home-hero__inner">
+      <p class="cgm-home-eyebrow">Garden restoration &amp; ongoing management</p>
+      <h1 class="editorial-h1" id="home-hero-title">We improve gardens.<br><em>Then keep them improving.</em></h1>
+      <p class="editorial-lede">Garden recovery, improvement and structured care across the Chilterns and Thames Valley. We assess the garden, understand what it needs, and plan work around its plants, conditions and seasons.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/chilterngardenmaintenance-updatedsite/booking/">Show us your garden</a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/447467657459" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-    </div>
+      <a class="cgm-home-hero__link" href="/chilterngardenmaintenance-updatedsite/portfolio/">Explore our work &rarr;</a>
+    </div></div>
+    <figure class="cgm-home-hero__photo"><img src="/chilterngardenmaintenance-updatedsite/images/project/management-collection/seed-04.webp" alt="The lawn re-established after CGM garden renovation in Oxford" width="1200" height="1600" srcset="/chilterngardenmaintenance-updatedsite/images/project/management-collection/seed-04-small.webp 480w, /chilterngardenmaintenance-updatedsite/images/project/management-collection/seed-04.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" fetchpriority="high" decoding="async" loading="eager"><figcaption><span>CGM project &middot; Oxford</span><a href="/chilterngardenmaintenance-updatedsite/portfolio/oxford-garden-renovation-management.html">View project &rarr;</a></figcaption></figure>
   </section>
 
   <!-- ============== EDITORIAL INTRO (replaces home-explore 9-tile grid) ============== -->
-  <section class="section-editorial">
+  <section class="section-editorial cgm-home-intro">
     <div class="container">
       <div class="editorial-intro">
         <div class="editorial-intro__kicker-block">
@@ -127,32 +128,163 @@
     </div>
   </section>
 
-  <!-- ============== PROOF STRIP (animated tickers, concrete facts) ============== -->
-  <section class="section-editorial-tight" style="padding-top:0;">
+  <!-- ============== SERVICES (editorial grid, replaces 9 equal cards) ============== -->
+  <section class="section-editorial section-tinted cgm-home-services" id="home-services">
     <div class="container">
-      <div class="proof-strip proof-strip--ticker">
-        <div class="proof-strip__item">
-          <div class="proof-strip__value" data-ticker-target="100" data-ticker-prefix="">0<span class="proof-strip__value-suffix">+</span></div>
-          <div class="proof-strip__label">Garden projects across the Chilterns and Thames Valley</div>
+      <div class="editorial-intro" style="margin-bottom:3rem;">
+        <div class="editorial-intro__kicker-block">
+          <span class="editorial-kicker">What we do</span>
         </div>
-        <div class="proof-strip__item">
-          <div class="proof-strip__value" data-ticker-target="78" data-ticker-suffix="%">0<span class="proof-strip__value-suffix">%</span></div>
-          <div class="proof-strip__label">Repeat client percentage, gardens we keep, not just visit once</div>
+        <div>
+          <h2 class="editorial-h2">Ten services. One team. One garden.</h2>
+          <p class="editorial-lede">Every service is delivered by the same team that maintains the garden, so the people who clear it also know how it should look six months later.</p>
         </div>
-        <div class="proof-strip__item">
-          <div class="proof-strip__value" data-ticker-target="36" data-ticker-prefix="12-">0<span class="proof-strip__value-suffix"> hrs</span></div>
-          <div class="proof-strip__label">Average response time on WhatsApp, Mon-Sun</div>
-        </div>
-        <div class="proof-strip__item">
-          <div class="proof-strip__value" data-ticker-target="4" data-ticker-suffix="+">0<span class="proof-strip__value-suffix">+</span></div>
-          <div class="proof-strip__label">Counties covered, Oxfordshire, Buckinghamshire, Berkshire, Bedfordshire</div>
-        </div>
+      </div>
+
+      <!-- Desktop editorial grid -->
+      <div class="editorial-service-grid">
+        <a class="editorial-service-grid__cell cgm-home-service-photo" href="/chilterngardenmaintenance-updatedsite/services/garden-clearance.html">
+          <img src="/chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01.webp" alt="Cleared garden border following CGM work in Princes Risborough" width="1600" height="1200" srcset="/chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01-small.webp 640w, /chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01.webp 1600w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async">
+          <div class="cgm-home-service-copy">
+            <div class="editorial-service-grid__num">01 &middot; Most requested</div>
+            <h3>Garden Clearance</h3>
+            <p>Clear overgrown gardens properly, brambles, ivy, half-dead shrubs, broken fencing. We don't just strim and go.</p>
+            <span class="editorial-service-grid__arrow">See clearance work &rarr;</span>
+          </div>
+        </a>
+        <a class="editorial-service-grid__cell cgm-home-service-photo" href="/chilterngardenmaintenance-updatedsite/services/garden-maintenance.html"><img src="/chilterngardenmaintenance-updatedsite/images/project/portfolio-thumbnails/view-04-after.jpg" alt="Restored arrival courtyard and borders in Oxfordshire" width="480" height="360" srcset="/chilterngardenmaintenance-updatedsite/images/project/portfolio-thumbnails/view-04-after.jpg 480w, /chilterngardenmaintenance-updatedsite/images/project/premium-oxfordshire-garden-uplift/view-04-after.jpg 1600w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async"><div class="cgm-home-service-copy">
+          <div class="editorial-service-grid__num">02</div>
+          <h3>Garden Maintenance</h3>
+          <p>Regular care visits, planned around the garden's year.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </div></a>
+        <a class="editorial-service-grid__cell cgm-home-service-photo" href="/chilterngardenmaintenance-updatedsite/services/lawn-recovery.html"><img src="/chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-960w.webp" alt="Lawn restoration with defined garden borders" width="960" height="443" srcset="/chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-480w.webp 480w, /chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-960w.webp 960w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async"><div class="cgm-home-service-copy">
+          <div class="editorial-service-grid__num">03</div>
+          <h3>Lawn Recovery</h3>
+          <p>Diagnose, scarify, aerate, overseed. Lawns that come back.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </div></a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/hedge-cutting.html">
+          <div class="editorial-service-grid__num">04</div>
+          <h3>Hedge Cutting</h3>
+          <p>Cut and shape hedges at the right time of year for the species.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/soft-landscaping.html">
+          <div class="editorial-service-grid__num">05</div>
+          <h3>Soft Landscaping</h3>
+          <p>Planting, borders, beds. Right plant, right place.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/pressure-washing.html">
+          <div class="editorial-service-grid__num">06</div>
+          <h3>Pressure Washing</h3>
+          <p>Patios, paths, driveways. Cleaned without damaging the surface.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/fencing.html">
+          <div class="editorial-service-grid__num">07</div>
+          <h3>Fencing</h3>
+          <p>Install and repair. Closeboard, featheredge, post and rail.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-design.html">
+          <div class="editorial-service-grid__num">08</div>
+          <h3>Garden Design</h3>
+          <p>Design and planting plans that work with the conditions you have.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html">
+          <div class="editorial-service-grid__num">09</div>
+          <h3>Garden Analysis Report</h3>
+          <p>Diagnose what's wrong before you spend money fixing it.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/decking-replacement.html">
+          <div class="editorial-service-grid__num">10</div>
+          <h3>Decking Replacement</h3>
+          <p>Replace worn timber decking and renew outdoor seating areas.</p>
+          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
+        </a>
+      </div>
+
+      <!-- Mobile: single substantial card per row -->
+      <div class="service-list-mobile" style="display:none;">
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-clearance.html"><img src="/chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01.webp" alt="Cleared garden border following CGM work in Princes Risborough" width="1600" height="1200" srcset="/chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01-small.webp 640w, /chilterngardenmaintenance-updatedsite/images/project/management-collection/risborough-planting-01.webp 1600w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async">
+          <div>
+            <div class="service-card-mobile__title">Garden Clearance</div>
+            <div class="service-card-mobile__sub">Clear overgrown gardens properly</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-maintenance.html"><img src="/chilterngardenmaintenance-updatedsite/images/project/portfolio-thumbnails/view-04-after.jpg" alt="Restored arrival courtyard and borders in Oxfordshire" width="480" height="360" srcset="/chilterngardenmaintenance-updatedsite/images/project/portfolio-thumbnails/view-04-after.jpg 480w, /chilterngardenmaintenance-updatedsite/images/project/premium-oxfordshire-garden-uplift/view-04-after.jpg 1600w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async">
+          <div>
+            <div class="service-card-mobile__title">Garden Maintenance</div>
+            <div class="service-card-mobile__sub">Regular care visits, planned around the year</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/lawn-recovery.html"><img src="/chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-960w.webp" alt="Lawn restoration with defined garden borders" width="960" height="443" srcset="/chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-480w.webp 480w, /chilterngardenmaintenance-updatedsite/images/project/stage4-comparisons/lawn-restoration-after-960w.webp 960w" sizes="(max-width:768px) 110px, 33vw" loading="lazy" decoding="async">
+          <div>
+            <div class="service-card-mobile__title">Lawn Recovery</div>
+            <div class="service-card-mobile__sub">Diagnose, scarify, aerate, overseed</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <details class="service-list-mobile-more"><summary>View seven more services <span aria-hidden="true">+</span></summary><div class="service-list-mobile-more__items"><a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/hedge-cutting.html">
+          <div>
+            <div class="service-card-mobile__title">Hedge Cutting</div>
+            <div class="service-card-mobile__sub">Cut and shape at the right time of year</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/soft-landscaping.html">
+          <div>
+            <div class="service-card-mobile__title">Soft Landscaping</div>
+            <div class="service-card-mobile__sub">Planting, borders, beds</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/pressure-washing.html">
+          <div>
+            <div class="service-card-mobile__title">Pressure Washing</div>
+            <div class="service-card-mobile__sub">Patios, paths, driveways</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/fencing.html">
+          <div>
+            <div class="service-card-mobile__title">Fencing</div>
+            <div class="service-card-mobile__sub">Install and repair</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-design.html">
+          <div>
+            <div class="service-card-mobile__title">Garden Design</div>
+            <div class="service-card-mobile__sub">Design and planting plans</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html">
+          <div>
+            <div class="service-card-mobile__title">Garden Analysis Report</div>
+            <div class="service-card-mobile__sub">Diagnose before you spend money</div>
+          </div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/decking-replacement.html">
+          <div><div class="service-card-mobile__title">Decking Replacement</div><div class="service-card-mobile__sub">Replace worn timber decking</div></div>
+          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+      </details>
       </div>
     </div>
   </section>
 
   <!-- ============== EDITORIAL FEATURE: before/after storytelling ============== -->
-  <section class="section-editorial-loose">
+  <section class="section-editorial-loose cgm-home-original-proof">
     <div class="container">
       <div class="editorial-feature">
         <div class="editorial-feature__media">
@@ -185,7 +317,7 @@
   </section>
 
 
-  <section class="cgm-project-comparisons" aria-labelledby="cgm-comparison-heading">
+  <section class="cgm-project-comparisons cgm-home-comparisons" aria-labelledby="cgm-comparison-heading">
     <div class="container">
       <div class="cgm-project-comparisons__intro">
         <span class="editorial-kicker">Real CGM projects</span>
@@ -241,8 +373,47 @@
       <div class="cgm-project-comparisons__cta"><a href="/chilterngardenmaintenance-updatedsite/booking/">Request a quote</a><a href="/chilterngardenmaintenance-updatedsite/portfolio/">Explore our portfolio</a></div>
     </div>
   </section>
+  <!-- ============== EDITORIAL FEATURE: working process ============== -->
+  <section class="section-editorial-loose cgm-home-method">
+    <div class="container">
+      <div class="editorial-feature cgm-home-method__grid">
+        <div class="editorial-feature__text">
+          <span class="editorial-kicker">How we actually work</span>
+          <h2 class="editorial-h2 method-title-premium"><span>Right plant.</span><span>Right place.</span><span>Right time.</span><span>Right job.</span></h2>
+          <p class="editorial-body">A plant in the wrong place will always struggle. A job done at the wrong time of year will undo itself. We choose plants that suit the soil, light and moisture of each spot in the garden, and we do each job when it will actually take.</p>
+          <p class="editorial-body">A mulch in spring saves hours of weeding in summer. A regular feed keeps plants healthier than a panic feed when they're struggling. If a plant is past saving, we'll say so. If a cheaper option exists, we'll tell you about it.</p>
+          <p><a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" style="font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--forest-dark);border-bottom:2px solid var(--gold);padding-bottom:2px;text-decoration:none;">Read the CGM Method &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PROOF STRIP (animated tickers, concrete facts) ============== -->
+  <section class="section-editorial-tight cgm-home-proof" style="padding-top:0;">
+    <div class="container">
+      <div class="proof-strip proof-strip--ticker">
+        <div class="proof-strip__item">
+          <div class="proof-strip__value" data-ticker-target="100" data-ticker-prefix="">0<span class="proof-strip__value-suffix">+</span></div>
+          <div class="proof-strip__label">Garden projects across the Chilterns and Thames Valley</div>
+        </div>
+        <div class="proof-strip__item">
+          <div class="proof-strip__value" data-ticker-target="78" data-ticker-suffix="%">0<span class="proof-strip__value-suffix">%</span></div>
+          <div class="proof-strip__label">Repeat client percentage, gardens we keep, not just visit once</div>
+        </div>
+        <div class="proof-strip__item">
+          <div class="proof-strip__value" data-ticker-target="36" data-ticker-prefix="12-">0<span class="proof-strip__value-suffix"> hrs</span></div>
+          <div class="proof-strip__label">Average response time on WhatsApp, Mon-Sun</div>
+        </div>
+        <div class="proof-strip__item">
+          <div class="proof-strip__value" data-ticker-target="4" data-ticker-suffix="+">0<span class="proof-strip__value-suffix">+</span></div>
+          <div class="proof-strip__label">Counties covered, Oxfordshire, Buckinghamshire, Berkshire, Bedfordshire</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============== GARDENING INTELLIGENCE (differentiating tools showcase) ============== -->
-  <section class="section-editorial-loose">
+  <section class="section-editorial-loose cgm-home-tools" id="home-tools">
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:3rem;">
         <div class="editorial-intro__kicker-block">
@@ -255,34 +426,34 @@
         </div>
       </div>
       <div class="editorial-card-grid">
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/calculators/">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/calculators/"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2"/></svg></span>
           <h3>Garden cost estimators</h3>
           <p>Seven interactive tools that assess clearance, care, lawn, wildflower and pressure washing levels, tailored to your garden, not generic.</p>
           <span class="editorial-card-grid__arrow">Open tools &rarr;</span>
         </a>
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/plants/">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/plants/"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10m0 2C4 12 3 7 3 3c6 0 9 4 9 9Zm0 4c0-7 4-10 9-10 0 6-4 10-9 10Z"/></svg></span>
           <h3>Plant library</h3>
           <p>130 plants profiled with soil, light, drainage and chalk tolerance data, all mapped to Chiltern conditions.</p>
           <span class="editorial-card-grid__arrow">Browse plants &rarr;</span>
         </a>
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/locations/calendar.html">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/locations/calendar.html"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <h3>Local garden intelligence</h3>
           <p>65 town pages with soil pH, rainfall, drainage, frost pockets and seasonal calendars, research-grade, free.</p>
           <span class="editorial-card-grid__arrow">Find your town &rarr;</span>
         </a>
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/locations/">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/locations/"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h2m4 0h2"/></svg></span>
           <h3>Seasonal calendar</h3>
           <p>12-month garden calendar per town, what to do, when to do it, what's in flower, what to watch for.</p>
           <span class="editorial-card-grid__arrow">See calendar &rarr;</span>
         </a>
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h3"/></svg></span>
           <h3>Garden analysis report</h3>
           <p>A structured diagnosis of what's actually wrong with your garden, before you spend money fixing symptoms.</p>
           <span class="editorial-card-grid__arrow">Request report &rarr;</span>
         </a>
-        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/garden-passport/" style="background:var(--forest-dark);color:#fff;">
+        <a class="editorial-card-grid__cell" href="/chilterngardenmaintenance-updatedsite/garden-passport/" style="background:var(--forest-dark);color:#fff;"><span class="cgm-home-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="13" width="4" height="4"/></svg></span>
           <h3 style="color:#fff;">Plant passport</h3>
-          <p style="color:rgba(255,255,255,0.85);">QR-coded plant tags for your garden, scan to see each plant's care, pruning window, and seasonal jobs. Subscription or one-off.</p>
+          <p style="color:rgba(255,255,255,0.85);">QR-coded plant tags for your garden, scan to see each plant's care, pruning window, and seasonal jobs. Available exclusively to CGM garden management clients.</p>
           <span class="editorial-card-grid__arrow" style="color:var(--gold);">Find out more &rarr;</span>
         </a>
       </div>
@@ -290,7 +461,7 @@
   </section>
 
   <!-- ============== PROBLEM DIAGNOSIS (compact interactive decision tool) ============== -->
-  <section class="section-editorial section-tinted" id="problem-diagnosis">
+  <section class="section-editorial section-tinted cgm-home-diagnosis" id="problem-diagnosis">
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:2rem;">
         <div class="editorial-intro__kicker-block">
@@ -372,8 +543,8 @@
   </section>
 
   <!-- ============== PHOTO INTERLUDE: dark, full-bleed, editorial pause ============== -->
-  <section class="photo-interlude">
-    <img class="photo-interlude__img" src="/chilterngardenmaintenance-updatedsite/images/project/interlude-lawn-stripes.webp" alt="A calm garden border and lawn maintained with care" loading="lazy" decoding="async">
+  <section class="photo-interlude cgm-home-interlude">
+    <img class="photo-interlude__img" src="/chilterngardenmaintenance-updatedsite/images/project/premium-oxfordshire-garden-uplift/view-03-after.jpg" alt="Restored driveway planting border in an Oxfordshire garden" width="1600" height="1200" loading="lazy" decoding="async">
     <div class="photo-interlude__content">
       <div class="container" style="padding:0;">
         <div class="photo-interlude__kicker">PRINCIPLED METHOD &middot; GARDEN CARE</div>
@@ -383,178 +554,8 @@
     </div>
   </section>
 
-  <!-- ============== EDITORIAL FEATURE: working process ============== -->
-  <section class="section-editorial-loose">
-    <div class="container">
-      <div class="editorial-feature" style="grid-template-columns:minmax(0,1fr);">
-        <div class="editorial-feature__text" style="max-width:52rem;margin-inline:auto;width:100%;">
-          <span class="editorial-kicker">How we actually work</span>
-          <h2 class="editorial-h2 method-title-premium"><span>Right plant.</span><span>Right place.</span><span>Right time.</span><span>Right job.</span></h2>
-          <p class="editorial-body">A plant in the wrong place will always struggle. A job done at the wrong time of year will undo itself. We choose plants that suit the soil, light and moisture of each spot in the garden, and we do each job when it will actually take.</p>
-          <p class="editorial-body">A mulch in spring saves hours of weeding in summer. A regular feed keeps plants healthier than a panic feed when they're struggling. If a plant is past saving, we'll say so. If a cheaper option exists, we'll tell you about it.</p>
-          <p><a href="/chilterngardenmaintenance-updatedsite/about/maintenance.html" style="font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--forest-dark);border-bottom:2px solid var(--gold);padding-bottom:2px;text-decoration:none;">Read the CGM Method &rarr;</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== SERVICES (editorial grid, replaces 9 equal cards) ============== -->
-  <section class="section-editorial section-tinted">
-    <div class="container">
-      <div class="editorial-intro" style="margin-bottom:3rem;">
-        <div class="editorial-intro__kicker-block">
-          <span class="editorial-kicker">What we do</span>
-        </div>
-        <div>
-          <h2 class="editorial-h2">Ten services. One team. One garden.</h2>
-          <p class="editorial-lede">Every service is delivered by the same team that maintains the garden, so the people who clear it also know how it should look six months later.</p>
-        </div>
-      </div>
-
-      <!-- Desktop editorial grid -->
-      <div class="editorial-service-grid">
-        <a class="editorial-service-grid__cell editorial-service-grid__cell--featured" href="/chilterngardenmaintenance-updatedsite/services/garden-clearance.html">
-          <img src="/chilterngardenmaintenance-updatedsite/images/project/process-clearance.webp" alt="Garden clearance work in progress" loading="lazy" decoding="async">
-          <div class="editorial-service-grid__content">
-            <div class="editorial-service-grid__num">01 &middot; Most requested</div>
-            <h3>Garden Clearance</h3>
-            <p>Clear overgrown gardens properly, brambles, ivy, half-dead shrubs, broken fencing. We don't just strim and go.</p>
-            <span class="editorial-service-grid__arrow">See clearance work &rarr;</span>
-          </div>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-maintenance.html">
-          <div class="editorial-service-grid__num">02</div>
-          <h3>Garden Maintenance</h3>
-          <p>Regular care visits, planned around the garden's year.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/lawn-recovery.html">
-          <div class="editorial-service-grid__num">03</div>
-          <h3>Lawn Recovery</h3>
-          <p>Diagnose, scarify, aerate, overseed. Lawns that come back.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/hedge-cutting.html">
-          <div class="editorial-service-grid__num">04</div>
-          <h3>Hedge Cutting</h3>
-          <p>Cut and shape hedges at the right time of year for the species.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/soft-landscaping.html">
-          <div class="editorial-service-grid__num">05</div>
-          <h3>Soft Landscaping</h3>
-          <p>Planting, borders, beds. Right plant, right place.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/pressure-washing.html">
-          <div class="editorial-service-grid__num">06</div>
-          <h3>Pressure Washing</h3>
-          <p>Patios, paths, driveways. Cleaned without damaging the surface.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/fencing.html">
-          <div class="editorial-service-grid__num">07</div>
-          <h3>Fencing</h3>
-          <p>Install and repair. Closeboard, featheredge, post and rail.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-design.html">
-          <div class="editorial-service-grid__num">08</div>
-          <h3>Garden Design</h3>
-          <p>Design and planting plans that work with the conditions you have.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html">
-          <div class="editorial-service-grid__num">09</div>
-          <h3>Garden Analysis Report</h3>
-          <p>Diagnose what's wrong before you spend money fixing it.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-        <a class="editorial-service-grid__cell" href="/chilterngardenmaintenance-updatedsite/services/decking-replacement.html">
-          <div class="editorial-service-grid__num">10</div>
-          <h3>Decking Replacement</h3>
-          <p>Replace worn timber decking and renew outdoor seating areas.</p>
-          <span class="editorial-service-grid__arrow">Find out more &rarr;</span>
-        </a>
-      </div>
-
-      <!-- Mobile: single substantial card per row -->
-      <div class="service-list-mobile" style="display:none;">
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-clearance.html">
-          <div>
-            <div class="service-card-mobile__title">Garden Clearance</div>
-            <div class="service-card-mobile__sub">Clear overgrown gardens properly</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-maintenance.html">
-          <div>
-            <div class="service-card-mobile__title">Garden Maintenance</div>
-            <div class="service-card-mobile__sub">Regular care visits, planned around the year</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/lawn-recovery.html">
-          <div>
-            <div class="service-card-mobile__title">Lawn Recovery</div>
-            <div class="service-card-mobile__sub">Diagnose, scarify, aerate, overseed</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <details class="service-list-mobile-more"><summary>View seven more services <span aria-hidden="true">+</span></summary><div class="service-list-mobile-more__items"><a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/hedge-cutting.html">
-          <div>
-            <div class="service-card-mobile__title">Hedge Cutting</div>
-            <div class="service-card-mobile__sub">Cut and shape at the right time of year</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/soft-landscaping.html">
-          <div>
-            <div class="service-card-mobile__title">Soft Landscaping</div>
-            <div class="service-card-mobile__sub">Planting, borders, beds</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/pressure-washing.html">
-          <div>
-            <div class="service-card-mobile__title">Pressure Washing</div>
-            <div class="service-card-mobile__sub">Patios, paths, driveways</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/fencing.html">
-          <div>
-            <div class="service-card-mobile__title">Fencing</div>
-            <div class="service-card-mobile__sub">Install and repair</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-design.html">
-          <div>
-            <div class="service-card-mobile__title">Garden Design</div>
-            <div class="service-card-mobile__sub">Design and planting plans</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/garden-analysis-report.html">
-          <div>
-            <div class="service-card-mobile__title">Garden Analysis Report</div>
-            <div class="service-card-mobile__sub">Diagnose before you spend money</div>
-          </div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-        <a class="service-card-mobile" href="/chilterngardenmaintenance-updatedsite/services/decking-replacement.html">
-          <div><div class="service-card-mobile__title">Decking Replacement</div><div class="service-card-mobile__sub">Replace worn timber decking</div></div>
-          <span class="service-card-mobile__arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-        </a>
-      </div>
-      </details>
-      </div>
-    </div>
-  </section>
-
   <!-- ============== POPULAR RIGHT NOW (kept as-is, JS-driven) ============== -->
-  <section class="section-editorial">
+  <section class="section-editorial cgm-home-popular">
     <div class="container">
       <div class="editorial-intro" style="margin-bottom:2.5rem;">
         <div class="editorial-intro__kicker-block">
@@ -597,7 +598,7 @@
   <script src="/chilterngardenmaintenance-updatedsite/js/homepage-article-pool.js?v=20261208-stage3"></script>
 
   <!-- ============== CTA BAND (simplified, single primary action) ============== -->
-  <section class="section-dark" style="padding:5rem 0;">
+  <section class="section-dark cgm-home-final">
     <div class="container">
       <div style="max-width:42rem;">
         <span class="editorial-kicker" style="color:var(--gold);">Get a quote</span>
