@@ -33,3 +33,10 @@
 - `robots.txt`, working GitHub Pages canonicals and a real on-host social image are present.
 - The legacy `/login.html` path redirects to the supported login route.
 - The booking form has explicit `action` and `method` attributes and a honeypot.
+
+## Mandatory domain-switch gate (9 December 2026)
+
+Before switching the www production domain, review these two explicitly deferred items with the owner.
+
+- Exclude the legacy portal source archive, database/schema files and other non-public deployment artefacts from the public output. The preview audit confirmed the archive and schema were HTTP 200 on GitHub Pages; a custom domain alone does not remove access. Check repository history/access separately if sensitive information is found, and rotate any exposed credentials. Verify public requests return 404/403 after exclusions, without breaking the portal.
+- Complete real quote submission tests on the production domain with owner-approved test data: iPhone Safari/WebKit, Android Chrome and desktop; service selection, required fields, Turnstile, photo uploads, delivery/storage and success/error states. The preview synthetic test timed out at service selection in both Chromium and WebKit; no live delivery was tested. Confirm existing production protection and mail delivery before DNS cutover, and repeat after. Do not disable verification.
