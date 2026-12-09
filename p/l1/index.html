@@ -5,33 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#17342a">
-<meta name="description" content="Practical care for English lavender, from the CGM Garden Passport pilot.">
+<meta name="description" content="The CGM Garden Passport lavender care and active-client demo.">
 <link rel="canonical" href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/p/l1/">
-<title>Lavender care | CGM Garden Passport</title>
+<title>Lavender | CGM Garden Passport</title>
 <style>
-:root{color-scheme:light;--ink:#17342a;--paper:#f5f2e8;--panel:#fffdf7;--border:#d4d9ca}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 system-ui,sans-serif}
-main{max-width:42rem;margin:auto;padding:1.25rem 1rem 3rem}header{border-radius:1.15rem;background:var(--ink);color:white;padding:1.55rem}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-h1,h2{line-height:1.12}h1{font-family:Georgia,serif;font-size:clamp(2.6rem,10vw,4.25rem);margin:.35rem 0 .35rem}
-h2{font-size:1.32rem;margin:0 0 .55rem}p{margin:.35rem 0 .85rem}.meta{font-size:.875rem;color:#dce8d9}
-section{border:1px solid var(--border);background:var(--panel);border-radius:1rem;margin-top:1rem;padding:1rem 1.15rem}
-section p:last-child{margin-bottom:.1rem}ul{margin:.45rem 0;padding-left:1.25rem}li+li{margin-top:.55rem}
-a{color:#17503c;text-underline-offset:.18em}a:focus-visible{outline:3px solid #936700;outline-offset:5px}
-footer{margin-top:1.2rem;font-size:.9rem}
+:root{color-scheme:light;--ink:#17342a;--muted:#486057;--paper:#f5f3ea;--card:#fffdf7;--line:#d6dece;--purple:#5a4380;--lilac:#efe8f7;--green:#215844}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:61rem;margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 3rem}.mast{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.15rem 0 1rem;font-weight:750}.status,.label{font-size:.74rem;letter-spacing:.075em;text-transform:uppercase;font-weight:800}.status{padding:.35rem .65rem;border-radius:2rem;background:var(--lilac);color:var(--purple);text-align:center}.hero{overflow:hidden;border-radius:1.3rem;background:#17342a;color:#fff;display:grid}.hero img{width:100%;height:clamp(14rem,55vw,25rem);object-fit:cover;display:block}.hero-copy{padding:1.15rem 1.45rem 1.3rem}.hero h1{font:400 clamp(3rem,9vw,5.6rem)/1 Georgia,serif;margin:.2rem 0 .45rem}.hero p{margin:.35rem 0;color:#e1eddf}.tag{font: .78rem ui-monospace,monospace;letter-spacing:.08em;color:#d4e2d1}.demo{background:var(--lilac);color:#432e68;padding:.7rem .9rem;border-radius:.7rem;margin:1rem 0}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:0}.facts div{border:1px solid var(--line);border-radius:.8rem;background:var(--card);padding:.65rem .75rem}.facts dt{color:var(--muted);font-size:.75rem;font-weight:700}.facts dd{margin:.24rem 0 0;font-weight:750;overflow-wrap:anywhere}.panel{margin-top:.95rem;border:1px solid var(--line);background:var(--card);border-radius:1.1rem;padding:clamp(.85rem,3vw,1.5rem)}h2{font:400 clamp(1.75rem,5vw,2.4rem)/1.1 Georgia,serif;margin:.22rem 0 .65rem}p{margin:.35rem 0 .7rem}.label,.muted{color:var(--muted)}.small{font-size:.86rem}.care{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:.5rem 0}.care div{background:#eff3e9;padding:.7rem .8rem;border-radius:.65rem}.care strong{display:block}a{color:var(--green);text-underline-offset:.2em}.lab{display:grid;gap:.95rem}@media(min-width:760px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.health{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:750}.health output{background:var(--lilac);color:var(--purple);border-radius:1rem;padding:.25rem .65rem;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--purple);min-height:44px;margin:.15rem 0 0}.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.65rem}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750}.chips{display:flex;flex-wrap:wrap;gap:.25rem .45rem;margin:.3rem 0 .65rem}.chips label{display:flex;align-items:center;gap:.25rem;min-height:44px;border:1px solid var(--line);padding:.25rem .53rem;border-radius:1.5rem;font-size:.88rem}.chips input{accent-color:var(--purple)}button,.jump{font:inherit;font-weight:750;cursor:pointer;padding:.55rem .85rem;min-height:44px;border-radius:.65rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}button.primary,.jump{background:var(--green);color:#fff;border-color:var(--green)}.jump{display:inline-flex;align-items:center;margin:.45rem 0 .15rem;text-decoration:none}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.notice{min-height:1.4rem;margin:.55rem 0 0}.trend{margin:.4rem 0 .65rem;padding:.65rem .7rem;border-radius:.7rem;background:#f2edf7}.trend p{margin:0}.chart{height:67px;margin-top:.35rem;display:flex;align-items:end;gap:.3rem}.bar{min-width:0;flex:1;max-width:2.4rem;background:#77599b;border-radius:.28rem .28rem 0 0}.bar:last-child{background:var(--green)}.history{overflow:auto;max-height:18rem;border-top:1px solid var(--line);padding:.18rem .3rem .25rem 0;scrollbar-color:#86749c #eee9f2}.history ol{padding:0;margin:0;list-style:none}.history li{padding:.55rem .22rem;border-bottom:1px solid var(--line)}.entry{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline}.rating{font-weight:800;color:var(--purple);white-space:nowrap}.issues{font-size:.88rem;color:var(--muted);margin:0}:focus-visible{outline:3px solid #8854b8;outline-offset:3px}footer{margin-top:1.2rem}
 </style>
-<script id="passport-record" type="application/json">
-{"id":"CGM-LAV-001","path":"/chilterngardenmaintenance-updatedsite/p/l1/","status":"pilot","plant":"Lavender","care_scope":"English lavender and hardy hybrids","privacy":"public plant care only"}
-</script>
 </head>
 <body>
 <main>
-<header><div class="eyebrow">CGM Garden Passport</div><h1>Lavender</h1><p>Quick care for English lavender and its hardy hybrids.</p><div class="meta">Pilot tag · CGM-LAV-001</div></header>
-<section aria-labelledby="position"><h2 id="position">Give it sun and drainage</h2><p>Choose a sunny position where water drains quickly. A free-draining container is a better option than planting into ground that stays wet.</p></section>
-<section aria-labelledby="water"><h2 id="water">Water to suit the plant</h2><ul><li>Check a new planting during dry spells while roots establish.</li><li>Once established in the ground, it rarely needs extra water except in severe drought.</li><li>Check pots more often in summer and make sure excess water can escape.</li></ul></section>
-<section aria-labelledby="trim"><h2 id="trim">Trim after flowering</h2><p>In late summer, remove spent flowering stems and lightly trim the leafy growth to keep the plant compact. Leave green growth on each stem and do not cut back into old, bare wood.</p></section>
-<section aria-labelledby="check"><h2 id="check">Not sure which lavender it is?</h2><p>Check the plant label before applying variety-specific advice. French and Spanish lavenders can need more winter protection than English types.</p></section>
-<footer><p><a href="../../plants/lavender.html">Read the CGM lavender profile</a></p>Further care advice: <a href="https://www.rhs.org.uk/plants/lavender/growing-guide">Royal Horticultural Society lavender guide</a>.</footer>
+<div class="mast"><span>CGM · Garden Passport</span><span class="status">Active client demo</span></div>
+<header class="hero">
+<img src="../../images-ppt/a78848e0a320.webp" srcset="../../images-ppt/responsive/a78848e0a320-480w.webp 480w, ../../images-ppt/responsive/a78848e0a320-800w.webp 800w, ../../images-ppt/a78848e0a320.webp 1200w" sizes="(max-width: 980px) 100vw, 980px" alt="Lavender from the Chiltern Plant Library" width="800" height="600" fetchpriority="high">
+<div class="hero-copy"><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#check-in">Log a check-in</a></div>
+</header>
+<p class="demo small"><strong>Demo with sample data.</strong> Check-ins stay in this browser tab. Nothing is uploaded or sent to CGM.</p>
+<dl class="facts" aria-label="Sample plant record"><div><dt>Date planted</dt><dd><time datetime="2026-04-18">18 Apr 2026</time></dd></div><div><dt>Original pot</dt><dd>3 litres</dd></div><div><dt>Variety</dt><dd>‘Hidcote’</dd></div></dl>
+<section class="panel" aria-labelledby="care-heading"><div class="label">Care recommendations</div><h2 id="care-heading">Keep it sunny and free-draining</h2>
+<div class="care"><div><strong>Sun &amp; position</strong>Choose full sun and soil or compost that drains freely.</div><div><strong>Watering</strong>Water during dry spells while it establishes. Check pots more often in summer and don’t let them sit in water.</div><div><strong>Pruning</strong>Trim after flowering in late summer. Leave green growth and avoid cutting into old, bare wood.</div></div>
+<p class="small"><a href="../../plants/lavender.html">Chiltern Plant Library profile</a> · <a href="https://www.rhs.org.uk/plants/lavender/growing-guide">RHS lavender care</a></p></section>
+<div class="lab">
+<section class="panel" id="check-in" aria-labelledby="check-heading"><div class="label">Observation</div><h2 id="check-heading">How’s it looking?</h2>
+<form id="check-form">
+<div class="health"><label for="health">Overall health</label><output id="score" for="health">7 / 10</output></div>
+<input id="health" type="range" name="health" min="1" max="10" value="7" aria-describedby="score-scale"><div class="scale" id="score-scale"><span>1 · Struggling</span><span>10 · Thriving</span></div>
+<fieldset><legend>Notice anything unusual?</legend><div class="chips">
+<label><input type="checkbox" name="symptom" value="Wilting">Wilting</label><label><input type="checkbox" name="symptom" value="Yellow leaves">Yellow leaves</label><label><input type="checkbox" name="symptom" value="Leaf spots">Leaf spots</label><label><input type="checkbox" name="symptom" value="Pests">Pests</label><label><input type="checkbox" name="symptom" value="Possible disease">Possible disease</label>
+</div></fieldset><p class="small muted">Choose what you see. You don’t need to diagnose it.</p>
+<div class="actions"><button class="primary" type="submit" disabled>Save check-in</button><button type="button" id="demo-reset" disabled>Reset demo</button></div>
+<p role="status" class="notice small muted" id="feedback"></p>
+<noscript><p>Enable JavaScript to try the demo check-in. The care guide is still available above.</p></noscript>
+</form></section>
+<section class="panel" aria-labelledby="history-heading"><div class="label">Plant diary</div><h2 id="history-heading">Check-in history</h2>
+<div class="trend"><p id="trend-copy" class="small">Recent health scores</p><div id="chart" class="chart" aria-hidden="true"></div></div>
+<p class="small muted">Newest first. Scroll for older entries.</p>
+<div class="history" tabindex="0" role="region" aria-label="Scrollable lavender check-in history"><ol id="entries"></ol></div>
+</section>
+</div>
+<footer class="small muted">CGM Garden Passport · Prototype. No live account, client data or alerts.</footer>
 </main>
+<script>
+(() => {
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('check-form'), health = byId('health'), score = byId('score'), feedback = byId('feedback');
+const entries = byId('entries'), chart = byId('chart'), reset = byId('demo-reset'), trend = byId('trend-copy');
+const key = 'cgm.p.l1.checkin-demo.v1';
+const allowed = ['Wilting','Yellow leaves','Leaf spots','Pests','Possible disease'];
+const seeds = [
+ {at:'2026-12-05T12:00:00Z',health:8,symptoms:[]},
+ {at:'2026-11-15T12:00:00Z',health:7,symptoms:['Yellow leaves']},
+ {at:'2026-10-24T12:00:00Z',health:7,symptoms:[]},
+ {at:'2026-09-26T12:00:00Z',health:9,symptoms:[]},
+ {at:'2026-08-29T12:00:00Z',health:8,symptoms:[]},
+ {at:'2026-07-19T12:00:00Z',health:8,symptoms:[]},
+ {at:'2026-06-06T12:00:00Z',health:6,symptoms:['Wilting']},
+ {at:'2026-04-18T12:00:00Z',health:7,symptoms:[]}
+];
+const date = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
+const valid = x => x && typeof x.at === 'string' && Number.isFinite(Date.parse(x.at)) && Number.isInteger(x.health) && x.health >= 1 && x.health <= 10 && Array.isArray(x.symptoms) && x.symptoms.every(v => allowed.includes(v));
+let added = [];
+try { const stored = JSON.parse(sessionStorage.getItem(key) || '[]'); if(Array.isArray(stored)) added = stored.filter(valid); } catch {}
+const write = () => { try { sessionStorage.setItem(key,JSON.stringify(added)); } catch {} };
+function node(tag, cls, text) { const n = document.createElement(tag); if(cls) n.className = cls; if(text !== undefined) n.textContent = text; return n; }
+function render() {
+ const all = [...added, ...seeds].sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
+ entries.replaceChildren();
+ for(const item of all) {
+   const li = node('li'), row = node('div','entry'), stamp = node('time','',date.format(new Date(item.at)));
+   stamp.dateTime = item.at;
+   row.append(stamp,node('span','rating',item.health+' / 10'));
+   li.append(row,node('p','issues',item.symptoms.join(' · ') || 'No concerns recorded'));
+   entries.append(li);
+ }
+ chart.replaceChildren();
+ const recent = all.slice(0,8).reverse();
+ for(const item of recent) { const bar = node('span','bar'); bar.style.height = item.health * 10 + '%'; chart.append(bar); }
+ trend.textContent = 'Latest: ' + all[0].health + ' / 10 · ' + all.length + ' check-ins';
+}
+const setScore = () => { score.value = health.value + ' / 10'; };
+health.addEventListener('input',setScore);
+form.addEventListener('submit',e => {
+ e.preventDefault();
+ const data = new FormData(form), value = Number(data.get('health'));
+ if(!Number.isInteger(value) || value < 1 || value > 10) return;
+ added.unshift({at:new Date().toISOString(),health:value,symptoms:data.getAll('symptom').filter(v => allowed.includes(v))});
+ write(); render(); entries.parentElement.scrollTop = 0;
+ form.reset(); setScore();
+ feedback.textContent = 'Check-in saved to this demo history.';
+});
+reset.addEventListener('click',() => {
+ added = []; write(); form.reset(); setScore(); render(); entries.parentElement.scrollTop = 0;
+ feedback.textContent = 'Demo reset to the sample history.';
+});
+render(); setScore();
+form.querySelector('[type=submit]').disabled = false;
+reset.disabled = false;
+})();
+</script>
 </body>
 </html>
