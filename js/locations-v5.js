@@ -20,7 +20,7 @@ function init(){
   function show(i,all){
    selected=i;expanded=all;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(!all&&i===j)));
    if(fullTable){fullTable.hidden=!all;panel.hidden=all;if(!all){panel.replaceChildren();const row=items[i],cells=row.querySelectorAll('th,td');panel.append(el('h3','',cells[0]?.textContent||months[i]));if(cells[1]){const p=el('p');p.append(el('strong','','Seasonal activity: '),document.createTextNode(cells[1].textContent));panel.append(p);}if(cells[2]){const p=el('p');p.append(el('strong','','Local focus: '),document.createTextNode(cells[2].textContent));panel.append(p);}}}
-   else items.forEach((item,j)=>item.hidden=!all&&j!==i);
+   else items.forEach((item,j)=>{item.hidden=!all&&j!==i;item.style.display=item.hidden?'none':'';});
    full.textContent=all?'Show selected month':'Show full year';full.setAttribute('aria-expanded',String(all));
   }
   full.addEventListener('click',()=>show(selected,!expanded));show(now,false);
