@@ -48,7 +48,7 @@ for p in sorted(x for f in ('tips','plants','guides') for x in Path(f).rglob('*.
     out=out[:m.start()]+'<section class="page-header page-header-editorial kv-article-hero"><div class="container">'+nav[0]+'<div>'+rest+'</div>'+art(choose(s))+'</div></section>'+out[m.end():]
  elif p in [Path('tips/index.html'),Path('plants/index.html')]:
   kind='library'
-  out=re.sub(r'<div class="page-header-bg"><img[^>]*></div>','',out,count=1)
+  out=re.sub(r'(?m)^[ \t]*<div class="page-header-bg"><img[^>]*></div>[ \t]*\n','',out,count=1)
   out=re.sub(r'(<aside class="knowledge-hero__index"[^>]*>)',lambda m:m[1]+art('plant' if p.parent.name=='plants' else 'book'),out,count=1)
  elif p.parent==Path('plants'):kind='plant'
  out=out.replace('</head>','  <link rel="stylesheet" href="'+P+'css/knowledge-v4.css?v=20261209v4">\n  <script src="'+P+'js/knowledge-v4.js?v=20261209v4" defer></script>\n</head>',1)
