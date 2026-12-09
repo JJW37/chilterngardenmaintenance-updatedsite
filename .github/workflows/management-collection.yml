@@ -39,6 +39,7 @@ jobs:
         run: |
           python3 -m venv /tmp/cgm-media-check
           /tmp/cgm-media-check/bin/pip install Pillow==11.3.0
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           for video in images/project/management-collection/*.mp4; do
             ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration -of json "$video"
             ffmpeg -v error -i "$video" -map 0:v:0 -f null -
