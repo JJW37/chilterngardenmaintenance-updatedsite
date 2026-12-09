@@ -1,0 +1,40 @@
+/* V.7: booking-only presentation. Does not alter form controls or submission. */
+html body.cgm-enquiry-v7 .quote-hero{background:#173629!important;margin:0!important;padding:clamp(30px,5vw,64px) 0!important;min-height:0!important;height:auto!important;max-height:none!important}
+html body.cgm-enquiry-v7 .quote-hero-bg,html body.cgm-enquiry-v7 .quote-hero::after,html body.cgm-enquiry-v7 .quote-hero .cgm-experience-badge{display:none!important}
+html body.cgm-enquiry-v7 .quote-hero h1{font-size:clamp(40px,5.8vw,76px)!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:0 0 12px!important;color:#fff!important}
+html body.cgm-enquiry-v7 .quote-hero p{font-size:17px!important;line-height:1.55!important;color:#f5f5ef!important;max-width:46rem}
+html body.cgm-enquiry-v7 .quote-hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px!important}
+html body.cgm-enquiry-v7 .quote-hero .qv-start{background:#fffdf6!important;color:#173629!important;border:1px solid #fffdf6!important;min-height:48px;scroll-margin-top:100px}
+html body.cgm-enquiry-v7 .quote-hero .btn-whatsapp{min-height:48px}
+html body.cgm-enquiry-v7 #main-content>.section{padding-block:clamp(24px,4vw,48px)!important}
+html body.cgm-enquiry-v7 #main-content .article-layout{grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(20px,4vw,48px)}
+html body.cgm-enquiry-v7 #main-content .article-body{min-width:0}
+html body.cgm-enquiry-v7 #quote-request{scroll-margin-top:100px;font-size:clamp(28px,3vw,38px)!important;line-height:1.2!important;margin:0 0 8px!important}
+html body.cgm-enquiry-v7 .qv-intro{font-size:16px;line-height:1.6;margin-bottom:16px;color:#45564b}
+html body.cgm-enquiry-v7 .qv-reassurance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#edf0e9;border:1px solid #d4dbd0;border-radius:6px;padding:12px;margin:0 0 20px;color:#173629}
+html body.cgm-enquiry-v7 .qv-reassurance span{font-size:13px;line-height:1.45;display:flex;gap:7px;align-items:baseline}
+html body.cgm-enquiry-v7 .qv-reassurance b{font-size:12px;color:#6b5835}
+html body.cgm-enquiry-v7 .cgm-experience-meter{display:none!important}
+html body.cgm-enquiry-v7 #quoteFormDisclosure{border:1px solid #d4dbd0!important;box-shadow:none!important;background:#fff!important;border-radius:6px!important;overflow:visible!important}
+html body.cgm-enquiry-v7 .quote-form-disclosure__summary{min-height:48px!important;padding:12px 16px!important;background:#edf0e9!important;border-radius:5px 5px 0 0!important;gap:8px}
+html body.cgm-enquiry-v7 .quote-form-disclosure__body{padding:clamp(12px,2.5vw,24px)!important;min-width:0}
+html body.cgm-enquiry-v7 #quoteForm .calc-step{margin-bottom:18px;min-width:0}
+html body.cgm-enquiry-v7 #quoteForm .calc-number{width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:16px!important;border-radius:5px!important;min-height:46px}
+html body.cgm-enquiry-v7 #quoteForm .calc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.cgm-enquiry-v7 #quoteForm .calc-options label{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px;font-size:14px!important;border-radius:5px!important;line-height:1.35;padding:10px!important}
+html body.cgm-enquiry-v7 #quoteForm .quote-photo-upload-zone{padding:16px!important;border-radius:6px!important}
+html body.cgm-enquiry-v7 #quoteForm .quote-photo-upload-zone__title{font-size:16px!important}
+html body.cgm-enquiry-v7 #quoteForm .quote-photo-upload-zone__hint{font-size:13px!important;line-height:1.5}
+html body.cgm-enquiry-v7 #submitBtn{min-height:48px}
+html body.cgm-enquiry-v7 #errorMessage,html body.cgm-enquiry-v7 #successMessage{scroll-margin-top:100px;overflow-wrap:anywhere}
+@media(max-width:900px){html body.cgm-enquiry-v7 #main-content .article-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ html body.cgm-enquiry-v7 .quote-hero{padding:24px 0!important}
+ html body.cgm-enquiry-v7 .quote-hero h1{font-size:40px!important}
+ html body.cgm-enquiry-v7 .quote-hero p{font-size:15px!important}
+ html body.cgm-enquiry-v7 .quote-hero .hero-actions{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px!important}
+ html body.cgm-enquiry-v7 .qv-reassurance{grid-template-columns:1fr;gap:6px;padding:10px 12px}
+ html body.cgm-enquiry-v7 .quote-form-disclosure__summary{flex-wrap:wrap}
+ html body.cgm-enquiry-v7 #submitBtn{width:100%}
+}
+@media(max-width:340px){html body.cgm-enquiry-v7 #quoteForm .calc-options{grid-template-columns:minmax(0,1fr)}}
