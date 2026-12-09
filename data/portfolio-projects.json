@@ -35,6 +35,14 @@
     [
       "fencing",
       "Fencing"
+    ],
+    [
+      "planting",
+      "Planting and borders"
+    ],
+    [
+      "ecological",
+      "Ecological care"
     ]
   ],
   "projects": [
@@ -47,7 +55,7 @@
         "hedges"
       ],
       "location": "Oxfordshire",
-      "featured": true,
+      "featured": false,
       "order": 0,
       "summary": "Borders, hedges and garden entrance.",
       "featureTitle": "Thoughtful garden renovation.",
@@ -196,7 +204,8 @@
             "srcset": "images/project/stage4-comparisons/deck-cleaning-after-480w.webp 480w, images/project/stage4-comparisons/deck-cleaning-after-960w.webp 960w"
           }
         }
-      ]
+      ],
+      "featured": false
     },
     {
       "id": "lawn-restoration-project",
@@ -237,7 +246,8 @@
             "srcset": "images/project/stage4-comparisons/lawn-restoration-after-480w.webp 480w, images/project/stage4-comparisons/lawn-restoration-after-960w.webp 960w"
           }
         }
-      ]
+      ],
+      "featured": false
     },
     {
       "id": "patio-pressure-washing-project",
@@ -277,7 +287,8 @@
             "srcset": "images/project/stage4-comparisons/patio-pressure-washing-after-480w.webp 480w, images/project/stage4-comparisons/patio-pressure-washing-after-960w.webp 960w"
           }
         }
-      ]
+      ],
+      "featured": false
     },
     {
       "id": "hedge-cutting-project",
@@ -317,6 +328,579 @@
             "alt": "Hedge cut back to a more defined boundary",
             "srcset": "images/project/stage4-comparisons/hedge-cutting-after-480w.webp 480w, images/project/stage4-comparisons/hedge-cutting-after-960w.webp 960w"
           }
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "oxford-garden-renovation-management",
+      "title": "Oxford garden renovation and care",
+      "label": "Garden renovation",
+      "categories": [
+        "renovation",
+        "clearance",
+        "lawns",
+        "pressure-washing",
+        "managed-gardens",
+        "hedges"
+      ],
+      "location": "Oxford",
+      "order": -10,
+      "summary": "A complete garden clearance, patio pressure washing, border mulching, lawn edging, scarification and reseeding, with plant and tree pruning and shaping of acers. Persistent waterlogging and moss were identified as contributing to the previous lawn condition. Following the initial works, CGM established a three-month management plan and ongoing maintenance.",
+      "service": "services/garden-maintenance.html",
+      "cover": {
+        "src": "images/project/management-collection/seed-04.webp",
+        "width": 1200,
+        "height": 1600,
+        "srcset": "images/project/management-collection/seed-04-small.webp 480w, images/project/management-collection/seed-04.webp 1200w",
+        "alt": "The Oxford garden lawn after grass establishment"
+      },
+      "pairs": [
+        {
+          "title": "Lawn recovery",
+          "before": {
+            "src": "images/project/management-collection/seed-03.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/seed-03-small.webp 640w, images/project/management-collection/seed-03.webp 1600w",
+            "alt": "Patchy Oxford lawn before renovation"
+          },
+          "after": {
+            "src": "images/project/management-collection/seed-04.webp",
+            "width": 1200,
+            "height": 1600,
+            "srcset": "images/project/management-collection/seed-04-small.webp 480w, images/project/management-collection/seed-04.webp 1200w",
+            "alt": "Greener lawn following reseeding"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        },
+        {
+          "title": "Border restoration",
+          "before": {
+            "src": "images/project/management-collection/mulch-04.webp",
+            "width": 1600,
+            "height": 490,
+            "srcset": "images/project/management-collection/mulch-04-small.webp 640w, images/project/management-collection/mulch-04.webp 1600w",
+            "alt": "Overgrown border before clearance"
+          },
+          "after": {
+            "src": "images/project/management-collection/mulch-03.webp",
+            "width": 1600,
+            "height": 636,
+            "srcset": "images/project/management-collection/mulch-03-small.webp 640w, images/project/management-collection/mulch-03.webp 1600w",
+            "alt": "Cleared and mulched border after restoration"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": [],
+      "completed": "Early October 2026",
+      "status": "Initial renovation complete; ongoing management",
+      "featured": true,
+      "featureTitle": "From renovation to ongoing care.",
+      "featureDescription": "A complete Oxford garden renovation, followed by a tailored three-month management plan. Explore the original garden, the restoration stage and the later lawn recovery.",
+      "panoramas": [
+        {
+          "src": "images/project/management-collection/oxford-panorama-02.webp",
+          "width": 1514,
+          "height": 342,
+          "srcset": "images/project/management-collection/oxford-panorama-02-small.webp 640w, images/project/management-collection/oxford-panorama-02.webp 1514w",
+          "alt": "Original Oxford garden with overgrown borders and patchy lawn",
+          "caption": "Before renovation"
+        },
+        {
+          "src": "images/project/management-collection/oxford-panorama-01.webp",
+          "width": 1492,
+          "height": 444,
+          "srcset": "images/project/management-collection/oxford-panorama-01-small.webp 640w, images/project/management-collection/oxford-panorama-01.webp 1492w",
+          "alt": "Oxford garden during renovation with cleared borders and prepared lawn",
+          "caption": "Renovation stage — lawn establishment in progress"
+        }
+      ]
+    },
+    {
+      "id": "princes-risborough-clearance-planting",
+      "title": "Garden clearance and planting",
+      "label": "Garden renovation",
+      "categories": [
+        "renovation",
+        "clearance",
+        "planting"
+      ],
+      "location": "Princes Risborough",
+      "order": 5,
+      "summary": "Front and rear garden improvements, clearing established ivy, installing weed-suppressing matting and mulch, shaping a mature tree, and planting Photinia Red Robin and star jasmine for screening.",
+      "service": "services/soft-landscaping.html",
+      "cover": {
+        "src": "images/project/management-collection/risborough-planting-03.webp",
+        "width": 1600,
+        "height": 1200,
+        "srcset": "images/project/management-collection/risborough-planting-03-small.webp 640w, images/project/management-collection/risborough-planting-03.webp 1600w",
+        "alt": "Restored planted front garden"
+      },
+      "pairs": [
+        {
+          "title": "Rear border clearance",
+          "before": {
+            "src": "images/project/management-collection/risborough-planting-02.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/risborough-planting-02-small.webp 640w, images/project/management-collection/risborough-planting-02.webp 1600w",
+            "alt": "Overgrown rear border"
+          },
+          "after": {
+            "src": "images/project/management-collection/risborough-planting-01.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-planting-01-small.webp 640w, images/project/management-collection/risborough-planting-01.webp 1600w",
+            "alt": "Cleared and mulched rear border"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        },
+        {
+          "title": "Front garden planting",
+          "before": {
+            "src": "images/project/management-collection/risborough-planting-04.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-planting-04-small.webp 640w, images/project/management-collection/risborough-planting-04.webp 1600w",
+            "alt": "Front garden before restoration"
+          },
+          "after": {
+            "src": "images/project/management-collection/risborough-planting-03.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-planting-03-small.webp 640w, images/project/management-collection/risborough-planting-03.webp 1600w",
+            "alt": "Front garden after planting and restoration"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": [],
+      "completed": "September–October 2026",
+      "status": "Completed"
+    },
+    {
+      "id": "princes-risborough-fencing-turf",
+      "title": "Boundary fencing and turf installation",
+      "label": "Fencing",
+      "categories": [
+        "fencing",
+        "lawns",
+        "renovation"
+      ],
+      "location": "Princes Risborough",
+      "order": 6,
+      "summary": "Boundary fencing and turf works, including post-and-rail and closeboard fencing, with garden preparation and installation.",
+      "service": "services/fencing.html",
+      "cover": {
+        "src": "images/project/management-collection/risborough-fencing-06.webp",
+        "width": 1531,
+        "height": 1600,
+        "srcset": "images/project/management-collection/risborough-fencing-06-small.webp 612w, images/project/management-collection/risborough-fencing-06.webp 1531w",
+        "alt": "Closeboard fencing beside newly laid turf"
+      },
+      "pairs": [
+        {
+          "title": "Woodland boundary",
+          "before": {
+            "src": "images/project/management-collection/risborough-fencing-11.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-fencing-11-small.webp 640w, images/project/management-collection/risborough-fencing-11.webp 1600w",
+            "alt": "Overgrown wooded boundary before fencing"
+          },
+          "after": {
+            "src": "images/project/management-collection/risborough-fencing-07.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-fencing-07-small.webp 640w, images/project/management-collection/risborough-fencing-07.webp 1600w",
+            "alt": "Post-and-rail fence beside mature trees"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        },
+        {
+          "title": "Boundary near mature trees",
+          "before": {
+            "src": "images/project/management-collection/risborough-fencing-02.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-fencing-02-small.webp 640w, images/project/management-collection/risborough-fencing-02.webp 1600w",
+            "alt": "Cleared ground before fencing"
+          },
+          "after": {
+            "src": "images/project/management-collection/risborough-fencing-09.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/risborough-fencing-09-small.webp 640w, images/project/management-collection/risborough-fencing-09.webp 1600w",
+            "alt": "New fencing around mature trees"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": [
+        {
+          "src": "images/project/management-collection/risborough-fencing-03.webp",
+          "width": 1200,
+          "height": 1600,
+          "srcset": "images/project/management-collection/risborough-fencing-03-small.webp 480w, images/project/management-collection/risborough-fencing-03.webp 1200w",
+          "alt": "Garden boundary beside the road during preparation",
+          "caption": "Boundary preparation"
+        },
+        {
+          "src": "images/project/management-collection/risborough-fencing-05.webp",
+          "width": 705,
+          "height": 1439,
+          "srcset": "images/project/management-collection/risborough-fencing-05-small.webp 314w, images/project/management-collection/risborough-fencing-05.webp 705w",
+          "alt": "Prepared ground along garden edge",
+          "caption": "Ground preparation"
+        },
+        {
+          "src": "images/project/management-collection/risborough-fencing-06.webp",
+          "width": 1531,
+          "height": 1600,
+          "srcset": "images/project/management-collection/risborough-fencing-06-small.webp 612w, images/project/management-collection/risborough-fencing-06.webp 1531w",
+          "alt": "Closeboard fencing and newly laid turf",
+          "caption": "Closeboard fencing and turf"
+        },
+        {
+          "src": "images/project/management-collection/risborough-fencing-08.webp",
+          "width": 1200,
+          "height": 1600,
+          "srcset": "images/project/management-collection/risborough-fencing-08-small.webp 480w, images/project/management-collection/risborough-fencing-08.webp 1200w",
+          "alt": "Post-and-rail fencing along a garden boundary",
+          "caption": "Post-and-rail detail"
+        },
+        {
+          "src": "images/project/management-collection/risborough-fencing-10.webp",
+          "width": 1600,
+          "height": 1200,
+          "srcset": "images/project/management-collection/risborough-fencing-10-small.webp 640w, images/project/management-collection/risborough-fencing-10.webp 1600w",
+          "alt": "Post-and-rail fence beside a driveway",
+          "caption": "Finished entrance boundary"
+        }
+      ],
+      "completed": "Summer 2026",
+      "status": "Completed"
+    },
+    {
+      "id": "amersham-wall-hedge",
+      "title": "Wall-top hedge shaping",
+      "label": "Managed gardens",
+      "categories": [
+        "hedges",
+        "managed-gardens"
+      ],
+      "location": "Amersham",
+      "order": 7,
+      "summary": "A regular garden management visit, reshaping the growth along the top of an established garden wall.",
+      "service": "services/hedge-cutting.html",
+      "cover": {
+        "src": "images/project/management-collection/hedge-02.webp",
+        "width": 1600,
+        "height": 739,
+        "srcset": "images/project/management-collection/hedge-02-small.webp 640w, images/project/management-collection/hedge-02.webp 1600w",
+        "alt": "Neatly shaped greenery along the top of a brick wall"
+      },
+      "pairs": [
+        {
+          "title": "Wall-top growth",
+          "before": {
+            "src": "images/project/management-collection/hedge-01.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/hedge-01-small.webp 640w, images/project/management-collection/hedge-01.webp 1600w",
+            "alt": "Unshaped growth above a garden wall"
+          },
+          "after": {
+            "src": "images/project/management-collection/hedge-02.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/hedge-02-small.webp 640w, images/project/management-collection/hedge-02.webp 1600w",
+            "alt": "Shaped growth above the wall"
+          },
+          "mode": "slider",
+          "description": ""
+        }
+      ],
+      "photos": [],
+      "status": "Ongoing management"
+    },
+    {
+      "id": "henley-boundary-hedge",
+      "title": "Boundary hedge shaping",
+      "label": "Hedge cutting",
+      "categories": [
+        "hedges"
+      ],
+      "location": "Henley-on-Thames",
+      "order": 8,
+      "summary": "Hedge shaping to restore a clear line along a narrow garden passage.",
+      "service": "services/hedge-cutting.html",
+      "cover": {
+        "src": "images/project/management-collection/hedge-04.webp",
+        "width": 1200,
+        "height": 1600,
+        "srcset": "images/project/management-collection/hedge-04-small.webp 480w, images/project/management-collection/hedge-04.webp 1200w",
+        "alt": "Shaped hedge beside a paved passage"
+      },
+      "pairs": [
+        {
+          "title": "Garden passage",
+          "before": {
+            "src": "images/project/management-collection/hedge-03.webp",
+            "width": 1200,
+            "height": 1600,
+            "srcset": "images/project/management-collection/hedge-03-small.webp 480w, images/project/management-collection/hedge-03.webp 1200w",
+            "alt": "Hedge projecting into a paved passage"
+          },
+          "after": {
+            "src": "images/project/management-collection/hedge-04.webp",
+            "width": 1200,
+            "height": 1600,
+            "srcset": "images/project/management-collection/hedge-04-small.webp 480w, images/project/management-collection/hedge-04.webp 1200w",
+            "alt": "Neatly shaped hedge beside the passage"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "drought-tolerant-lawn-establishment",
+      "title": "Lawn establishment from seed",
+      "label": "Lawn recovery",
+      "categories": [
+        "lawns"
+      ],
+      "location": null,
+      "order": 9,
+      "summary": "CGM assesses why a lawn has deteriorated and selects seed suited to site conditions, including drought-tolerant mixes where appropriate. Seeding can be a more economical alternative to turf where the site and timescale allow.",
+      "service": "services/lawn-recovery.html",
+      "cover": {
+        "src": "images/project/management-collection/seed-02.webp",
+        "width": 1600,
+        "height": 1200,
+        "srcset": "images/project/management-collection/seed-02-small.webp 640w, images/project/management-collection/seed-02.webp 1600w",
+        "alt": "Established green lawn after sowing"
+      },
+      "pairs": [
+        {
+          "title": "From prepared soil to green lawn",
+          "before": {
+            "src": "images/project/management-collection/seed-01.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/seed-01-small.webp 640w, images/project/management-collection/seed-01.webp 1600w",
+            "alt": "Prepared lawn seedbed"
+          },
+          "after": {
+            "src": "images/project/management-collection/seed-02.webp",
+            "width": 1600,
+            "height": 1200,
+            "srcset": "images/project/management-collection/seed-02-small.webp 640w, images/project/management-collection/seed-02.webp 1600w",
+            "alt": "Established green lawn after sowing"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "watlington-border-mulching",
+      "title": "Border restoration and mulching",
+      "label": "Border restoration",
+      "categories": [
+        "renovation",
+        "clearance",
+        "planting"
+      ],
+      "location": "Watlington",
+      "order": 11,
+      "summary": "Tidying an overgrown side border and applying mulch to restore definition and support ongoing care.",
+      "service": "services/soft-landscaping.html",
+      "cover": {
+        "src": "images/project/management-collection/mulch-02.webp",
+        "width": 1600,
+        "height": 801,
+        "srcset": "images/project/management-collection/mulch-02-small.webp 640w, images/project/management-collection/mulch-02.webp 1600w",
+        "alt": "Restored side garden border"
+      },
+      "pairs": [
+        {
+          "title": "Side border",
+          "before": {
+            "src": "images/project/management-collection/mulch-01.webp",
+            "width": 1600,
+            "height": 739,
+            "srcset": "images/project/management-collection/mulch-01-small.webp 640w, images/project/management-collection/mulch-01.webp 1600w",
+            "alt": "Overgrown side border before work"
+          },
+          "after": {
+            "src": "images/project/management-collection/mulch-02.webp",
+            "width": 1600,
+            "height": 801,
+            "srcset": "images/project/management-collection/mulch-02-small.webp 640w, images/project/management-collection/mulch-02.webp 1600w",
+            "alt": "Tidied border after work"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "amersham-wool-lawn-trial",
+      "title": "Sheep’s wool lawn establishment trial",
+      "label": "Ecological garden care",
+      "categories": [
+        "lawns",
+        "ecological"
+      ],
+      "location": "Amersham",
+      "order": 12,
+      "summary": "A documented trial using sheep’s wool as a protective layer over a prepared lawn seedbed, intended to moderate surface conditions and retain moisture during establishment. CGM explores organic materials where appropriate; germination benefits and the final result have not yet been verified.",
+      "service": "services/lawn-recovery.html",
+      "cover": {
+        "src": "images/project/management-collection/wool-02.webp",
+        "width": 1200,
+        "height": 1600,
+        "srcset": "images/project/management-collection/wool-02-small.webp 480w, images/project/management-collection/wool-02.webp 1200w",
+        "alt": "Sheep’s wool applied over a prepared lawn"
+      },
+      "pairs": [],
+      "photos": [
+        {
+          "src": "images/project/management-collection/wool-05.webp",
+          "width": 1600,
+          "height": 1200,
+          "srcset": "images/project/management-collection/wool-05-small.webp 640w, images/project/management-collection/wool-05.webp 1600w",
+          "alt": "Original patchy lawn viewed towards fence",
+          "caption": "Original lawn"
+        },
+        {
+          "src": "images/project/management-collection/wool-06.webp",
+          "width": 1600,
+          "height": 1200,
+          "srcset": "images/project/management-collection/wool-06-small.webp 640w, images/project/management-collection/wool-06.webp 1600w",
+          "alt": "Original lawn viewed towards garden steps",
+          "caption": "Original lawn from another angle"
+        },
+        {
+          "src": "images/project/management-collection/wool-03.webp",
+          "width": 1600,
+          "height": 1200,
+          "srcset": "images/project/management-collection/wool-03-small.webp 640w, images/project/management-collection/wool-03.webp 1600w",
+          "alt": "Prepared lawn seedbed near steps",
+          "caption": "Seedbed preparation"
+        },
+        {
+          "src": "images/project/management-collection/wool-04.webp",
+          "width": 1600,
+          "height": 1200,
+          "srcset": "images/project/management-collection/wool-04-small.webp 640w, images/project/management-collection/wool-04.webp 1600w",
+          "alt": "Prepared lawn seedbed near fencing",
+          "caption": "Seedbed preparation"
+        },
+        {
+          "src": "images/project/management-collection/wool-01.webp",
+          "width": 1200,
+          "height": 1600,
+          "srcset": "images/project/management-collection/wool-01-small.webp 480w, images/project/management-collection/wool-01.webp 1200w",
+          "alt": "Sheep’s wool laid over seedbed",
+          "caption": "Wool treatment in progress"
+        },
+        {
+          "src": "images/project/management-collection/wool-02.webp",
+          "width": 1200,
+          "height": 1600,
+          "srcset": "images/project/management-collection/wool-02-small.webp 480w, images/project/management-collection/wool-02.webp 1200w",
+          "alt": "Sheep’s wool covering lawn seedbed near gravel",
+          "caption": "Wool treatment in progress"
+        }
+      ],
+      "status": "Trial documented; outcome not confirmed"
+    },
+    {
+      "id": "high-wycombe-stone-cleaning",
+      "title": "Stone feature pressure washing",
+      "label": "Pressure washing",
+      "categories": [
+        "pressure-washing"
+      ],
+      "location": "High Wycombe",
+      "order": 13,
+      "summary": "Pressure washing of a circular stone-capped garden feature, removing surface staining to reveal the lighter stone.",
+      "service": "services/pressure-washing.html",
+      "cover": {
+        "src": "images/project/management-collection/wycombe-stone-02.webp",
+        "width": 738,
+        "height": 416,
+        "srcset": "images/project/management-collection/wycombe-stone-02-small.webp 640w, images/project/management-collection/wycombe-stone-02.webp 738w",
+        "alt": "Cleaned stone coping of circular garden feature"
+      },
+      "pairs": [
+        {
+          "title": "Stone coping",
+          "before": {
+            "src": "images/project/management-collection/wycombe-stone-01.webp",
+            "width": 738,
+            "height": 416,
+            "srcset": "images/project/management-collection/wycombe-stone-01-small.webp 640w, images/project/management-collection/wycombe-stone-01.webp 738w",
+            "alt": "Stained stone coping before pressure washing"
+          },
+          "after": {
+            "src": "images/project/management-collection/wycombe-stone-02.webp",
+            "width": 738,
+            "height": 416,
+            "srcset": "images/project/management-collection/wycombe-stone-02-small.webp 640w, images/project/management-collection/wycombe-stone-02.webp 738w",
+            "alt": "Lighter stone coping after pressure washing"
+          },
+          "mode": "side-by-side",
+          "description": ""
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "patio-pressure-washing-walkthrough",
+      "title": "Patio cleaning walkthrough",
+      "label": "Pressure washing",
+      "categories": [
+        "pressure-washing"
+      ],
+      "location": null,
+      "order": 14,
+      "summary": "A short video walkthrough before and after patio pressure washing. Both videos show the same paving and planted surroundings; the footage does not show the cleaning operation itself.",
+      "service": "services/pressure-washing.html",
+      "cover": {
+        "src": "images/project/management-collection/patio-walkthrough-after.webp",
+        "width": 848,
+        "height": 478,
+        "alt": "Cleaned patio and garden path from the video walkthrough"
+      },
+      "pairs": [],
+      "photos": [],
+      "videos": [
+        {
+          "src": "images/project/management-collection/patio-walkthrough-before.mp4",
+          "poster": "images/project/management-collection/patio-walkthrough-before.webp",
+          "title": "Before cleaning",
+          "duration": 12
+        },
+        {
+          "src": "images/project/management-collection/patio-walkthrough-after.mp4",
+          "poster": "images/project/management-collection/patio-walkthrough-after.webp",
+          "title": "After cleaning",
+          "duration": 10
         }
       ]
     }
