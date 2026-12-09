@@ -1,0 +1,145 @@
+name: Validate and build uploaded management collection
+on:
+  push:
+    branches: [portfolio-management-collection]
+    paths:
+      - 'images/project/management-collection/**'
+      - '.github/workflows/management-collection.yml'
+      - 'scripts/build-portfolio.cjs'
+      - 'scripts/import-management-collection.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: management-collection-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check upload completeness
+        id: upload
+        shell: bash
+        run: |
+          if test -f images/project/management-collection/collection.json; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Awaiting the extracted collection files."
+          fi
+      - name: Verify assets and generate project pages
+        if: steps.upload.outputs.ready == 'true'
+        run: |
+          node --check scripts/build-portfolio.cjs
+          node --check js/portfolio-catalogue.js
+          node scripts/import-management-collection.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json,re
+          d=json.loads(Path('data/portfolio-projects.json').read_text())
+          m=json.loads(Path('images/project/management-collection/collection.json').read_text())
+          assert len(d['projects'])==15
+          assert len(m['assets'])==80
+          assert sum(bool(p.get('featured')) for p in d['projects'])==1
+          for a in m['assets']:
+              p=Path('images/project/management-collection')/a['name']
+              if p.suffix=='.webp':
+                  with Image.open(p) as im: im.verify()
+          for project in d['projects']:
+              p=Path('portfolio')/(project['id']+'.html')
+              assert p.is_file()
+              h=p.read_text()
+              assert 'https://jjw37.github.io/chilterngardenmaintenance-updatedsite/'+str(p) in h
+              assert '<loc>https://jjw37.github.io/chilterngardenmaintenance-updatedsite/'+str(p)+'</loc>' in Path('sitemap.xml').read_text()
+              for src in re.findall(r'(?:src|href|poster)="/chilterngardenmaintenance-updatedsite/([^"?#]*)',h):
+                  assert Path(src).exists(),(p,src)
+          for path in ['portfolio/index.html','garden-passport/index.html','services/fencing.html','services/lawn-recovery.html','services/pressure-washing.html']:
+              h=Path(path).read_text()
+              for src in re.findall(r'(?:src|href|poster)="/chilterngardenmaintenance-updatedsite/([^"?#]*)',h):
+                  assert Path(src).exists(),(path,src)
+          assert 'passport-qr-01.webp' in Path('garden-passport/index.html').read_text()
+          assert 'passport-qr-01.webp' not in Path('portfolio/index.html').read_text()
+          assert len(list(Path('images/project/premium-oxfordshire-garden-uplift').glob('view-*.jpg')))==45
+          print('All media, project links and preserved original assets verified.')
+          PY
+      - name: Check repeatable build
+        if: steps.upload.outputs.ready == 'true'
+        run: |
+          git add portfolio/*.html data/portfolio-projects.json sitemap.xml
+          node scripts/import-management-collection.cjs
+          git diff --exit-code
+      - name: Install browser
+        if: steps.upload.outputs.ready == 'true'
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Desktop and mobile portfolio checks
+        if: steps.upload.outputs.ready == 'true'
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cat >/tmp/cgm-browser/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const prefix='http://localhost:8765/chilterngardenmaintenance-updatedsite/';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390,isMobile:width===390,deviceScaleFactor:1});
+              await page.route('**/*',r=>r.request().url().startsWith(prefix)?r.continue():r.abort());
+              await page.goto(prefix+'portfolio/',{waitUntil:'domcontentloaded'});
+              assert.equal(await page.locator('[data-pe-project]').count(),15);
+              assert.equal(await page.locator('[data-cgm-comparison]').count(),4);
+              await page.locator('[data-pe-filter="managed-gardens"]').click();
+              assert.equal(await page.locator('[data-pe-project]:visible').count(),2);
+              await page.locator('[data-pe-filter="ecological"]').click();
+              assert.equal(await page.locator('[data-pe-project]:visible').count(),1);
+              await page.locator('[data-pe-filter="all"]').click();
+              const urls=await page.locator('[data-pe-project] a').evaluateAll(as=>as.map(a=>a.href));
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'landing overflow');
+              for(const url of urls){
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                await page.locator('.portfolio-editorial img:not([data-pe-image])').evaluateAll(async images=>{for(const i of images){i.loading='eager';await i.decode();}});
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+url);
+                const opener=page.locator('[data-pe-open]');
+                if(await opener.count()){
+                  await opener.click();
+                  assert.ok(await page.locator('[data-pe-dialog]').isVisible());
+                  await page.locator('[data-pe-image]').evaluate(i=>i.decode());
+                  await page.locator('[data-pe-next]').click();
+                  await page.keyboard.press('Escape');
+                  assert.ok(!(await page.locator('[data-pe-dialog]').isVisible()));
+                }
+                if(url.includes('oxford-garden-renovation-management')){
+                  assert.equal(await page.locator('[data-pe-panorama]').count(),2);
+                  const pan=page.locator('[data-pe-panorama]').first();
+                  await pan.evaluate(e=>e.scrollLeft=200);
+                  if(width===390)assert.ok(await pan.evaluate(e=>e.scrollLeft>0),'panorama not scrollable');
+                }
+                if(url.includes('patio-pressure-washing-walkthrough')){
+                  assert.equal(await page.locator('video[preload="none"]').count(),2);
+                }
+              }
+              await page.goto(prefix+'garden-passport/',{waitUntil:'domcontentloaded'});
+              await page.locator('img[src*="passport-qr-01.webp"]').evaluate(i=>{i.loading='eager';return i.decode()});
+              await page.close();
+            }
+            await browser.close();
+            console.log('15 projects, filters, gallery, panoramas and video controls validated at both widths.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/cgm-browser/check.cjs
+      - name: Save verified generated pages to isolated branch
+        if: steps.upload.outputs.ready == 'true' && github.ref == 'refs/heads/portfolio-management-collection'
+        run: |
+          git config user.name "CGM portfolio build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Build verified management collection: 10 additional project records"
+            git push origin HEAD:portfolio-management-collection
+          fi
