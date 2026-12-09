@@ -97,7 +97,7 @@
       '<div class="rprp-tool__header">' +
         '<span class="editorial-kicker">Right plant, right place</span>' +
         '<h2 class="editorial-h2">Find plants that will actually thrive in your garden.</h2>' +
-        '<p class="editorial-lede">Enter your postcode to auto-detect soil type, or pick conditions manually. We\'ll match plants from our 130-strong Chiltern library and explain <em>why</em> each one fits - not just a filtered list.</p>' +
+        '<p class="editorial-lede">Enter your postcode for an estimate of local soil type, or pick conditions manually. We\'ll match plants from our 130-strong Chiltern library and explain <em>why</em> each one fits - not just a filtered list.</p>' +
       '</div>' +
       '<details class="rprp-tool__form-wrap" open>' +
         '<summary class="rprp-tool__form-summary">' +
@@ -107,7 +107,7 @@
         '<div class="rprp-tool__form">' +
           '<p id="rprpStatus" class="rprp-tool__status">Loading plant data...</p>' +
           '<div class="rprp-tool__postcode">' +
-            '<label for="rprp-postcode">Your postcode (auto-detects soil &amp; conditions)</label>' +
+            '<label for="rprp-postcode">Your postcode (estimates local soil &amp; conditions)</label>' +
             '<div class="rprp-tool__postcode-row">' +
               '<input type="text" id="rprp-postcode" placeholder="e.g. OX14 4SE" autocomplete="postal-code">' +
               '<button type="button" class="btn btn-primary" id="rprpDetect">Detect</button>' +
@@ -255,11 +255,13 @@
     var rainfallText = rainfall + 'mm/year';
 
     showDetectResult(
-      '<strong>Detected: ' + district + '</strong> - nearest town ' + nearestTown.name + ' (' + distKm + 'km). ' +
+      '<strong>Estimated local conditions: ' + district + '</strong> - nearest town ' + nearestTown.name + ' (' + distKm + 'km). ' +
       'Soil: ' + primaryTexture + ' (' + phText + '). Drainage: ' + drainage + '. ' + frostText + '. ' + rainfallText + '. ' +
       'We\'ve pre-set soil moisture and chalk tolerance. Adjust the other fields below, then find plants.',
       'success'
     );
+
+    if (LOADED && document.querySelector('.cgm-knowledge-v4')) findPlants();
 
     // Track
     if (typeof gtag === 'function') {
@@ -448,11 +450,15 @@
       return a.plant.name.localeCompare(b.plant.name);
     });
 
-    var topMatches = matches.slice(0, 8);
-    showResults(topMatches, matches.length);
+    showResults(matches, matches.length);
   }
 
   function showResults(matches, totalMatched) {
+    if (document.querySelector('.cgm-knowledge-v4') && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+      showMatchPanel(matches, totalMatched);
+      return;
+    }
+    matches = matches.slice(0, 8);
     var results = document.getElementById('rprpResults');
     var intro = document.getElementById('rprpResultsIntro');
     var list = document.getElementById('rprpResultsList');
@@ -508,6 +514,33 @@
         page_path: window.location.pathname
       });
     }
+  }
+
+  function showMatchPanel(matches,totalMatched) {
+    var root=document.querySelector('.cgm-knowledge-v4');
+    var old=root.querySelector('.kv-match-dialog');
+    if(old){if(old.open)old.close();old.remove();}
+    var dialog=document.createElement('dialog');dialog.className='kv-match-dialog';dialog.setAttribute('aria-labelledby','kv-match-title');
+    var active=document.activeElement;
+    var grid=document.createElement('div');grid.className='kv-match-grid';
+    dialog.innerHTML='<div class="kv-match-top"><span class="editorial-kicker">Your plant selection</span><button type="button" class="btn btn-ghost" data-kv-close aria-label="Close plant recommendations">Close ×</button></div><h2 id="kv-match-title">Plants for your garden.</h2><p class="kv-match-summary"></p>';
+    var text=dialog.querySelector('.kv-match-summary');
+    var labels=['sun','moisture','chalk','height','maintenance','pets','pollinator','screening','colour'].map(function(key){var e=document.getElementById('rprp-'+key);return e&&e.value?e.options[e.selectedIndex].text:'';}).filter(Boolean);
+    text.textContent=totalMatched?totalMatched+' potential matches. '+(labels.length?'Based on: '+labels.join(' · ')+'. ':'')+'Check actual site conditions and plant requirements before planting.':'No matching plants. Adjust your conditions and try again.';
+    dialog.append(grid);
+    matches.slice(0,4).forEach(function(m){
+      var p=m.plant,slug=String(p.slug||'');if(!/^[a-z0-9-]+$/.test(slug))return;
+      var card=document.querySelector('.plant-card-premium[data-plant-slug="'+slug+'"]');
+      var a=document.createElement('a');a.className='kv-match-item';a.href='/chilterngardenmaintenance-updatedsite/plants/'+slug+'.html';
+      var image=card&&card.querySelector('img');if(image){var pic=image.cloneNode(false);pic.removeAttribute('srcset');pic.removeAttribute('sizes');pic.removeAttribute('loading');pic.alt='';a.append(pic);}
+      var copy=document.createElement('span'),name=document.createElement('strong'),reason=document.createElement('small'),link=document.createElement('small');
+      name.textContent=p.name;reason.textContent=m.reasons.slice(0,2).map(function(r){return r.text;}).join(' ');link.textContent='View plant profile →';copy.append(name,reason,link);a.append(copy);grid.append(a);
+    });
+    var actions=document.createElement('div');actions.className='kv-match-actions';
+    if(matches.length){var all=document.createElement('button');all.type='button';all.className='btn btn-primary';all.textContent='Explore all '+totalMatched+' matches →';all.addEventListener('click',function(){dialog.close();root.dispatchEvent(new CustomEvent('cgm:plant-catalogue',{detail:{slugs:matches.map(function(m){return m.plant.slug;})}}));});actions.append(all);}
+    var edit=document.createElement('button');edit.type='button';edit.className='btn btn-ghost';edit.textContent='Refine conditions';edit.addEventListener('click',function(){dialog.close();var form=document.querySelector('.rprp-tool__form-wrap');if(form)form.open=true;document.getElementById('rprp-sun').focus();});actions.append(edit);
+    dialog.append(actions);root.append(dialog);dialog.querySelector('[data-kv-close]').addEventListener('click',function(){dialog.close();});dialog.addEventListener('close',function(){if(active&&active.isConnected)active.focus();});dialog.showModal();
+    if(typeof gtag==='function')gtag('event','rprp_search',{results_count:Math.min(4,matches.length),total_matched:totalMatched,page_path:window.location.pathname});
   }
 
   function resetForm() {

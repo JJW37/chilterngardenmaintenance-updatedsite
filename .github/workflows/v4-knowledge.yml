@@ -1,0 +1,26 @@
+name: V.4 knowledge editorial build
+on:
+  push:
+    branches: [stage-v4-knowledge-editorial]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply and verify editorial templates
+        run: |
+          python3 scripts/v4-knowledge.py
+          node --check js/knowledge-v4.js
+          node --check js/right-plant-tool.js
+          git diff --check
+          git diff --exit-code -- booking/ portal/ login/ functions/ sitemap.xml robots.txt
+      - name: Save verified templates
+        run: |
+          git config user.name "CGM knowledge build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tips/ plants/ guides/
+          git commit -m "Apply V.4 editorial design to public knowledge templates"
+          git push origin HEAD:stage-v4-knowledge-editorial
