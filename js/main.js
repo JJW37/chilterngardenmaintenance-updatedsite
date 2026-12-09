@@ -203,7 +203,10 @@ document.addEventListener("DOMContentLoaded", function () {
         ".cgm-menu-scroll-rail:focus-visible{outline:2px solid #a18447;outline-offset:-2px}",
         ".cgm-menu-scroll-rail.is-dragging .cgm-menu-scroll-thumb{background:#173629;width:11px;left:11px}",
         "html.mobile-menu-open .cgm-page-scrollbar{visibility:hidden!important}",
-        "@media(prefers-reduced-motion:reduce){.cgm-menu-scroll-thumb{transition:none!important}}"
+        "#mobileMenu.cgm-menu-elastic:not([hidden]){overscroll-behavior-y:none!important}",
+        "#mobileMenu.cgm-menu-elastic:not([hidden])>*{translate:0 var(--cgm-menu-pull,0px)}",
+        "#mobileMenu.cgm-menu-elastic.is-releasing>*{transition:translate 280ms cubic-bezier(.18,.8,.25,1.12)!important}",
+        "@media(prefers-reduced-motion:reduce){.cgm-menu-scroll-thumb{transition:none!important}#mobileMenu.cgm-menu-elastic>*{translate:none!important;transition:none!important}}"
       ].join("\n");
       document.head.appendChild(style);
       var rail = document.createElement("div");
@@ -224,23 +227,110 @@ document.addEventListener("DOMContentLoaded", function () {
       var drag = null, frame = 0, endTimer = 0;
       var metrics = {max:0,travel:0,size:44,top:0};
       function clamp(x,min,max){return Math.min(max,Math.max(min,x));}
+
+      // Elastic edge feedback for the public menu itself. Keep ordinary swipes
+      // native; only translate the menu rows when a finger pulls past an edge.
+      // No wrapping/reordering of links, no scroll hijacking in the middle.
+      var elasticAllowed = mobileMenu === standardMobile && window.CSS &&
+        window.CSS.supports("translate","0 1px");
+      var gesture=null, pullRaw=0, pullOffset=0, elasticLayoutMax=null, releaseTimer=0;
+      function clearElastic(){
+        if(!elasticAllowed)return;
+        clearTimeout(releaseTimer);releaseTimer=0;
+        pullRaw=0;pullOffset=0;elasticLayoutMax=null;
+        mobileMenu.classList.remove("is-releasing");
+        mobileMenu.style.removeProperty("--cgm-menu-pull");
+      }
+      function setElastic(raw,max){
+        if(!elasticAllowed||reduce.matches)return;
+        if(!raw){clearElastic();return;}
+        clearTimeout(releaseTimer);releaseTimer=0;
+        mobileMenu.classList.remove("is-releasing");
+        if(elasticLayoutMax===null)elasticLayoutMax=max;
+        pullRaw=clamp(raw,-240,240);
+        pullOffset=Math.sign(pullRaw)*40*(1-Math.exp(-Math.abs(pullRaw)/85));
+        mobileMenu.style.setProperty("--cgm-menu-pull",pullOffset+"px");
+      }
+      function releaseElastic(){
+        if(!pullOffset){clearElastic();return;}
+        if(reduce.matches||mobileMenu.hidden||!mq.matches){clearElastic();schedule();return;}
+        pullRaw=0;pullOffset=0;
+        mobileMenu.classList.add("is-releasing");
+        mobileMenu.style.setProperty("--cgm-menu-pull","0px");
+        releaseTimer=setTimeout(function(){clearElastic();schedule();},320);
+        schedule();
+      }
+      if(elasticAllowed){
+        mobileMenu.addEventListener("touchstart",function(e){
+          if(!mq.matches||reduce.matches||mobileMenu.hidden||drag||e.touches.length!==1){
+            gesture=null;releaseElastic();return;
+          }
+          clearElastic();
+          var t=e.touches[0];
+          gesture={id:t.identifier,x:t.clientX,y:t.clientY,lastY:t.clientY,vertical:false};
+        },{passive:true});
+        mobileMenu.addEventListener("touchmove",function(e){
+          if(!gesture||drag||reduce.matches||mobileMenu.hidden||!mq.matches)return;
+          if(e.touches.length!==1||e.touches[0].identifier!==gesture.id){
+            gesture=null;releaseElastic();return;
+          }
+          var t=e.touches[0],dy=t.clientY-gesture.lastY;
+          gesture.lastY=t.clientY;
+          if(!gesture.vertical){
+            var ax=Math.abs(t.clientX-gesture.x),ay=Math.abs(t.clientY-gesture.y);
+            if(Math.max(ax,ay)<6)return;
+            if(ax>ay){gesture=null;return;}
+            gesture.vertical=true;
+            dy=t.clientY-gesture.y;
+          }
+          var max=elasticLayoutMax===null?Math.max(0,mobileMenu.scrollHeight-mobileMenu.clientHeight):elasticLayoutMax;
+          var top=mobileMenu.scrollTop;
+          var raw=pullRaw;
+          if(raw){
+            // Reversing a pull first releases its tension.
+            raw=raw>0?Math.max(0,raw+dy):Math.min(0,raw+dy);
+          }else if(top<=1&&dy>0){raw=dy;}
+          else if(top>=max-1&&dy<0){raw=dy;}
+          else{return;}
+          if(e.cancelable)e.preventDefault();
+          setElastic(raw,max);schedule();
+        },{passive:false});
+        function endGesture(){
+          if(!gesture)return;
+          gesture=null;
+          if(pullOffset&&!reduce.matches&&!drag){
+            clearTimeout(endTimer);
+            thumb.style.transition="transform 280ms cubic-bezier(.18,.8,.25,1.12)";
+            endTimer=setTimeout(function(){thumb.style.transition="none";},320);
+          }
+          releaseElastic();
+        }
+        mobileMenu.addEventListener("touchend",endGesture,{passive:true});
+        mobileMenu.addEventListener("touchcancel",endGesture,{passive:true});
+        window.addEventListener("blur",endGesture);
+        if(reduce.addEventListener)reduce.addEventListener("change",function(){
+          gesture=null;clearElastic();schedule();
+        });
+      }
       function update(){
         frame=0;
         var enabled=mq.matches&&!mobileMenu.hidden&&mobileMenu.getClientRects().length>0;
         mobileMenu.classList.toggle("cgm-menu-scroll-enhanced",enabled);
+        mobileMenu.classList.toggle("cgm-menu-elastic",Boolean(enabled&&elasticAllowed&&!reduce.matches));
+        if(!enabled||reduce.matches){gesture=null;clearElastic();}
         if(!enabled){rail.hidden=true;rail.tabIndex=-1;drag=null;rail.classList.remove("is-dragging");return;}
         var rect=mobileMenu.getBoundingClientRect(),toggleRect=menuToggle.getBoundingClientRect();
         var top=Math.max(0,rect.top,toggleRect.bottom)+8;
         var bottom=Math.min(window.innerHeight,rect.bottom)-12;
-        var height=Math.max(0,bottom-top),max=Math.max(0,mobileMenu.scrollHeight-mobileMenu.clientHeight);
+        var height=Math.max(0,bottom-top),max=elasticLayoutMax===null?Math.max(0,mobileMenu.scrollHeight-mobileMenu.clientHeight):elasticLayoutMax;
         if(max<2||height<60){rail.hidden=true;rail.tabIndex=-1;return;}
         rail.hidden=false;rail.tabIndex=0;rail.style.top=top+"px";rail.style.height=height+"px";
-        var size=clamp(height*mobileMenu.clientHeight/mobileMenu.scrollHeight,44,height);
+        var size=clamp(height*mobileMenu.clientHeight/(mobileMenu.clientHeight+max),44,height);
         var travel=Math.max(1,height-size),scroll=mobileMenu.scrollTop,progress=clamp(scroll/max,0,1);
         metrics={max:max,travel:travel,size:size,top:top};
         thumb.style.height=size+"px";
         if(!drag){
-          var over=reduce.matches?0:clamp(scroll<0?scroll*.35:scroll>max?(scroll-max)*.35:0,-12,12);
+          var over=reduce.matches?0:clamp(pullOffset?-pullOffset*.3:scroll<0?scroll*.35:scroll>max?(scroll-max)*.35:0,-12,12);
           thumb.style.transform="translateY("+(travel*progress+over)+"px)";
         }
         rail.setAttribute("aria-valuenow",String(Math.round(progress*100)));
@@ -252,12 +342,14 @@ document.addEventListener("DOMContentLoaded", function () {
         var pos=clamp(desired,0,metrics.travel);
         mobileMenu.scrollTop=pos/metrics.travel*metrics.max;
         var elastic=reduce.matches?0:clamp((desired-pos)*.25,-12,12);
+        if(elasticAllowed)setElastic(-(desired-pos),metrics.max);
         thumb.style.transform="translateY("+(pos+elastic)+"px)";
         schedule();
       }
       rail.addEventListener("pointerdown",function(e){
         if(rail.hidden||e.button!==0)return;
         e.preventDefault();clearTimeout(endTimer);thumb.style.transition="none";
+        gesture=null;clearElastic();
         var rect=thumb.getBoundingClientRect();
         drag={offset:e.clientY>=rect.top&&e.clientY<=rect.bottom?e.clientY-rect.top:metrics.size/2};
         rail.classList.add("is-dragging");rail.setPointerCapture(e.pointerId);move(e);
@@ -265,6 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
       rail.addEventListener("pointermove",move);
       function finish(){
         if(!drag)return;drag=null;rail.classList.remove("is-dragging");
+        releaseElastic();
         if(!reduce.matches){thumb.style.transition="transform 180ms cubic-bezier(.2,.8,.3,1.2)";endTimer=setTimeout(function(){thumb.style.transition="none";},200);}
         update();
       }
