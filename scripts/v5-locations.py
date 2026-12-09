@@ -35,3 +35,11 @@ for p in sorted(Path('locations').glob('*.html')):
   assert re.findall(pattern,s)==re.findall(pattern,out),(str(p),pattern)
  p.write_text(out)
 print('V5_SCOPE',json.dumps(counts))
+
+# Update only shared public-navigation script cache keys, without editing any form/portal code.
+import subprocess
+for name in subprocess.check_output(['git','ls-files','*.html'],text=True).splitlines():
+ if name.startswith(('portal/','cgm-client-portal-dev/')):continue
+ path=Path(name);s=path.read_text()
+ new=re.sub(r'(src="/chilterngardenmaintenance-updatedsite/js/main\.js)(?:\?v=[^"]*)?"',r'\1?v=20261209menuscroll"',s)
+ if new!=s:path.write_text(new)
