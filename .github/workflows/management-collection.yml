@@ -33,10 +33,12 @@ jobs:
       - name: Verify assets and generate project pages
         if: steps.upload.outputs.ready == 'true'
         run: |
+          python3 -m venv /tmp/cgm-media-check
+          /tmp/cgm-media-check/bin/pip install Pillow==11.3.0
           node --check scripts/build-portfolio.cjs
           node --check js/portfolio-catalogue.js
           node scripts/import-management-collection.cjs
-          python3 - <<'PY'
+          /tmp/cgm-media-check/bin/python - <<'PY'
           from pathlib import Path
           from PIL import Image
           import json,re
