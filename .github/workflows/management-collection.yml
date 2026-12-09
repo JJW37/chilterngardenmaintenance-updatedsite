@@ -7,6 +7,10 @@ on:
       - '.github/workflows/management-collection.yml'
       - 'scripts/build-portfolio.cjs'
       - 'scripts/import-management-collection.cjs'
+      - 'services/pressure-washing.html'
+      - 'services/lawn-recovery.html'
+      - 'services/fencing.html'
+      - 'garden-passport/index.html'
 permissions:
   contents: write
 concurrency:
@@ -35,6 +39,10 @@ jobs:
         run: |
           python3 -m venv /tmp/cgm-media-check
           /tmp/cgm-media-check/bin/pip install Pillow==11.3.0
+          for video in images/project/management-collection/*.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration -of json "$video"
+            ffmpeg -v error -i "$video" -map 0:v:0 -f null -
+          done
           node --check scripts/build-portfolio.cjs
           node --check js/portfolio-catalogue.js
           node scripts/import-management-collection.cjs
