@@ -1,0 +1,30 @@
+name: V.8 quality audit
+on:
+  push:
+    branches: [stage-v8-quality-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Static links and metadata audit
+        run: python3 scripts/v8-static-audit.py
+      - name: Install browsers
+        run: |
+          npm install --prefix /tmp/cgm-browser playwright@1.56.1
+          /tmp/cgm-browser/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Audit representative pages
+        run: |
+          mkdir -p /tmp/cgm-preview
+          ln -s "$PWD" /tmp/cgm-preview/chilterngardenmaintenance-updatedsite
+          python3 -m http.server 8765 --directory /tmp/cgm-preview >/tmp/cgm-http.log 2>&1 &
+          cp scripts/v8-browser-audit.cjs /tmp/cgm-browser/check.cjs
+          node /tmp/cgm-browser/check.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v8-audit-reports
+          path: /tmp/v8-*.json
