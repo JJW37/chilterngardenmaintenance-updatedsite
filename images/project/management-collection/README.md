@@ -1,0 +1,1 @@
+Upload the extracted files from CGM-management-portfolio-assets.zip directly in this folder. The collection manifest lists the 80 media assets and SHA-256 hashes. The isolated-branch workflow verifies and builds the collection; it does not publish main.
