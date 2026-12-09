@@ -1,0 +1,38 @@
+/* Management-client offer; scoped to Garden Passport main content. */
+.gp-client{background:#faf8f2;color:#173629;font-family:Inter,Arial,sans-serif;line-height:1.65}
+.gp-client .gp-wrap{width:min(1180px,calc(100% - 64px));margin:0 auto}
+.gp-client h1,.gp-client h2,.gp-client h3{color:#173629;font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.gp-client h1{font-size:clamp(48px,6.2vw,86px);margin:18px 0}
+.gp-client h2{font-size:clamp(34px,4vw,54px);margin:10px 0 20px}
+.gp-client h3{font-size:clamp(25px,2.7vw,33px);margin:10px 0}
+.gp-client p{color:#35483d;font-size:16px;line-height:1.65;margin:0 0 18px}
+.gp-client .gp-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#415c4b;margin-bottom:10px}
+.gp-client .gp-kicker::after{content:"";display:inline-block;margin-left:12px;width:30px;height:1px;vertical-align:middle;background:#a18447}
+.gp-client .gp-crumb{font-size:13px;color:#526357;margin-bottom:30px}
+.gp-client .gp-crumb a{color:#35483d;text-decoration:underline}
+.gp-client .gp-lede{font-size:clamp(19px,2vw,26px);font-weight:600;color:#173629}
+.gp-client .gp-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(36px,6vw,76px)}
+.gp-client .gp-intro{max-width:650px}
+.gp-client .gp-plaque{margin:0;width:100%;max-width:430px;justify-self:center}
+.gp-client .gp-plaque img{display:block;width:100%;height:auto;max-height:580px;object-fit:contain;object-position:center;background:#173629}
+.gp-client .gp-plaque figcaption{padding:10px 0;color:#46574c;font-size:13px;text-align:center}
+.gp-client .gp-primary,.gp-client .gp-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;margin:6px 12px 6px 0;font:600 14px/1.4 Inter,Arial,sans-serif;text-decoration:none;white-space:normal}
+.gp-client .gp-primary{background:#173629;color:#fff;border:1px solid #173629}
+.gp-client .gp-primary:hover{background:#294b39;color:#fff}
+.gp-client .gp-secondary{color:#173629;border-bottom:1px solid #a18447;padding-inline:0}
+.gp-client a:focus-visible{outline:3px solid #a18447;outline-offset:4px}
+.gp-client .gp-band{background:#edf0e9;padding:clamp(36px,5vw,66px) 0}
+.gp-client .gp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:30px}
+.gp-client .gp-steps article{border-top:1px solid #a18447;padding-top:18px}
+.gp-client .gp-step-number{color:#63532e;font-size:13px;font-weight:700;letter-spacing:.12em}
+.gp-client .gp-benefits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,76px);padding-block:clamp(36px,6vw,72px)}
+.gp-client .gp-benefit-list article{border-bottom:1px solid #d2d9cd;padding-bottom:12px;margin-bottom:12px}
+.gp-client .gp-benefit-list h3{font-family:Inter,Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:0}
+.gp-client .gp-cta{background:#173629;padding:clamp(36px,6vw,64px) 0;color:#fff}
+.gp-client .gp-cta h2,.gp-client .gp-cta p,.gp-client .gp-cta .gp-kicker{color:#fff}
+.gp-client .gp-cta p{max-width:650px}
+.gp-client .gp-cta .gp-primary{background:#fff;color:#173629;border-color:#fff}
+.gp-client .gp-cta .gp-secondary{color:#fff}
+.gp-client .gp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.gp-client [id]{scroll-margin-top:110px}
+@media(max-width:720px){.gp-client .gp-wrap{width:calc(100% - 36px)}.gp-client .gp-hero,.gp-client .gp-benefits,.gp-client .gp-steps{grid-template-columns:1fr}.gp-client .gp-hero{gap:24px}.gp-client .gp-plaque{max-width:320px}.gp-client .gp-plaque img{max-height:430px}.gp-client .gp-steps{gap:18px}.gp-client .gp-crumb{margin-bottom:18px}.gp-client .gp-actions{align-items:flex-start;flex-direction:column}}
