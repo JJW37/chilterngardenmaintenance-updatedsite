@@ -53,7 +53,7 @@ export async function onRequest({request,env}){
  if(!TAG.test(tag))return fail(404,'not_available');
  if(!['GET','POST'].includes(method))return fail(405,'method_not_allowed');
  // The one-tap request needs no body. All parameters are checked and re-derived server-side.
- if(method==='POST'&&(request.headers.get('Origin')!==url.origin||request.body))return fail(403,'origin_required');
+ if(method==='POST'&&request.headers.get('Origin')!==url.origin)return fail(403,'origin_required');
  try{
   const db=env.DB,session=await getSessionFromRequest(db,env,request);
   if(!session)return fail(401,'sign_in_required');
