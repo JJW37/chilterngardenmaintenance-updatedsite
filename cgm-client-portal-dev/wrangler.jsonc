@@ -28,5 +28,25 @@
       "binding": "PORTAL_KV",
       "id": "1a5e348de5d242abb7ce19a4786380f2"
     }
-  ]
+  ],
+  "env": {
+    "preview": {
+      "vars": {
+        "PORTAL_ENVIRONMENT": "preview",
+        "PORTAL_DEV_CAPTURE_EMAILS": "false",
+        "PLANTAG_OBSERVATIONS_PILOT": "1",
+        "PLANTAG_ISOLATED_PREVIEW": "1",
+        "PLANTAG_EXPECTED_DB": "b814e82d-f85e-47d9-b58b-3349df5dcf43"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "cgm-plantag-pilot-db",
+          "database_id": "b814e82d-f85e-47d9-b58b-3349df5dcf43"
+        }
+      ],
+      "kv_namespaces": [],
+      "r2_buckets": []
+    }
+  }
 }
