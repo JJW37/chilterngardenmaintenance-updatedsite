@@ -13,6 +13,21 @@
   async function init() {
     state.page = document.body.getAttribute('data-portal-page');
     try {
+      if (state.page === 'plan' && document.body.hasAttribute('data-plantag-pilot')) {
+        var care = await fetch('/api/plantag-seasonal-care', { credentials: 'same-origin', cache: 'no-store' });
+        if (care.status === 401) return window.CGMPortal.showPageState('unauthorised');
+        if (!care.ok) {
+          $('loadingState').textContent = 'Tagged plant care is temporarily unavailable. Please try again.';
+          return;
+        }
+        state.plantCare = await care.json();
+        state.context = { isAdmin: false };
+        state.data = { client: state.plantCare.client, planItems: [], visits: [] };
+        state.tagOnlyPilot = true;
+        renderShell();
+        renderPlan();
+        return window.CGMPortal.showPageState('content');
+      }
       state.context = await window.CGMPortal.getContext();
       if (!state.context) return window.CGMPortal.showPageState('unauthorised');
       if (state.context.needsClientSelection) return window.CGMPortal.showClientSelection();
@@ -239,14 +254,35 @@
   /* ------------------------------------------------------------------------ */
   /* Garden plan                                                              */
   /* ------------------------------------------------------------------------ */
+  function renderPlantCare() {
+    if (!state.plantCare || !state.plantCare.ok) return '';
+    function cards(rows) {
+      return rows.map(function (item) {
+        return '<div class="plan-kanban-card"><span class="plan-season">' + escapeHtml(item.timing) +
+          '</span><h4>' + escapeHtml(item.title) + '</h4><p>' + escapeHtml(item.detail) +
+          '</p><a href="/plantag/?tag=' + encodeURIComponent(item.tag) + '">Open plant record</a></div>';
+      }).join('');
+    }
+    if (!state.plantCare.reminders.length && !state.plantCare.augustExample.length) return '';
+    return '<section class="passport-section" id="seasonal-plant-care"><header><div><span class="eyebrow">Seasonal Direction</span><h2>Tagged plant care</h2><p>Heads-up for the plants registered to this garden. This is guidance, not a scheduled visit.</p></div></header>' +
+      (state.plantCare.reminders.length ? cards(state.plantCare.reminders) : '<p>No tagged plant care is due in the current window.</p>') +
+      (state.plantCare.augustExample.length ? '<details><summary>Preview what you would see in August</summary><p>Example only. This does not change the current month or your plan.</p>' + cards(state.plantCare.augustExample) + '</details>' : '') +
+      '</section>';
+  }
+
   function renderPlan() {
+    if (state.tagOnlyPilot) {
+      $('pageBody').innerHTML = '<p class="alert alert-info">Plantag preview · test accounts and sample plants only.</p>' +
+        (renderPlantCare() || '<p>No tagged plant care is due.</p>');
+      return;
+    }
     var allItems = state.data.planItems || [];
     var seasons = ['All'].concat(unique(allItems.map(function (item) { return item.season || 'All year'; })));
     if (!seasons.includes(state.planSeason)) state.planSeason = 'All';
     var items = state.planSeason === 'All' ? allItems : allItems.filter(function (item) { return (item.season || 'All year') === state.planSeason; });
     var active = items.filter(function (item) { return item.status !== 'complete'; });
     var body = $('pageBody');
-    body.innerHTML =
+    body.innerHTML = renderPlantCare() +
       '<section class="passport-history-stats plan-stats">' + historyMetric(active.length, 'Active priorities') + historyMetric(items.filter(function (item) { return item.status === 'in_progress'; }).length, 'In progress') + historyMetric(items.filter(function (item) { return item.status === 'complete'; }).length, 'Completed') + '</section>' +
       '<section class="passport-section plan-kanban-section"><header><div><span class="eyebrow">Shared direction</span><h2>Seasonal priorities</h2><p>CGM remains responsible for the plan. Staff can move work between stages; households can see exactly what is planned and ask questions.</p></div><div class="section-actions">' + (state.context.isAdmin ? '<button class="btn-portal btn-gold" id="addPlanItemBtn" type="button">+ Add priority</button>' : '<a class="btn-portal btn-ghost" href="/portal/messages/' + clientQuery() + '">Ask about the plan</a>') + '</div></header>' +
       '<div class="passport-subnav" role="tablist" aria-label="Garden-plan seasons">' + seasons.map(function (season) { return '<button type="button" role="tab" data-season="' + escapeHtml(season) + '" class="' + (season === state.planSeason ? 'is-active' : '') + '">' + escapeHtml(season) + '</button>'; }).join('') + '</div>' +

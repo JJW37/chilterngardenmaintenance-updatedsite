@@ -1,7 +1,7 @@
 // Only this feature branch's Preview environment sets the guard variables.
 const host='plantag-diary-pilot.chilterngardenmaintenance-updatedsite-portal.pages.dev';
-const api = new Set(['/api/auth-login','/api/auth-logout','/api/plantag-observations','/api/plantag-border']);
-const pages = new Set(['/','/login/','/login/index.html','/plantag/','/plantag/index.html']);
+const api = new Set(['/api/auth-login','/api/auth-logout','/api/plantag-observations','/api/plantag-border','/api/plantag-seasonal-care']);
+const pages = new Set(['/','/login/','/login/index.html','/plantag/','/plantag/index.html','/portal/plan/','/portal/plan/index.html','/js/portal-shared.js','/js/portal-subpage.js']);
 const no = (status, error) => new Response(JSON.stringify({ok:false,error}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
 export async function onRequest(context) {
   const { request,env,next }=context;
