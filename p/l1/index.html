@@ -86,7 +86,8 @@
  const id=s=>document.getElementById(s), ea='https://environment.data.gov.uk/flood-monitoring', ref={lat:51.67,long:-.61};
  const windows={hour:3600000,step:900000,deferralMm:8,maxLag:3*3600000};
  const cacheKey='cgm-weather-amersham-v1', fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
- let mode='live', live={state:'loading'};
+ let mode='live', live={state:'loading'}, frost=null;
+ const frostEndpoint='https://chilterngardenmaintenance-updatedsite-portal.pages.dev/api/plantag-amersham-forecast-v1';
  const put=(key,value)=>{id('wx-'+key).textContent=value;};
  const pick=()=>id('wx-example').value;
  function watering(rain,siting){
@@ -109,7 +110,17 @@
    put('time','Simulated conditions. No real watering reminders or notifications are changed.');
    return;
   }
-  put('frost-label','Dicksonia · Forecast not connected');put('frost-action','No live frost check yet');put('frost-reason','Try the example to see the protection prompt. The Met Office forecast feed is not connected.');
+  const fresh=frost&&Date.parse(frost.expiresAt)>Date.now()&&Date.parse(frost.minAt)>Date.now();
+  if(fresh){
+   const risk=frost.risk;
+   put('frost-label','Dicksonia · Met Office · Next 24 hours');
+   put('frost-action',risk==='air-frost'?'Air frost risk: check crown protection':risk==='near-freezing'?'Near freezing: check the sheltered spots':'No air-frost signal in the next 24 hours');
+   put('frost-reason','Forecast air temperature down to '+frost.minAirC.toFixed(1)+'°C around '+fmt.format(new Date(frost.minAt))+' UK time. '+(risk==='air-frost'||risk==='near-freezing'?'Check existing winter protection before it turns cold. ':'')+'Garden microclimates can be colder. Forecast issued '+fmt.format(new Date(frost.issuedAt))+' UK time.');
+  }else{
+   put('frost-label','Dicksonia · Live forecast unavailable');
+   put('frost-action','No reliable live frost check');
+   put('frost-reason','No fresh Met Office forecast is available to this pilot. Keep the usual winter protection; try example weather to preview the prompt.');
+  }
   if(live.state==='loading'){put('rain-action','Checking local rainfall…');put('rain-reason','Looking for a current gauge report around Amersham.');put('time','Waiting for the gauge.');return;}
   if(live.state==='ready'){
    const rule=watering(live.mm,id('wx-siting').value);
@@ -159,7 +170,14 @@
   }
   return {state:'unavailable',end:latest};
  }
- render();gauge().then(result=>{live=result;render();},()=>{live={state:'unavailable'};render();});
+ async function loadFrost(){
+   try{
+    const r=await fetch(frostEndpoint,typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(8500)}:{});if(!r.ok)return;
+    const x=await r.json();
+    if(x.source==='Met Office Weather DataHub'&&x.horizonHours===24&&typeof x.minAirC==='number'&&Number.isFinite(x.minAirC)&&Date.parse(x.expiresAt)>Date.now()&&Date.parse(x.minAt)<=Date.now()+24*3600000&&Number.isFinite(Date.parse(x.issuedAt))&&['air-frost','near-freezing','no-air-frost-signal'].includes(x.risk)){frost=x;render();}
+   }catch{}
+ }
+ render();loadFrost();gauge().then(result=>{live=result;render();},()=>{live={state:'unavailable'};render();});
 })();
 </script>
 <section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
