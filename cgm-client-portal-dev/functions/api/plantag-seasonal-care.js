@@ -25,12 +25,12 @@ export async function onRequestGet({request,env}){
     const session=await getSessionFromRequest(env.DB,env,request);
     if(!session||session.is_admin!==0||!Number.isSafeInteger(session.client_id)||session.client_id<1)
       return reply(401,{ok:false});
-    const client=await env.DB.prepare('SELECT household_name,service_area FROM clients WHERE id=? AND is_active=1').bind(session.client_id).first();
+    const client=await env.DB.prepare('SELECT household_name FROM clients WHERE id=? AND is_active=1').bind(session.client_id).first();
     if(!client)return reply(401,{ok:false});
     const rows=await env.DB.prepare(`SELECT p.tag_code FROM plantag_pilot_plants p JOIN plantag_pilot_gardens g ON g.id=p.garden_id
       WHERE g.client_id=? AND g.maintenance_active=1 AND p.tag_code LIKE 'CGM-LAV-%' ORDER BY p.tag_code`).bind(session.client_id).all();
     const plants=rows.results??[];
-    return reply(200,{ok:true,client:{householdName:client.household_name,serviceArea:client.service_area},
+    return reply(200,{ok:true,client:{householdName:client.household_name},
       reminders:lavenderReminders(plants),augustExample:lavenderReminders(plants,new Date('2026-08-15T12:00:00Z'))});
   }catch{return reply(503,{ok:false});}
 }
