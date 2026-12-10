@@ -166,6 +166,9 @@
  refresh();
 })();
 </script>
+<style>
+.bt-ideas-panel{margin:1rem 0 .15rem;border-top:1px solid #6d8274;padding-top:.8rem}.bt-ideas-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}.bt-ideas-head h3{margin:.3rem 0;font:400 clamp(1.3rem,4vw,1.8rem) Georgia,serif}.bt-ideas-nav{display:flex;gap:.25rem}.bt-ideas-nav button{min-width:44px}.bt-ideas-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.55rem 0}.bt-ideas-filters label{font-size:.78rem;font-weight:750}.bt-ideas-filters select{width:100%;min-height:44px;border-radius:.52rem;padding:.3rem .35rem;background:#fffdf7;color:#17342a;font:inherit;border:1px solid #90a197}.bt-idea-row{display:flex;gap:.48rem;overflow:auto;scroll-snap-type:x mandatory;margin:.45rem 0 .25rem;padding:.25rem .13rem .65rem;scrollbar-color:#ae99bd #3d584a;overscroll-behavior-inline:contain}.bt-idea{flex:0 0 9.25rem;min-width:0;scroll-snap-align:start;border:1px solid #779281;background:#e9eee0;color:#18382d;border-radius:.65rem;padding:.43rem;font-size:.77rem;line-height:1.28}.bt-idea img{display:block;width:100%;height:4.3rem;object-fit:cover;border-radius:.35rem;background:#d0dbcc}.bt-idea a{color:#17462f;display:block;font-weight:750}.bt-idea a span{display:block;margin-top:.3rem;min-height:2.1em}.bt-idea p{margin:.3rem 0}.bt-idea .bt-mini-badge{display:inline-block;background:#d3e2b8;color:#253e25;border-radius:.3rem;padding:.13rem .27rem;font-size:.68rem;font-weight:750}.bt-idea .maybe{background:#eedcc0;color:#563822}.bt-idea .browse{background:#e3d7ec;color:#583975}
+</style>
 <section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
 <div class="label">Plant Library · Border study</div><h2 id="bt-heading">Border Time Machine</h2>
 <p class="bt-muted small">See what’s in the bed and what may flower together. Cards are alphabetical, not a planting layout.</p>
@@ -180,6 +183,13 @@
 <p class="bt-muted small">Solid = flowering window. Stripes = part of a month or a possible repeat flush.</p>
 
 <div class="bt-why" id="bt-why"><strong>Why lavender fits this example</strong><p class="small fine">Full sun and free-draining soil match the Plant Library profile.</p></div>
+<section class="bt-ideas-panel" id="bt-photo-ideas" aria-labelledby="bt-ideas-title">
+<div class="bt-ideas-head"><h3 id="bt-ideas-title">What if we add…</h3><div class="bt-ideas-nav"><button type="button" id="bt-ideas-prev" aria-label="Previous plant cards">←</button><button type="button" id="bt-ideas-next" aria-label="Next plant cards">→</button></div></div>
+<p class="small bt-muted">Browse this sample bed’s flowering options. Plants for the selected month appear first.</p>
+<div class="bt-ideas-filters"><label>Flower colour<select id="bt-idea-colour"><option value="">Any colour</option><option value="blue">Blue</option><option value="orange">Orange</option><option value="pink">Pink</option><option value="purple">Purple</option><option value="red">Red</option><option value="white">White</option><option value="yellow">Yellow</option></select></label>
+<label>Mature height<select id="bt-idea-size"><option value="">Any height</option><option value="short">Up to 60 cm</option><option value="medium">61–120 cm</option><option value="tall">Over 120 cm</option></select></label></div>
+<small id="bt-idea-count" class="bt-muted" role="status"></small><div id="bt-idea-row" class="bt-idea-row" role="region" aria-label="Plant Library photo ideas" tabindex="0"></div>
+<small class="bt-muted">Photos are from the Chiltern Plant Library. Colour and height may vary by variety. This public demo does not send requests.</small></section>
 <noscript><p>Enable JavaScript to compare months. The main lavender care guide remains available below.</p></noscript>
 </section>
 <script>
@@ -210,6 +220,25 @@ if(typeof bed.photo==='string' && /^images(?:-ppt)?\/[A-Za-z0-9_./-]+\.(?:webp|j
 id('bt-whatif').hidden=!candidate;
 if(candidate)id('bt-whatif').textContent='What if we add '+candidateProfile.name.toLowerCase()+'?';
 let month=3, proposed=false, chosen=planted.includes('lavender')?'lavender':planted[0];
+const libraryCards=[{"name":"Verbena bonariensis","path":"verbena-bonariensis","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/16a92f64580f-480w.webp","colors":["purple"],"height":"120–180 cm","maxCm":180,"bloom":"Aug–Oct","typical":[4,5,6],"possible":[]},{"name":"Perennial salvia","path":"salvia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/9bc1dd07cd6c-480w.webp","colors":["purple","blue"],"height":"50–80 cm","maxCm":80,"bloom":"Jun–Sep","typical":[2,3,4,5],"possible":[]},{"name":"Catmint","path":"nepeta","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7833d08c494b-480w.webp","colors":["purple","blue"],"height":"40–60 cm","maxCm":60,"bloom":"Late May–Jul; possible Sep repeat","typical":[1,2,3],"possible":[5]},{"name":"Echinacea","path":"echinacea","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/22cd5432125b-480w.webp","colors":["pink","purple"],"height":"60–120 cm","maxCm":120,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Rudbeckia","path":"rudbeckia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/e929288d43b4-480w.webp","colors":["yellow"],"height":"60–100 cm","maxCm":100,"bloom":"Aug–Oct","typical":[4,5,6],"possible":[]},{"name":"Dahlia","path":"dahlia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/1f1c201e21db-480w.webp","colors":["pink","red","orange","yellow","white","purple"],"height":"40–150 cm by variety","maxCm":150,"bloom":"Jul–Oct, up to frost","typical":[3,4,5],"possible":[6]},{"name":"Thyme","path":"thyme","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/2d7c3dbb46ba-480w.webp","colors":["pink"],"height":"20–30 cm","maxCm":30,"bloom":"Jun–Jul","typical":[2,3],"possible":[]},{"name":"Oregano","path":"oregano","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/773682be84d2-480w.webp","colors":["pink"],"height":"30–60 cm","maxCm":60,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Agapanthus","path":"agapanthus","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/55d3c52d51fd-480w.webp","colors":["blue","white"],"height":"60–100 cm","maxCm":100,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Repeat-flowering rose","path":"roses","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7f2fb4df23a9-480w.webp","colors":["pink","red","yellow","white","orange"],"height":"60–300 cm by type","maxCm":300,"bloom":"Jun–Sep, repeat varieties only","typical":[],"possible":[2,3,4,5]}];
+const cardsRow=id('bt-idea-row');
+function paintIdeas() {
+ const colour=id('bt-idea-colour').value,height=id('bt-idea-size').value;
+ const size=n=>n<=60?'short':n<=120?'medium':'tall';
+ const rank=p=>p.typical.includes(month)?0:p.possible.includes(month)?1:2;
+ const picks=libraryCards.filter(p=>!planted.includes(p.path)&&(!colour||p.colors.includes(colour))&&(!height||size(p.maxCm)===height)).sort((a,b)=>rank(a)-rank(b)).slice(0,10);
+ cardsRow.replaceChildren();cardsRow.scrollLeft=0;
+ id('bt-idea-count').textContent=picks.length?picks.length+' plant'+(picks.length===1?'':'s')+' · '+months[month]:'No matches. Try another colour or height.';
+ for(const p of picks){
+  const r=rank(p), card=make('article',null,'bt-idea'), a=make('a'), img=make('img');
+  a.href='../../plants/'+p.path+'.html';img.src=p.photo;img.alt='';img.width=136;img.height=69;img.loading='lazy';img.decoding='async';
+  a.append(img,make('span',p.name));card.append(a,make('p',p.height+' · '+p.bloom),make('span',r===0?'Typical this month':r===1?'Possible this month':'Different season','bt-mini-badge '+(r===1?'maybe':r===2?'browse':'')));cardsRow.append(card);
+ }
+}
+id('bt-idea-colour').onchange=paintIdeas;id('bt-idea-size').onchange=paintIdeas;
+id('bt-ideas-prev').onclick=()=>cardsRow.scrollBy({left:-160,behavior:'auto'});
+id('bt-ideas-next').onclick=()=>cardsRow.scrollBy({left:160,behavior:'auto'});
+
 const defaultChoice=chosen;
 const make=(tag, text, cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 function setMonth(i){month=i;render();}
@@ -246,6 +275,7 @@ function render() {
  }
  const plant=data.find(x=>x.key===chosen), card=id('bt-why');
  const a=make('a','Read Plant Library profile');a.href='../../plants/'+plant.path+'.html';a.className='small';
+ paintIdeas();
  card.replaceChildren(make('strong',plant.name+(chosen===candidate?' · Proposed addition':' · Why it’s here')),make('p',plant.fit,'small'),make('p',plant.when,'small'),a);
 }
 render();
