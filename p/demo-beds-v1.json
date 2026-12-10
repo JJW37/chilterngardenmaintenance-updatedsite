@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "demo": true,
+  "tagToBed": {
+    "CGM-LAV-001": "DEMO-CHINNOR-SUN"
+  },
+  "beds": {
+    "DEMO-CHINNOR-SUN": {
+      "label": "Sunny border · Chinnor example",
+      "context": [
+        "Chinnor example",
+        "Full sun",
+        "Free-draining soil"
+      ],
+      "plants": [
+        "alliums",
+        "lavender",
+        "rosemary"
+      ],
+      "proposals": [
+        "catmint"
+      ],
+      "illustration": "schematic-lavender-bed",
+      "source": "Illustrative planting list; not a client record.",
+      "setup": [
+        "Reuse an existing planting schedule or order.",
+        "Confirm once what actually went in. An order is not proof of installation.",
+        "Link flagship tags to this bed by ID. No coordinates to enter.",
+        "If the record is missing or takes longer than two minutes to prepare, leave the tag unlinked."
+      ]
+    }
+  },
+  "profiles": {
+    "alliums": {
+      "name": "Alliums",
+      "months": [
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "when": "Late May to July; seed heads can last longer.",
+      "fit": "Adds height and late-spring colour before lavender reaches its peak. July can overlap; this is not a strict handover.",
+      "path": "alliums"
+    },
+    "lavender": {
+      "name": "Lavender",
+      "months": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "when": "Typical peak: late June to early August.",
+      "fit": "The profile favours sun and free-draining soil and lists Chinnor as a strong local match. That’s a regional clue, not a test of this bed.",
+      "path": "lavender"
+    },
+    "rosemary": {
+      "name": "Rosemary",
+      "months": null,
+      "when": "Shown for foliage, not a flowering forecast.",
+      "fit": "One of the lavender profile’s suggested neighbours: it shares sunny, free-draining conditions. Included for structure, not to fill a flower gap.",
+      "path": "rosemary"
+    },
+    "catmint": {
+      "name": "Catmint",
+      "months": [
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "when": "Late May to July; possible repeat into September.",
+      "fit": "A companion listed in the lavender profile. It can suit this sunny, free-draining bed. A repeat flush is possible, not assured, and the outline is a proposal, not a planted specimen.",
+      "path": "nepeta"
+    }
+  }
+}
