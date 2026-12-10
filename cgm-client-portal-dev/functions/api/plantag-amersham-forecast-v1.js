@@ -32,9 +32,9 @@ export function forecast24(input,now=Date.now()){
 async function refresh(env){
   const u=new URL(source);u.searchParams.set('latitude','51.67');u.searchParams.set('longitude','-0.61');
   const r=await fetch(u,{headers:{apikey:env.MET_OFFICE_DATAHUB_API_KEY,'Accept':'application/json'},redirect:'error',signal:AbortSignal.timeout(7000)});
-  if(!r.ok)throw Error('forecast unavailable');
+  if(!r.ok)throw Error(r.status===401||r.status===403?'datahub_authorization':r.status===429?'datahub_quota':r.status===400||r.status===404?'datahub_request': 'datahub_unavailable');
   const body=forecast24(await r.json());
-  if(!body)throw Error('incomplete or stale forecast');
+  if(!body)throw Error('forecast_stale_or_incomplete');
   return body;
 }
 export async function onRequest({request,env,waitUntil}){
@@ -54,5 +54,5 @@ export async function onRequest({request,env,waitUntil}){
     const result=response(await pending,200,900);
     if(cache)waitUntil(cache.put(key,result.clone()).catch(()=>{}));
     return result;
-  }catch{return response({status:'forecast_unavailable'},503);}
+  }catch(error){const codes=['datahub_authorization','datahub_quota','datahub_request','datahub_unavailable','forecast_stale_or_incomplete'];return response({status:'forecast_unavailable',reason:codes.includes(error?.message)?error.message:'transport_or_format'},503);}
 }
