@@ -4,6 +4,8 @@
 <title>Private plant diary · CGM</title>
 <style>
 :root{color-scheme:light;--ink:#173a2b;--paper:#f1efe5;--sheen:#fffdf7;--edge:#d6e0d1;--leaf:#255e45;--plum:#624d78}[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:1rem}.banner,.card{padding:clamp(.9rem,4vw,1.5rem);border-radius:1rem;margin-bottom:1rem}.banner{background:var(--ink);color:white}.eyebrow{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:.35rem 0}.card{border:1px solid var(--edge);background:var(--sheen)}a{color:var(--leaf);text-underline-offset:.18em}.button,button{display:inline-flex;align-items:center;background:var(--leaf);color:white;padding:.55rem .8rem;border:0;border-radius:.6rem;min-height:44px;font:inherit;font-weight:740;cursor:pointer;text-decoration:none}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid var(--plum);outline-offset:3px}input[type=range]{width:100%;min-height:44px;accent-color:var(--plum)}fieldset{padding:0;border:0;margin:.75rem 0;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chips label{border:1px solid var(--edge);border-radius:1.1rem;padding:.35rem .55rem;min-height:44px;display:flex;align-items:center;gap:.25rem}#history{list-style:none;padding:0;margin:.7rem 0;max-height:24rem;overflow:auto}#history li{border-top:1px solid var(--edge);padding:.55rem 0}#history p{margin:0}.score{display:flex;justify-content:space-between;gap:.6rem;font-weight:750}small{display:block}
+
+.border-head{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;flex-wrap:wrap}.tag{font-size:.75rem;font-weight:750;background:#ede5f3;color:#4d3465;padding:.15rem .5rem;border-radius:2rem}.border-list{display:flex;gap:.3rem;flex-wrap:wrap;padding:0;list-style:none}.border-list li{font-size:.85rem;border:1px solid var(--edge);border-radius:.75rem;padding:.2rem .49rem}.sweep{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;margin:.55rem 0 .8rem}.sweep button{font-size:clamp(.66rem,2.8vw,.9rem);padding:.2rem .12rem;justify-content:center;min-width:0}.sweep button.gap{background:#e9e1ef;color:#4e3565}.sweep button[aria-pressed=true]{outline:2px solid var(--plum);outline-offset:1px}.suggestion{border:1px solid var(--edge);border-radius:.7rem;padding:.62rem .8rem;margin:.45rem 0;background:#f6f4eb}.suggestion p{margin:.45rem 0}.suggestion button{margin-top:.35rem}.muted{color:#466052}.summary{padding:.5rem .7rem;background:#eaf0df;border-radius:.6rem}
 </style></head>
 <body><main>
 <section class="banner"><span class="eyebrow">CGM · Garden Passport</span><h1 id="title">Private plant diary</h1><p>Test pilot. Use dummy households only.</p></section>
@@ -11,6 +13,10 @@
 <form id="observation" hidden><div class="score"><label for="health">Overall health</label><output id="score" for="health">7 / 10</output></div><input id="health" type="range" min="1" max="10" step="1" value="7">
 <fieldset><legend>What did you notice?</legend><div class="chips"><label><input type="checkbox" name="symptom" value="Wilting"> Wilting</label><label><input type="checkbox" name="symptom" value="Yellow leaves"> Yellow leaves</label><label><input type="checkbox" name="symptom" value="Leaf spots"> Leaf spots</label><label><input type="checkbox" name="symptom" value="Pests"> Pests</label><label><input type="checkbox" name="symptom" value="Possible disease"> Possible disease</label></div></fieldset>
 <button type="submit" id="save">Save observation</button></form></section>
+<section id="border-pilot" class="card" hidden><div class="border-head"><h2>Border Time Machine</h2><span class="tag" id="bp-source"></span></div>
+<p class="summary" id="bp-summary"></p><ul class="border-list" id="bp-plants" aria-label="Plants in this bed"></ul>
+<small>Tap an early or late half-month. Purple marks a gap in the listed flowering windows, not a field observation.</small><div id="bp-slots" class="sweep" aria-label="Flowering windows by half-month"></div>
+<div id="bp-ideas"></div><p id="bp-status" role="status"></p></section>
 <section id="diary" class="card" hidden><h2>Saved observations</h2><small>Newest first · last 50 entries</small><p id="empty" hidden>No observations yet.</p><ol id="history" aria-label="Recent observations"></ol></section>
 <p><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/p/l1/">Back to the public lavender care guide</a></p>
 </main><script>
@@ -63,5 +69,63 @@
  };
  if(/^CGM-[A-Z0-9]{2,12}-[0-9]{3,8}$/.test(tag))refresh().catch(()=>{hide();say('The diary is temporarily unavailable.');});
  else say('This plant diary isn’t available.');
+})();
+</script><script>
+(() => {
+ const el=id=>document.getElementById(id);
+ const by=(tag,s)=>{const n=document.createElement(tag);if(s)n.textContent=s;return n;};
+ const tag=new URLSearchParams(location.search).get('tag')??'';
+ if(!/^CGM-[A-Z0-9]{2,12}-[0-9]{3,8}$/.test(tag))return;
+ let busy=false, sequence=0;
+ const root='/api/plantag-border?tag='+encodeURIComponent(tag);
+ async function load(gap){
+  const version=++sequence;
+  try{
+   const r=await fetch(root+(gap===null?'':'&gap='+gap),{cache:'no-store',credentials:'same-origin'});
+   const x=await r.json();if(version!==sequence)return;
+   if(r.ok&&x.ok)render(x);else el('border-pilot').hidden=true;
+  }catch{if(version===sequence)el('border-pilot').hidden=true;}
+ }
+ function render(x){
+  el('border-pilot').hidden=false;
+  el('bp-source').textContent=x.source==='sample'?'Dummy inventory':'Your bed inventory';
+  el('bp-summary').textContent=x.title+(x.peak?' · Most typical flowering overlap: '+x.peak+'.':'.')+
+   (x.focus!==null?' Selected flowering gap: '+x.season[x.focus].label+'.':' No gap in the listed flowering windows.')+
+   (x.unknownCount?' Some plants have no flowering data.':'');
+  const list=el('bp-plants');list.replaceChildren();for(const p of x.items)list.append(by('li',p.name));
+  const bar=el('bp-slots');bar.replaceChildren();
+  for(const slot of x.season){
+   const b=by('button',slot.label.split(' ')[1].slice(0,3)+(slot.i%2?' ②':' ①'));
+   b.type='button';b.setAttribute('aria-label',slot.label+(slot.count?' · '+slot.count+' in a typical flowering window':' · gap'));
+   b.setAttribute('aria-pressed',String(x.focus===slot.i));b.className=slot.count?'':'gap';
+   if(slot.count)b.disabled=true;
+   else b.onclick=()=>{el('bp-status').textContent='';load(slot.i);};bar.append(b);
+  }
+  const container=el('bp-ideas');container.replaceChildren();
+  if(!x.suggestions.length){container.append(by('p','No matching Plant Library suggestion for this gap and site conditions.'));return;}
+  container.append(by('h3','What if we add…'));
+  for(const item of x.suggestions){
+   const box=by('article');box.className='suggestion';const link=by('a',item.name);link.href=item.profile;
+   box.append(link,by('p',item.reason));
+   const pending=x.pending.includes(item.id);
+   if(pending)box.append(by('p','Requested · awaiting CGM review.'));
+   else if(x.canRequest){
+    const button=by('button','Ask CGM to plant on the next visit');button.type='button';box.append(button);
+    button.onclick=async()=>{
+     if(busy)return;busy=true;button.disabled=true;
+     try{
+      const r=await fetch(root+'&gap='+item.target+'&plant='+encodeURIComponent(item.id),{method:'POST',credentials:'same-origin'});
+      const result=await r.json();
+      if(!result.ok){el('bp-status').textContent='Request not saved. Your maintenance access may have changed.';return;}
+      el('bp-status').textContent='Request saved for CGM review. Nothing has been booked or charged.';
+      await load(x.focus);
+     }catch{el('bp-status').textContent='Could not confirm the request. Reopen this bed before trying again.';}
+     finally{busy=false;button.disabled=false;}
+    };
+   }
+   container.append(box);
+  }
+ }
+ load(null);
 })();
 </script></body></html>
