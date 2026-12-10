@@ -87,7 +87,7 @@
  const windows={hour:3600000,step:900000,deferralMm:8,maxLag:3*3600000};
  const cacheKey='cgm-weather-amersham-v1', fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
  let mode='live', live={state:'loading'}, frost=null;
- const frostEndpoint='https://chilterngardenmaintenance-updatedsite-portal.pages.dev/api/plantag-amersham-forecast-v1';
+ const frostEndpoint='https://plantag-met-office-24h-pilot.chilterngardenmaintenance-updatedsite-portal.pages.dev/api/plantag-amersham-forecast-v1';
  const put=(key,value)=>{id('wx-'+key).textContent=value;};
  const pick=()=>id('wx-example').value;
  function watering(rain,siting){
