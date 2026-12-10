@@ -22,7 +22,7 @@
 <div class="mast"><span>CGM · Garden Passport</span><span class="status">Active client demo</span></div>
 <header class="hero">
 <img src="../../images-ppt/a78848e0a320.webp" srcset="../../images-ppt/responsive/a78848e0a320-480w.webp 480w, ../../images-ppt/responsive/a78848e0a320-800w.webp 800w, ../../images-ppt/a78848e0a320.webp 1200w" sizes="(max-width: 980px) 100vw, 980px" alt="Lavender from the Chiltern Plant Library" width="800" height="600" fetchpriority="high">
-<span class="photo-credit">Plant Library reference photo</span><div class="hero-copy"><div class="passport-kicker">Garden specimen 001</div><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#portrait-title">Explore the Living Portrait</a> <a class="jump bt-jump" id="bt-jump" href="#border-clock" hidden>Explore the border</a></div>
+<span class="photo-credit">Plant Library reference photo</span><div class="hero-copy"><div class="passport-kicker">Garden specimen 001</div><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#portrait-title">Explore the Living Portrait</a> <a class="jump bt-jump" href="#garden-weather">Today’s care</a> <a class="jump bt-jump" id="bt-jump" href="#border-clock" hidden>Explore the border</a></div>
 </header>
 <p class="demo small"><strong>Demo with sample data.</strong> Check-ins stay in this browser tab. Nothing is uploaded or sent to CGM.</p>
 <dl class="facts" aria-label="Sample plant record"><div><dt>Date planted</dt><dd><time datetime="2026-04-18">18 Apr 2026</time></dd></div><div><dt>Original pot</dt><dd>3 litres</dd></div><div><dt>Variety</dt><dd>‘Hidcote’</dd></div></dl>
@@ -64,6 +64,104 @@
 #border-clock input[type=range]{accent-color:#d6bae9;min-height:44px}
 @media(prefers-reduced-motion:reduce){.bt-plot .flowers{transition:none}}
 </style>
+<style>
+.wx{background:#e8efe7;border-color:#cddacf}.wx-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.wx-toolbar button[aria-pressed=true]{background:#215844;color:white;border-color:#215844}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}.wx-card{border:1px solid #d2dfd1;background:#fffdf7;border-radius:.75rem;padding:.7rem .8rem}.wx-card h3{margin:.19rem 0;font-size:1.04rem}.wx-card p{margin:.25rem 0}.wx-chip{display:inline-block;background:#e8efe6;border-radius:20px;padding:.13rem .5rem;font-size:.73rem;font-weight:760;color:#254937}.wx-example{display:grid;gap:.4rem;margin:.6rem 0}.wx-example select{max-width:100%;font:inherit;padding:.45rem .6rem;border-radius:.5rem;border:1px solid #8a9b8b;background:#fff;color:#203e31;min-height:44px}
+</style>
+<section class="panel wx" id="garden-weather" aria-labelledby="wx-title"><div class="label">Weather-aware care · Pilot</div><h2 id="wx-title">Today in this garden</h2>
+<p class="small muted">Amersham example. Town-level weather only. This page does not use your location or send reminders.</p>
+<div class="wx-toolbar"><button type="button" id="wx-live-tab" aria-pressed="true" aria-controls="wx-live">Local rainfall</button><button type="button" id="wx-demo-tab" aria-pressed="false" aria-controls="wx-demo">Try example weather</button></div>
+<div id="wx-demo" hidden><label class="wx-example" for="wx-example"><strong>Example conditions, not today’s forecast</strong><select id="wx-example"><option value="rain">Wet day · 12 mm of rain</option><option value="dry">Dry day · 0 mm of rain</option><option value="frost">Frost example · −1°C overnight</option><option value="stale">Weather feed out of date</option></select></label></div>
+<label class="wx-example" for="wx-siting"><strong>If a watering check is already due</strong><select id="wx-siting"><option value="open">Established plant in an open bed</option><option value="pot">Pot, new planting or sheltered position</option></select></label>
+<div class="wx-grid" role="status" aria-live="polite">
+<article class="wx-card"><div class="wx-chip" id="wx-rain-label">Rainfall gauge</div><h3 id="wx-rain-action">Checking local rainfall…</h3><p class="small" id="wx-rain-reason">Looking for recent readings from a nearby gauge.</p></article>
+<article class="wx-card"><div class="wx-chip" id="wx-frost-label">Dicksonia · Forecast not connected</div><h3 id="wx-frost-action">No live frost check yet</h3><p class="small" id="wx-frost-reason">Use example weather to preview how a crown protection prompt would look.</p></article>
+</div>
+<p class="small muted" id="wx-time">Waiting for the gauge.</p>
+<p class="small"><a href="https://environment.data.gov.uk/flood-monitoring/doc/rainfall">This uses Environment Agency rainfall data from the real-time data API (Beta)</a> · <a href="https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide">RHS tree fern care</a></p>
+</section>
+<script>
+(() => {
+ 'use strict';
+ const id=s=>document.getElementById(s), ea='https://environment.data.gov.uk/flood-monitoring', ref={lat:51.67,long:-.61};
+ const windows={hour:3600000,step:900000,deferralMm:8,maxLag:3*3600000};
+ const cacheKey='cgm-weather-amersham-v1', fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+ let mode='live', live={state:'loading'};
+ const put=(key,value)=>{id('wx-'+key).textContent=value;};
+ const pick=()=>id('wx-example').value;
+ function watering(rain,siting){
+  if(!Number.isFinite(rain))return ['Keep the usual watering check','Recent weather is missing or out of date. Nothing is deferred.'];
+  if(rain<windows.deferralMm)return ['Keep the watering check','There is not enough recent rain to defer it under this pilot rule. Water only if the soil needs it.'];
+  if(siting==='pot')return ['Check the compost before watering','Pots, new plants and sheltered spots may still be dry even after local rain.'];
+  return ['Defer today’s routine watering','For an established open-bed plant, consider pausing today’s routine watering, not cancelling the schedule. Recheck if the soil feels dry.'];
+ }
+ function render(){
+  const demo=mode==='demo', ex=pick();
+  id('wx-demo').hidden=!demo;id('wx-live-tab').setAttribute('aria-pressed',String(!demo));id('wx-demo-tab').setAttribute('aria-pressed',String(demo));
+  put('rain-label',demo?'Example · not live':'Environment Agency gauge');
+  if(demo){
+   const value=ex==='rain'?12:ex==='dry'||ex==='frost'?0:null;
+   const rain=watering(value,id('wx-siting').value);
+   put('rain-action',rain[0]);put('rain-reason',(value!==null?value+' mm in the example. ':'')+rain[1]);
+   put('frost-label','Dicksonia · Example only');
+   put('frost-action',ex==='frost'?'Frost risk: check crown protection':'No frost prompt in this example');
+   put('frost-reason',ex==='frost'?'Example overnight low −1°C. Before dusk, check that winter protection is in place over the crown.':'This is a test of the rule, not a forecast.');
+   put('time','Simulated conditions. No real watering reminders or notifications are changed.');
+   return;
+  }
+  put('frost-label','Dicksonia · Forecast not connected');put('frost-action','No live frost check yet');put('frost-reason','Try the example to see the protection prompt. The Met Office forecast feed is not connected.');
+  if(live.state==='loading'){put('rain-action','Checking local rainfall…');put('rain-reason','Looking for a current gauge report around Amersham.');put('time','Waiting for the gauge.');return;}
+  if(live.state==='ready'){
+   const rule=watering(live.mm,id('wx-siting').value);
+   put('rain-action',rule[0]);
+   put('rain-reason',live.mm.toFixed(1)+' mm in 24 hours at a gauge about '+live.km.toFixed(1)+' km away. '+rule[1]);
+   put('time','Gauge readings through '+fmt.format(new Date(live.end))+' UK time.');return;
+  }
+  put('rain-action','Keep the usual watering check');
+  put('rain-reason','No fresh, complete nearby gauge record was available. No watering is deferred.');
+  put('time',Number.isFinite(live.end)?'Latest gauge reading: '+fmt.format(new Date(live.end))+' UK time (too old or incomplete).':'Rain gauge data unavailable.');
+ }
+ id('wx-live-tab').onclick=()=>{mode='live';render();};
+ id('wx-demo-tab').onclick=()=>{mode='demo';render();};
+ id('wx-example').onchange=render;id('wx-siting').onchange=render;
+ function distance(s){ const rad=Math.PI/180, a=Math.sin((s.lat-ref.lat)*rad/2)**2+Math.cos(ref.lat*rad)*Math.cos(s.lat*rad)*Math.sin((s.long-ref.long)*rad/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(a))); }
+ async function json(url){
+  const cfg=typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(8500)}:{};
+  const r=await fetch(url,cfg);if(!r.ok)throw Error('gauge unavailable');return r.json();
+ }
+ async function gauge(){
+  const now=Date.now();
+  try{const c=JSON.parse(sessionStorage.getItem(cacheKey)||'null');if(c?.state==='ready'&&now-c.fetched<15*60000&&now-c.end<=windows.maxLag)return c;}catch{}
+  const stations=await json(ea+'/id/stations?parameter=rainfall&lat='+ref.lat+'&long='+ref.long+'&dist=12');
+  const choices=(stations.items??[]).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.long)).map(s=>({s,km:distance(s)})).filter(s=>s.km<=10).sort((a,b)=>a.km-b.km);
+  let latest=null;
+  for(const entry of choices.slice(0,2)){
+   const raw=entry.s.measures, values=Array.isArray(raw)?raw:raw?[raw]:[];
+   const measure=values.map(x=>typeof x==='string'?x:x['@id']).map(x=>typeof x==='string'?x.split('/').pop():'').find(x=>/^[\w-]+-rainfall-tipping_bucket_raingauge-t-15_min-mm$/i.test(x));
+   if(!measure)continue;
+   try{
+    const reply=await json(ea+'/id/measures/'+encodeURIComponent(measure)+'/readings?_sorted&_limit=108');
+    const slots=new Map();
+    for(const row of reply.items??[]){
+     const t=Date.parse(row.dateTime), v=row.value;
+     if(Number.isFinite(t)&&t<=now&&now-t<=27*windows.hour&&t%windows.step===0&&typeof v==='number'&&Number.isFinite(v)&&v>=0)slots.set(t,v);
+    }
+    const stamps=[...slots.keys()].sort((a,b)=>b-a), end=stamps[0];
+    if(Number.isFinite(end))latest=Math.max(latest??0,end);
+    if(!Number.isFinite(end)||now-end>windows.maxLag)continue;
+    let mm=0, full=true;
+    for(let i=0;i<96;i++){const value=slots.get(end-i*windows.step);if(value===undefined){full=false;break;}mm+=value;}
+    if(!full)continue;
+    const result={state:'ready',mm,km:entry.km,end,fetched:now};
+    try{sessionStorage.setItem(cacheKey,JSON.stringify(result));}catch{}
+    return result;
+   }catch{}
+  }
+  return {state:'unavailable',end:latest};
+ }
+ render();gauge().then(result=>{live=result;render();},()=>{live={state:'unavailable'};render();});
+})();
+</script>
 <section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
 <div class="label">Plant Library · Border study</div><h2 id="bt-heading">Border Time Machine</h2>
 <p class="bt-muted small">See what’s in the bed and what may flower together. Cards are alphabetical, not a planting layout.</p>
