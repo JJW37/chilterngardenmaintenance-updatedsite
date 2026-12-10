@@ -63,7 +63,7 @@ export async function onRequest({request,env,waitUntil}){
   try{
     pending??=refresh(env).finally(()=>{pending=undefined;});
     const result=response(await pending,200,900);
-    if(cache)waitUntil(cache.put(key,result.clone()).catch(()=>{}));
+    try{if(cache && typeof waitUntil==='function')waitUntil(cache.put(key,result.clone()).catch(()=>{}));}catch{/* Forecast is still valid if edge caching fails. */}
     return result;
   }catch(error){const codes=['datahub_authorization','datahub_quota','datahub_request','datahub_unavailable','forecast_stale_or_incomplete','datahub_key_format','datahub_timeout','datahub_transport','datahub_redirect','datahub_response_format'];return response({status:'forecast_unavailable',reason:codes.includes(error?.message)?error.message:'transport_or_format'},503);}
 }
