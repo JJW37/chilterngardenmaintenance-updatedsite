@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Private plant diary · CGM</title>
+<style>
+:root{color-scheme:light;--ink:#173a2b;--paper:#f1efe5;--sheen:#fffdf7;--edge:#d6e0d1;--leaf:#255e45;--plum:#624d78}[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:1rem}.banner,.card{padding:clamp(.9rem,4vw,1.5rem);border-radius:1rem;margin-bottom:1rem}.banner{background:var(--ink);color:white}.eyebrow{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:.35rem 0}.card{border:1px solid var(--edge);background:var(--sheen)}a{color:var(--leaf);text-underline-offset:.18em}.button,button{display:inline-flex;align-items:center;background:var(--leaf);color:white;padding:.55rem .8rem;border:0;border-radius:.6rem;min-height:44px;font:inherit;font-weight:740;cursor:pointer;text-decoration:none}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid var(--plum);outline-offset:3px}input[type=range]{width:100%;min-height:44px;accent-color:var(--plum)}fieldset{padding:0;border:0;margin:.75rem 0;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chips label{border:1px solid var(--edge);border-radius:1.1rem;padding:.35rem .55rem;min-height:44px;display:flex;align-items:center;gap:.25rem}#history{list-style:none;padding:0;margin:.7rem 0;max-height:24rem;overflow:auto}#history li{border-top:1px solid var(--edge);padding:.55rem 0}#history p{margin:0}.score{display:flex;justify-content:space-between;gap:.6rem;font-weight:750}small{display:block}
+</style></head>
+<body><main>
+<section class="banner"><span class="eyebrow">CGM · Garden Passport</span><h1 id="title">Private plant diary</h1><p>Test pilot. Use dummy households only.</p></section>
+<section class="card"><p id="notice" role="status">Checking your access…</p><a class="button" id="login" hidden>Sign in to the portal</a>
+<form id="observation" hidden><div class="score"><label for="health">Overall health</label><output id="score" for="health">7 / 10</output></div><input id="health" type="range" min="1" max="10" step="1" value="7">
+<fieldset><legend>What did you notice?</legend><div class="chips"><label><input type="checkbox" name="symptom" value="Wilting"> Wilting</label><label><input type="checkbox" name="symptom" value="Yellow leaves"> Yellow leaves</label><label><input type="checkbox" name="symptom" value="Leaf spots"> Leaf spots</label><label><input type="checkbox" name="symptom" value="Pests"> Pests</label><label><input type="checkbox" name="symptom" value="Possible disease"> Possible disease</label></div></fieldset>
+<button type="submit" id="save">Save observation</button></form></section>
+<section id="diary" class="card" hidden><h2>Saved observations</h2><small>Newest first · last 50 entries</small><p id="empty" hidden>No observations yet.</p><ol id="history" aria-label="Recent observations"></ol></section>
+<p><a href="https://jjw37.github.io/chilterngardenmaintenance-updatedsite/p/l1/">Back to the public lavender care guide</a></p>
+</main><script>
+(() => {
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ const tag=new URLSearchParams(location.search).get('tag')??'';
+ const form=byId('observation'),notice=byId('notice'),history=byId('history'),save=byId('save'),login=byId('login'),diary=byId('diary');
+ const health=byId('health'),score=byId('score');
+ const dt=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'});
+ const say=x=>{notice.textContent=x;};const sync=()=>{score.value=health.value+' / 10';};
+ health.oninput=sync;
+ function hide(){form.hidden=true;login.hidden=true;diary.hidden=true;history.replaceChildren();byId('title').textContent='Private plant diary';}
+ async function call(method='GET',body){
+  const r=await fetch('/api/plantag-observations?tag='+encodeURIComponent(tag),{
+   method,credentials:'same-origin',cache:'no-store',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
+  });
+  const data=await r.json().catch(()=>({}));return {status:r.status,data};
+ }
+ const showLogin=()=>{hide();login.href='/login/?plantag='+encodeURIComponent(tag);login.hidden=false;say('Sign in to view this plant’s private diary.');};
+ function show(data,message){
+  login.hidden=true;byId('title').textContent=data.plant.name+' · Private diary';diary.hidden=false;form.hidden=!data.canWrite;
+  say(message||(data.canWrite?'Your household can add check-ins.':'Maintenance has ended. This diary is read-only in the pilot.'));
+  history.replaceChildren();
+  byId('empty').hidden=data.history.length!==0;
+  for(const item of data.history){
+   const li=document.createElement('li'),t=document.createElement('time'),p=document.createElement('p');
+   t.dateTime=item.createdAt;t.textContent=dt.format(new Date(item.createdAt));
+   p.textContent=item.health+' / 10 · '+(item.symptoms.join(', ')||'No concerns recorded');
+   li.append(t,p);history.append(li);
+  }
+ }
+ async function refresh(message){
+  const {status,data}=await call();
+  if(status===401){showLogin();return;}
+  if(status===200&&data.ok){show(data,message);return;}
+  hide();say('This plant diary isn’t available for this account.');
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();save.disabled=true;
+  try{
+   const {status,data}=await call('POST',{health:Number(health.value),symptoms:new FormData(form).getAll('symptom')});
+   if(status===201){form.reset();sync();await refresh('Observation saved.');}
+   else if(data.error==='maintenance_inactive'){await refresh('Maintenance has ended. This diary is read-only.');}
+   else if(status===401)showLogin();
+   else if(status===404){hide();say('This plant diary isn’t available for this account.');}
+   else say('Observation not saved. Check your connection and try again.');
+  }catch{say('Couldn’t confirm the save. Refresh the diary before trying again.');}
+  finally{save.disabled=false;}
+ };
+ if(/^CGM-[A-Z0-9]{2,12}-[0-9]{3,8}$/.test(tag))refresh().catch(()=>{hide();say('The diary is temporarily unavailable.');});
+ else say('This plant diary isn’t available.');
+})();
+</script></body></html>
