@@ -60,13 +60,60 @@ body{background:#f6f5ef}
 @media(min-width:50rem){.passport-clean .hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.passport-clean .hero img{height:100%;min-height:15rem}.passport-clean .hero-copy{align-self:center}.passport-clean .photo-credit{right:auto;left:0}}
 @media(max-width:25rem){.passport-clean .facts dt{font-size:.83rem}.passport-clean .facts dd{font-size:.95rem}.passport-clean .passport-links a{padding:.5rem .65rem}.passport-clean .scene-tag{font-size:.78rem}.passport-clean .hero-copy{padding-top:.85rem}}
 </style>
+<style id="passport-studio-v2">
+.passport-clean .hero{background:#f5f1e7;color:#162c22;border:1px solid #bdbfb1}
+.passport-clean .hero img{height:clamp(13rem,50vw,22rem);object-position:center 51%}
+.passport-clean .hero-copy{position:relative;isolation:isolate;overflow:hidden;padding:1.2rem clamp(1rem,4vw,2.2rem) 1.35rem;border-top:4px solid #63556d}
+.passport-clean .hero-copy>.tag{color:#4b444e;font-size:.8rem;letter-spacing:.055em;font-weight:700;text-transform:uppercase}
+.passport-clean .hero h1{color:#192d24;letter-spacing:-.055em}
+.passport-clean .hero p{color:#34483d}
+.passport-clean .hero .jump{background:#284a39;border-color:#284a39;color:#fff}
+.passport-clean .hero .secondary{background:transparent;color:#234334}
+.passport-clean .hero .lavender-mark{position:absolute;right:.3rem;top:.35rem;color:#655071;opacity:.36;z-index:-1}
+.passport-clean .hero .photo-credit{top:.45rem;right:.45rem;background:#1e3327;color:#fff;font-size:.8rem}
+@media(min-width:50rem){.passport-clean .hero{grid-template-columns:1.17fr 1fr}.passport-clean .hero img{height:100%;min-height:16rem}.passport-clean .hero-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-top:0;border-left:4px solid #63556d}.passport-clean .hero .photo-credit{left:.45rem;right:auto}}
+.passport-clean .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.passport-clean #garden-weather{background:#fff;padding:.75rem .85rem 1rem}
+.passport-clean .rain-line{display:flex;gap:.7rem;align-items:start;justify-content:space-between;border-left:3px solid #60806b;padding:.24rem 0 .24rem .64rem}
+.passport-clean .rain-line h3{margin:0;font-size:1.03rem}
+.passport-clean .rain-line p{font-size:.93rem;line-height:1.4;margin:.22rem 0 0}
+.passport-clean .rain-total{white-space:nowrap;font-size:1.1rem;color:#284a39;font-variant-numeric:tabular-nums}
+.passport-clean .rain-source{margin:.3rem 0 0;font-size:.84rem;color:#3c4c43}
+.passport-clean #wx-time:empty{display:none}
+.passport-clean .rain-options{margin-top:.55rem;border-top:1px solid #d5dbd3}
+.passport-clean .rain-options .wx-example{grid-template-columns:minmax(0,1fr)}
+.passport-clean .rain-options select{width:100%;min-width:0}
+.passport-clean .rain-options summary{padding:.45rem 0;cursor:pointer;font-size:.93rem;font-weight:700;min-height:44px}
+.passport-clean #border-clock{background:#fff;color:#1a221d}
+.passport-clean #border-clock :is(h2,.label,.bt-muted,.bt-range-label){color:#303c34}
+.passport-clean #border-clock button{background:#fff;color:#202b23;border-color:#aebcb0}
+.passport-clean #border-clock button[aria-pressed=true]{background:#e1eadf;color:#183c29;border-color:#7c9882}
+.passport-clean #border-clock .bt-tag{background:#f1eee8;color:#374b3c}
+.passport-clean #border-clock .bt-card-mark{background:#edf1e9;color:#314939}
+.passport-clean #border-clock .bt-card-bloom .bt-card-mark{background:#ece0f5;color:#573e65}
+.passport-clean #border-clock input[type=range]{accent-color:#575171}
+.passport-clean #border-clock .bt-months{margin:.35rem 0 .45rem;grid-template-columns:repeat(6,minmax(0,1fr));gap:.22rem}
+@media(min-width:40rem){.passport-clean #border-clock .bt-months{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.passport-clean :is(.bt-year-key,.bt-row){display:grid;grid-template-columns:minmax(4rem,24%) minmax(0,1fr);gap:.32rem}
+.passport-clean :is(.bt-year-key>div,.bt-timing){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.1rem}
+.passport-clean .bt-year-key>div{font-size:clamp(.5rem,2vw,.72rem);text-align:center;color:#303c34;padding:0 .17rem;line-height:1.2}
+.passport-clean .bt-timing{background:#f4f3ef}
+.passport-clean .bt-cell{background:#e1e5df}.passport-clean .bt-cell.on{background:#87639b}.passport-clean .bt-cell.partial{background:repeating-linear-gradient(130deg,#87639b 0 3px,#e9e0ef 3px 6px)}.passport-clean .bt-cell.now{outline:1px solid #24362b;outline-offset:0}
+.passport-clean .bt-cell.candidate.on{background:#62865f}.passport-clean .bt-cell.candidate.partial{background:repeating-linear-gradient(130deg,#62865f 0 3px,#e1ecdb 3px 6px)}
+.passport-clean :is(.bt-ideas-panel,.bt-why){border-color:#cbd3c9}.passport-clean .bt-why{background:#f5f5ef}.passport-clean .bt-idea{background:#fffefa;color:#1b3225;border-color:#aebcb0}.passport-clean .bt-idea-row{scrollbar-color:#889b8d #e7eae5}
+.passport-clean .care-list{display:block;margin:.75rem 0;border-top:1px solid #cbd3c9}
+.passport-clean .care-list>div{display:grid;grid-template-columns:minmax(8rem,26%) 1fr;gap:.48rem 1rem;background:none;padding:.68rem 0;border-bottom:1px solid #cbd3c9}
+.passport-clean .care-list dt{display:flex;gap:.48rem;align-items:center;font-weight:700;color:#294a39}
+.passport-clean .care-list dd{margin:0}
+@media(max-width:29rem){.passport-clean .care-list>div{grid-template-columns:1fr}.passport-clean .care-list dd{padding-left:1.83rem}}
+</style>
 </head>
 <body>
 <main class="passport-clean" id="passport-top">
 <div class="mast"><span>CGM · Garden Passport</span><span class="status">Sample garden</span></div>
 <header class="hero">
 <img src="../../images-ppt/a78848e0a320.webp" srcset="../../images-ppt/responsive/a78848e0a320-480w.webp 480w, ../../images-ppt/responsive/a78848e0a320-800w.webp 800w, ../../images-ppt/a78848e0a320.webp 1200w" sizes="(max-width: 980px) 100vw, 980px" alt="Lavender from the Chiltern Plant Library" width="800" height="600" fetchpriority="high">
-<span class="photo-credit">Plant Library photo</span><div class="hero-copy"><div class="tag">Plant tag CGM-LAV-001</div><h1>Lavender</h1><p>English lavender ‘Hidcote’</p><nav class="passport-links" aria-label="On this page"><a class="jump" href="#care-heading">Care guide</a><a class="jump secondary" href="#diary">Record a check-in</a></nav></div>
+<span class="photo-credit">Plant Library photo</span><div class="hero-copy"><svg class="lavender-mark" width="98" height="122" viewBox="0 0 98 122" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M50 111V28m-1 80C31 85 25 61 24 38m26 70c13-19 23-40 26-63M50 93c-7-6-13-8-19-6m20 11c8-7 13-9 19-9M48 75c-4-4-9-6-14-6"/><path d="M50 18c-5 4-5 8 0 12 5-4 5-8 0-12Zm-1 20c-8-6-12-3-9 3 3 5 9 5 9 5m2-8c8-6 12-3 9 3-3 5-9 5-9 5m-2 4c-8-6-12-3-9 3 3 5 9 5 9 5m2-8c8-6 12-3 9 3-3 5-9 5-9 5M24 28c-5 4-5 8 0 12 5-4 5-8 0-12Zm0 20c-8-5-11-2-8 3 3 4 8 5 8 5m2-8c7-5 11-3 8 3-3 4-8 5-8 5m50-22c-5 4-5 8 0 12 5-4 5-8 0-12Zm-1 20c-7-6-11-3-8 2 3 5 8 6 8 6m2-8c7-6 11-3 8 2-3 5-8 6-8 6"/></g></svg><div class="tag">Plant record · CGM-LAV-001</div><h1>Lavender</h1><p>English lavender ‘Hidcote’</p><nav class="passport-links" aria-label="On this page"><a class="jump" href="#care-heading">Care guide</a><a class="jump secondary" href="#diary">Record a check-in</a></nav></div>
 </header>
 <p class="demo small"><strong>Demo:</strong> these are sample plant records. Check-ins aren’t sent to CGM.</p>
 <dl class="facts" aria-label="Sample plant record"><div><dt>Date planted</dt><dd><time datetime="2026-04-18">18 Apr 2026</time></dd></div><div><dt>Original pot</dt><dd>3 litres</dd></div><div><dt>Variety</dt><dd>‘Hidcote’</dd></div></dl>
@@ -119,17 +166,13 @@ body{background:#f6f5ef}
 .wx{background:#e8efe7;border-color:#cddacf}.wx-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.wx-toolbar button[aria-pressed=true]{background:#215844;color:white;border-color:#215844}
 .wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}.wx-card{border:1px solid #d2dfd1;background:#fffdf7;border-radius:0;padding:.7rem .8rem}.wx-card h3{margin:.19rem 0;font-size:1.04rem}.wx-card p{margin:.25rem 0}.wx-chip{display:inline-block;background:#e8efe6;border-radius:0;padding:.13rem .5rem;font-size:.73rem;font-weight:760;color:#254937}.wx-example{display:grid;gap:.4rem;margin:.6rem 0}.wx-example select{max-width:100%;font:inherit;padding:.45rem .6rem;border-radius:0;border:1px solid #8a9b8b;background:#fff;color:#203e31;min-height:44px}
 </style>
-<details class="disclosure" id="weather-details"><summary>Local rain and watering</summary><section class="panel wx" id="garden-weather" aria-labelledby="wx-title"><div class="label">Weather-aware care · Pilot</div><h2 id="wx-title">Today in this garden</h2>
-<p class="small muted">Amersham example. Town-level weather only. This page does not use your location or send reminders.</p>
-<div class="wx-toolbar"><button type="button" id="wx-live-tab" aria-pressed="true" aria-controls="wx-live">Local rainfall</button><button type="button" id="wx-demo-tab" aria-pressed="false" aria-controls="wx-demo">Try example weather</button></div>
-<div id="wx-demo" hidden><label class="wx-example" for="wx-example"><strong>Example conditions, not today’s forecast</strong><select id="wx-example"><option value="rain">Wet day · 12 mm of rain</option><option value="dry">Dry day · 0 mm of rain</option><option value="frost">Frost example · −1°C overnight</option><option value="stale">Weather feed out of date</option></select></label></div>
-<label class="wx-example" for="wx-siting"><strong>If a watering check is already due</strong><select id="wx-siting"><option value="open">Established plant in an open bed</option><option value="pot">Pot, new planting or sheltered position</option></select></label>
-<div class="wx-grid" role="status" aria-live="polite">
-<article class="wx-card"><div class="wx-chip" id="wx-rain-label">Rainfall gauge</div><h3 id="wx-rain-action">Checking local rainfall…</h3><p class="small" id="wx-rain-reason">Looking for recent readings from a nearby gauge.</p></article>
-<article class="wx-card"><div class="wx-chip" id="wx-frost-label">Dicksonia · Forecast not connected</div><h3 id="wx-frost-action">No live frost check yet</h3><p class="small" id="wx-frost-reason">Use example weather to preview how a crown protection prompt would look.</p></article>
-</div>
-<p class="small muted" id="wx-time">Waiting for the gauge.</p><button type="button" id="wx-retry" hidden>Retry rainfall check</button>
-<p class="small"><a href="https://environment.data.gov.uk/flood-monitoring/doc/rainfall">This uses Environment Agency rainfall data from the real-time data API (Beta)</a> · <a href="https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide">RHS tree fern care</a></p>
+<details class="disclosure" id="weather-details"><summary>Local rain and watering</summary><section class="panel wx" id="garden-weather" aria-labelledby="wx-title"><h2 id="wx-title" class="sr-only">Local rain and watering</h2>
+<div class="rain-line" role="status" aria-live="polite"><div><h3 id="wx-rain-action">Checking local rain…</h3><p id="wx-rain-reason">Use your usual watering check in the meantime.</p></div><strong id="wx-rain-total" class="rain-total" hidden></strong></div>
+<p id="wx-time" class="rain-source"></p><button type="button" id="wx-retry" hidden>Check again</button>
+<p class="rain-source">Rainfall near Amersham · <a href="https://environment.data.gov.uk/flood-monitoring/doc/rainfall">Environment Agency rainfall data</a></p>
+<details class="rain-options"><summary>Planting conditions and examples</summary>
+<label class="wx-example" for="wx-siting">Where is it planted?<select id="wx-siting"><option value="open">Established plant in an open bed</option><option value="pot">Pot, new plant or shelter</option></select></label>
+<label class="wx-example" for="wx-example">Which reading to show<select id="wx-example"><option value="live">Current local rainfall</option><option value="rain">Example: wet day</option><option value="dry">Example: dry day</option><option value="stale">Example: old reading</option></select></label></details>
 </section></details>
 <script>
 (() => {
@@ -138,47 +181,39 @@ body{background:#f6f5ef}
  const gauges=[{station:'278744TP',km:5.9},{station:'000076TP',km:10.1}];
  const windows={hour:3600000,step:900000,deferralMm:8,maxLag:3*3600000};
  const cacheKey='cgm-weather-amersham-v2', fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
- let mode='live', live={state:'loading'};
+ let live={state:'loading'};
  const put=(key,value)=>{id('wx-'+key).textContent=value;};
  const pick=()=>id('wx-example').value;
  function watering(rain,siting){
-  if(!Number.isFinite(rain))return ['Keep the usual watering check','Recent weather is missing or out of date. Nothing is deferred.'];
-  if(rain<windows.deferralMm)return ['Keep the watering check','There is not enough recent rain to defer it under this pilot rule. Water only if the soil needs it.'];
-  if(siting==='pot')return ['Check the compost before watering','Pots, new plants and sheltered spots may still be dry even after local rain.'];
-  return ['Defer today’s routine watering','For an established open-bed plant, consider pausing today’s routine watering, not cancelling the schedule. Recheck if the soil feels dry.'];
+  if(!Number.isFinite(rain))return ['Keep the usual watering check','Water only if the soil feels dry.'];
+  if(siting==='pot')return ['Check the compost before watering','Rain may not reach pots, new plants or sheltered spots.'];
+  if(rain<windows.deferralMm)return ['Keep the watering check','Water only if the soil feels dry.'];
+  return ['You may be able to skip watering today','For established plants in open beds. Check the soil first if it looks dry.'];
+ }
+ function showTotal(mm){
+  const item=id('wx-rain-total');item.hidden=!Number.isFinite(mm);
+  item.textContent=Number.isFinite(mm)?mm.toFixed(1)+' mm':'';
  }
  function render(){
-  const demo=mode==='demo', ex=pick();
-  id('wx-demo').hidden=!demo;id('wx-retry').hidden=demo||live.state==='loading'||live.state==='ready';id('wx-live-tab').setAttribute('aria-pressed',String(!demo));id('wx-demo-tab').setAttribute('aria-pressed',String(demo));
-  put('rain-label',demo?'Example · not live':'Environment Agency gauge');
+  const ex=pick(), demo=ex!=='live';
+  id('wx-retry').hidden=demo||live.state==='loading'||live.state==='ready';
   if(demo){
-   const value=ex==='rain'?12:ex==='dry'||ex==='frost'?0:null;
-   const rain=watering(value,id('wx-siting').value);
-   put('rain-action',rain[0]);put('rain-reason',(value!==null?value+' mm in the example. ':'')+rain[1]);
-   put('frost-label','Dicksonia · Example only');
-   put('frost-action',ex==='frost'?'Frost risk: check crown protection':'No frost prompt in this example');
-   put('frost-reason',ex==='frost'?'Example overnight low −1°C. Before dusk, check that winter protection is in place over the crown.':'This is a test of the rule, not a forecast.');
-   put('time','Simulated conditions. No real watering reminders or notifications are changed.');
-   return;
+   const mm=ex==='rain'?12:ex==='dry'?0:null;
+   const [title,reason]=watering(mm,id('wx-siting').value);
+   showTotal(mm);put('rain-action',title);put('rain-reason',reason);
+   put('time','Example only · not today’s rainfall.');return;
   }
-  put('frost-label','Dicksonia · Forecast not connected');put('frost-action','No live frost check yet');put('frost-reason','Try the example to see the protection prompt. The Met Office forecast feed is not connected.');
-  if(live.state==='loading'){put('rain-action','Checking local rainfall…');put('rain-reason','Looking for a current gauge report around Amersham.');put('time','Waiting for the gauge.');return;}
+  const time=Number.isFinite(live.end)?fmt.format(new Date(live.end)):'';
+  showTotal(live.state==='ready'||live.state==='delayed'?live.mm:null);
+  if(live.state==='loading'){put('rain-action','Checking local rain…');put('rain-reason','Use your usual watering check in the meantime.');put('time','');return;}
   if(live.state==='ready'){
-   const rule=watering(live.mm,id('wx-siting').value);
-   put('rain-action',rule[0]);
-   put('rain-reason',live.mm.toFixed(1)+' mm in 24 hours at a gauge about '+live.km.toFixed(1)+' km away. '+rule[1]);
-   put('time','Gauge readings through '+fmt.format(new Date(live.end))+' UK time.');return;
+   const [title,reason]=watering(live.mm,id('wx-siting').value);
+   put('rain-action',title);put('rain-reason',reason);put('time','24 hours to '+time+' UK time');return;
   }
   put('rain-action','Keep the usual watering check');
-  if(live.state==='delayed'){
-   put('rain-reason','Latest published total: '+live.mm.toFixed(1)+' mm in 24 hours. That report is too old to defer watering.');
-  }else{
-   put('rain-reason','No fresh, complete nearby gauge record was available. No watering is deferred.');
-  }
-  put('time',Number.isFinite(live.end)?'Latest gauge reading: '+fmt.format(new Date(live.end))+' UK time (too old or incomplete).':'Could not reach a usable rain gauge reading.');
+  put('rain-reason',live.state==='delayed'?'The last reading is too old to change today’s advice.':'There’s no recent reading to use today.');
+  put('time',live.state==='delayed'&&time?'Last 24-hour total, to '+time+' UK time':'');
  }
- id('wx-live-tab').onclick=()=>{mode='live';render();};
- id('wx-demo-tab').onclick=()=>{mode='demo';render();};
  id('wx-example').onchange=render;id('wx-siting').onchange=render;
  async function json(url){
   const cfg=typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(8500)}:{};
@@ -226,12 +261,13 @@ body{background:#f6f5ef}
 <p class="bt-muted small" id="bt-evidence"></p><div id="bt-context" aria-label="Bed conditions"></div>
 <div class="bt-toolbar" aria-label="Sample border views"><button id="bt-planted" type="button" aria-pressed="true">What’s planted</button><button id="bt-whatif" type="button" aria-pressed="false">What if we add catmint?</button></div>
 <figure id="bt-photo" hidden><img alt="" style="width:100%;height:auto;border-radius:0"><figcaption class="bt-muted small"></figcaption></figure><div class="bt-roster" id="bt-plant-buttons" aria-label="Plants in this bed, alphabetical"></div>
-<label class="bt-range-label" for="bt-range">Move through the growing season</label><input id="bt-range" type="range" min="0" max="6" step="1" value="3">
+<label class="bt-range-label" for="bt-range">Choose a month</label><input id="bt-range" type="range" min="0" max="11" step="1" value="6">
 <div class="bt-months" id="bt-months" aria-label="Choose a month"></div>
 <div class="bt-caption"><strong id="bt-month-name">July</strong><span class="bt-muted small">Typical windows, not observed bloom dates</span></div>
 <p class="small" id="bt-month-note" role="status">July shows possible overlap between lavender and alliums.</p>
-<div id="bt-timings" aria-label="Typical flowering windows from April to October"></div>
-<p class="bt-muted small">Solid = flowering window. Stripes = part of a month or a possible repeat flush.</p>
+<div class="bt-year-key" aria-hidden="true"><span></span><div><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+<div id="bt-timings" aria-label="Typical flowering windows from January to December"></div>
+<p class="bt-muted small">Solid: typical bloom. Stripes: possible or partial bloom. Blank: no bloom listed.</p>
 
 <div class="bt-why" id="bt-why"><strong>Why lavender fits this example</strong><p class="small fine">Full sun and free-draining soil match the Plant Library profile.</p></div>
 <section class="bt-ideas-panel" id="bt-photo-ideas" aria-labelledby="bt-ideas-title">
@@ -254,12 +290,18 @@ if(registry?.version!==1||registry.demo!==true)return;
 const bedId=registry.tagToBed?.[section.dataset.tagId];
 const bed=registry.beds?.[bedId];
 if(!bed||!Array.isArray(bed.plants)||!bed.plants.length)return;
-const months=['April','May','June','July','August','September','October'];
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const aprilOffset=3;
+// Registry v1 supplies April–October only; don't infer winter bloom dates.
+const fullYear=values=>Array.from({length:12},(_,i)=>values[i-aprilOffset]??0);
 const planted=[...new Set(bed.plants)];
 const candidate=(Array.isArray(bed.proposals)?bed.proposals:[]).find(k=>!planted.includes(k)&&registry.profiles?.[k]);
 const valid=k=>typeof k==='string' && Object.hasOwn(registry.profiles??{},k) && typeof registry.profiles[k].name==='string' && /^[a-z0-9-]+$/.test(registry.profiles[k].path);
 if(!planted.every(valid)||(candidate&&!valid(candidate)))return;
-const data=[...planted,...(candidate?[candidate]:[])].map(key=>({key,...registry.profiles[key]}));
+const data=[...planted,...(candidate?[candidate]:[])].map(key=>{
+ const p=registry.profiles[key];
+ return {...p,key,months:Array.isArray(p.months)?fullYear(p.months):null};
+});
 const candidateProfile=data.find(x=>x.key===candidate);
 id('bt-evidence').textContent=bed.label+' · '+bed.source;
 for(const item of Array.isArray(bed.context)?bed.context:[]){const pill=document.createElement('span');pill.className='bt-tag';pill.textContent=item;id('bt-context').append(pill);}
@@ -270,13 +312,13 @@ if(typeof bed.photo==='string' && /^images(?:-ppt)?\/[A-Za-z0-9_./-]+\.(?:webp|j
 }
 id('bt-whatif').hidden=!candidate;
 if(candidate)id('bt-whatif').textContent='What if we add '+candidateProfile.name.toLowerCase()+'?';
-let month=3, proposed=false, chosen=planted.includes('lavender')?'lavender':planted[0];
+let month=6, proposed=false, chosen=planted.includes('lavender')?'lavender':planted[0];
 const libraryCards=[{"name":"Verbena bonariensis","path":"verbena-bonariensis","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/16a92f64580f-480w.webp","colors":["purple"],"height":"120–180 cm","maxCm":180,"bloom":"Aug–Oct","typical":[4,5,6],"possible":[]},{"name":"Perennial salvia","path":"salvia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/9bc1dd07cd6c-480w.webp","colors":["purple","blue"],"height":"50–80 cm","maxCm":80,"bloom":"Jun–Sep","typical":[2,3,4,5],"possible":[]},{"name":"Catmint","path":"nepeta","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7833d08c494b-480w.webp","colors":["purple","blue"],"height":"40–60 cm","maxCm":60,"bloom":"Late May–Jul; possible Sep repeat","typical":[1,2,3],"possible":[5]},{"name":"Echinacea","path":"echinacea","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/22cd5432125b-480w.webp","colors":["pink","purple"],"height":"60–120 cm","maxCm":120,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Rudbeckia","path":"rudbeckia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/e929288d43b4-480w.webp","colors":["yellow"],"height":"60–100 cm","maxCm":100,"bloom":"Aug–Oct","typical":[4,5,6],"possible":[]},{"name":"Dahlia","path":"dahlia","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/1f1c201e21db-480w.webp","colors":["pink","red","orange","yellow","white","purple"],"height":"40–150 cm by variety","maxCm":150,"bloom":"Jul–Oct, up to frost","typical":[3,4,5],"possible":[6]},{"name":"Thyme","path":"thyme","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/2d7c3dbb46ba-480w.webp","colors":["pink"],"height":"20–30 cm","maxCm":30,"bloom":"Jun–Jul","typical":[2,3],"possible":[]},{"name":"Oregano","path":"oregano","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/773682be84d2-480w.webp","colors":["pink"],"height":"30–60 cm","maxCm":60,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Agapanthus","path":"agapanthus","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/55d3c52d51fd-480w.webp","colors":["blue","white"],"height":"60–100 cm","maxCm":100,"bloom":"Jul–Sep","typical":[3,4,5],"possible":[]},{"name":"Repeat-flowering rose","path":"roses","photo":"https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7f2fb4df23a9-480w.webp","colors":["pink","red","yellow","white","orange"],"height":"60–300 cm by type","maxCm":300,"bloom":"Jun–Sep, repeat varieties only","typical":[],"possible":[2,3,4,5]}];
 const cardsRow=id('bt-idea-row');
 function paintIdeas() {
  const colour=id('bt-idea-colour').value,height=id('bt-idea-size').value;
  const size=n=>n<=60?'short':n<=120?'medium':'tall';
- const rank=p=>p.typical.includes(month)?0:p.possible.includes(month)?1:2;
+ const rank=p=>p.typical.includes(month-aprilOffset)?0:p.possible.includes(month-aprilOffset)?1:2;
  const picks=libraryCards.filter(p=>!planted.includes(p.path)&&(!colour||p.colors.includes(colour))&&(!height||size(p.maxCm)===height)).sort((a,b)=>rank(a)-rank(b)).slice(0,10);
  cardsRow.replaceChildren();cardsRow.scrollLeft=0;
  id('bt-idea-count').textContent=picks.length?picks.length+' plant'+(picks.length===1?'':'s')+' · '+months[month]:'No matches. Try another colour or height.';
@@ -320,7 +362,7 @@ function render() {
   id('bt-plant-buttons').append(button);
   if(!plant.months)continue;
   const row=make('div',null,'bt-row'),title=make('span',plant.name,'bt-row-title'),bars=make('div',null,'bt-timing');
-  bars.setAttribute('role','img');bars.setAttribute('aria-label',plant.name+' flowering: '+plant.when);
+  bars.setAttribute('role','img');bars.setAttribute('aria-label',plant.name+' flowering: '+plant.when+'; blank months are not listed');
   plant.months.forEach((n,i)=>bars.append(make('span',null,'bt-cell'+(n===2?' on':n===1?' partial':'')+(i===month?' now':'')+(plant.key===candidate&&n?' candidate':''))));
   row.append(title,bars);id('bt-timings').append(row);
  }
@@ -363,7 +405,7 @@ window.addEventListener('hashchange',revealBorder);
 </section>
 </div></details>
 <section class="panel" aria-labelledby="care-heading"><div class="label">Care recommendations</div><h2 id="care-heading">Lavender care guide</h2>
-<div class="care"><div><strong>Sun &amp; position</strong>Choose full sun and soil or compost that drains freely.</div><div><strong>Watering</strong>Water during dry spells while it establishes. Check pots more often in summer and don’t let them sit in water.</div><div><strong>Pruning</strong>Trim after flowering in late summer. Leave green growth and avoid cutting into old, bare wood.</div></div>
+<dl class="care care-list"><div><dt><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>Sun &amp; soil</dt><dd>Choose full sun and soil or compost that drains freely.</dd></div><div><dt><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg>Watering</dt><dd>Water in dry spells while it settles in. Check pots more often in summer, and never leave them sitting in water.</dd></div><div><dt><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="m8 15 9-11m-1 11L7 4"/></svg>Pruning</dt><dd>Trim lightly in late summer once flowering finishes. Leave some green growth and don’t cut into bare wood.</dd></div></dl>
 <p class="small"><a href="../../plants/lavender.html">Chiltern Plant Library profile</a> · <a href="https://www.rhs.org.uk/plants/lavender/growing-guide">RHS lavender care</a></p></section>
 <footer class="small muted">CGM Garden Passport · Prototype. No live account, client data or alerts.</footer>
 </main>
