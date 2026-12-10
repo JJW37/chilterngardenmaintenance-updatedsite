@@ -31,8 +31,14 @@ export function forecast24(input,now=Date.now()){
 async function refresh(env){
   const u=new URL(source);u.searchParams.set('latitude','51.67');u.searchParams.set('longitude','-0.61');
   u.searchParams.set('excludeParameterMetadata','TRUE');u.searchParams.set('includeLocationName','FALSE');
-  const key=String(env.MET_OFFICE_DATAHUB_API_KEY).trim();
-  if(!/^[\x21-\x7e]{8,512}$/.test(key))throw Error('datahub_key_format');
+  const raw=env.MET_OFFICE_DATAHUB_API_KEY;
+  if(typeof raw!=='string')throw Error('datahub_secret_binding');
+  let key=raw.replace(/[\u200b-\u200d\u2060\ufeff]/g,'').trim();
+  key=key.replace(/^apikey\s*:\s*/i,'').trim();
+  const first=key[0],last=key.at(-1);
+  if((first==='"'&&last==='"')||(first==="'"&&last==="'")||(first==='“'&&last==='”')||(first==='‘'&&last==='’')||(first==='\x60'&&last==='\x60'))key=key.slice(1,-1).trim();
+  // Permit only a non-empty, printable, single-line HTTP header value. DataHub decides validity.
+  if(!/^[\x21-\x7e]{1,2048}$/.test(key))throw Error('datahub_key_format');
   const abort = new AbortController();
   const timer = setTimeout(()=>abort.abort(),9000);
   let r;
@@ -61,8 +67,8 @@ export async function onRequest({request,env,waitUntil}){
   }
   try{
     const body=await refresh(env);
-    const result=response({...body,pilotRevision:'preview-2'},200,900);
+    const result=response({...body,pilotRevision:'preview-3'},200,900);
     try{if(cache && typeof waitUntil==='function')waitUntil(cache.put(key,result.clone()).catch(()=>{}));}catch{/* Forecast is still valid if edge caching fails. */}
     return result;
-  }catch(error){const codes=['datahub_authorization','datahub_quota','datahub_request','datahub_unavailable','forecast_stale_or_incomplete','datahub_key_format','datahub_timeout','datahub_transport','datahub_redirect','datahub_response_format'];return response({status:'forecast_unavailable',reason:codes.includes(error?.message)?error.message:'transport_or_format',pilotRevision:'preview-2'},503);}
+  }catch(error){const codes=['datahub_authorization','datahub_quota','datahub_request','datahub_unavailable','forecast_stale_or_incomplete','datahub_key_format','datahub_secret_binding','datahub_timeout','datahub_transport','datahub_redirect','datahub_response_format'];return response({status:'forecast_unavailable',reason:codes.includes(error?.message)?error.message:'transport_or_format',pilotRevision:'preview-3'},503);}
 }
