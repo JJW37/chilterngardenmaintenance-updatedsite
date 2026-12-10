@@ -22,7 +22,7 @@
 <div class="mast"><span>CGM · Garden Passport</span><span class="status">Active client demo</span></div>
 <header class="hero">
 <img src="../../images-ppt/a78848e0a320.webp" srcset="../../images-ppt/responsive/a78848e0a320-480w.webp 480w, ../../images-ppt/responsive/a78848e0a320-800w.webp 800w, ../../images-ppt/a78848e0a320.webp 1200w" sizes="(max-width: 980px) 100vw, 980px" alt="Lavender from the Chiltern Plant Library" width="800" height="600" fetchpriority="high">
-<span class="photo-credit">Plant Library reference photo</span><div class="hero-copy"><div class="passport-kicker">Garden specimen 001</div><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#portrait-title">Explore the Living Portrait</a> <a class="jump bt-jump" href="#border-clock">Explore the border</a></div>
+<span class="photo-credit">Plant Library reference photo</span><div class="hero-copy"><div class="passport-kicker">Garden specimen 001</div><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#portrait-title">Explore the Living Portrait</a> <a class="jump bt-jump" id="bt-jump" href="#border-clock" hidden>Explore the border</a></div>
 </header>
 <p class="demo small"><strong>Demo with sample data.</strong> Check-ins stay in this browser tab. Nothing is uploaded or sent to CGM.</p>
 <dl class="facts" aria-label="Sample plant record"><div><dt>Date planted</dt><dd><time datetime="2026-04-18">18 Apr 2026</time></dd></div><div><dt>Original pot</dt><dd>3 litres</dd></div><div><dt>Variety</dt><dd>‘Hidcote’</dd></div></dl>
@@ -31,7 +31,7 @@
 <div class="compare-bar"><label for="compare">Swipe to compare</label><output id="compare-output" for="compare">Half and half</output><input type="range" min="0" max="100" value="50" id="compare" aria-label="Compare planting day and first summer"></div>
 <p class="small muted fine">A live portrait would use two dated photos of the same plant, when available.</p></section>
 <style>
-.bt-jump{margin-left:.35rem}
+.bt-jump{margin-left:.35rem}.bt-jump[hidden]{display:none}
 #border-clock{background:#1b352d;color:#f7f8e9;position:relative;overflow:hidden}
 #border-clock .label,#border-clock .bt-muted{color:#d2dfcc}
 #border-clock .bt-tag{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;background:#dce6c3;color:#233f31;border-radius:20px;padding:.2rem .55rem;margin:0 .2rem .2rem 0}
@@ -63,12 +63,12 @@
 #border-clock input[type=range]{accent-color:#d6bae9;min-height:44px}
 @media(prefers-reduced-motion:reduce){.bt-plot .flowers{transition:none}}
 </style>
-<section class="panel" id="border-clock" aria-labelledby="bt-heading">
+<section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
 <div class="label">Plant Library · Border study</div><h2 id="bt-heading">Border Time Machine</h2>
-<p class="bt-muted small">An illustrated sample bed, not a map or planting record of this garden.</p>
-<div aria-label="Sample bed conditions"><span class="bt-tag">Chinnor example</span><span class="bt-tag">Full sun</span><span class="bt-tag">Free-draining soil</span></div>
+<p class="bt-muted small">A shared bed record. This example does not show measured plant positions.</p>
+<p class="bt-muted small" id="bt-evidence"></p><div id="bt-context" aria-label="Bed conditions"></div>
 <div class="bt-toolbar" aria-label="Sample border views"><button id="bt-planted" type="button" aria-pressed="true">What’s planted</button><button id="bt-whatif" type="button" aria-pressed="false">What if we add catmint?</button></div>
-<div class="bt-plot" id="bt-plot">
+<figure id="bt-photo" hidden><img alt="" style="width:100%;height:auto;border-radius:.9rem"><figcaption class="bt-muted small"></figcaption></figure><div class="bt-plot" id="bt-plot">
 <svg viewBox="0 0 540 190" role="img" aria-labelledby="bt-art-title" xmlns="http://www.w3.org/2000/svg"><title id="bt-art-title">Illustrated layout of a sample lavender border</title>
 <defs><linearGradient id="bt-sky" x2="0" y2="1"><stop stop-color="#293948"/><stop offset="1" stop-color="#709386"/></linearGradient><linearGradient id="bt-soil" x2="0" y2="1"><stop stop-color="#927958"/><stop offset="1" stop-color="#3c4236"/></linearGradient><g id="bt-stems" fill="none" stroke="#779b72" stroke-width="2.7" stroke-linecap="round"><path d="M0 0Q-16 -23 -40 -37M0 0Q-8 -36 -24 -54M0 0Q-4 -46 -6 -66M0 0Q7 -42 12 -60M0 0Q12 -34 26 -49M0 0Q20 -25 44 -34"/><path d="M-5 -14Q-20 -17 -31 -27M4 -16Q17 -21 29 -29M-3 -20Q-11 -29 -22 -35M6 -22Q14 -36 24 -39"/></g></defs>
 <rect width="540" height="190" fill="url(#bt-sky)"/><circle cx="412" cy="50" r="31" fill="#dbd6a8" opacity=".65"/><path d="M0 112 74 87 154 102 221 74 317 111 394 89 540 109V152H0Z" fill="#3c6253" opacity=".8"/><path d="M0 132Q132 121 283 137T540 128V190H0Z" fill="#56694d"/><path d="M19 157Q172 119 452 144L523 176Q271 210 19 168Z" fill="url(#bt-soil)"/>
@@ -88,26 +88,36 @@
 <noscript><p>Enable JavaScript to compare months. The main lavender care guide remains available below.</p></noscript>
 </section>
 <script>
-(() => {
+(async () => {
 'use strict';
 const id=s=>document.getElementById(s);
+const section=id('border-clock');
+let registry;
+try {const response=await fetch('../demo-beds-v1.json',typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(6000)}:{});if(!response.ok)return;registry=await response.json();}catch{return;}
+if(registry?.version!==1||registry.demo!==true)return;
+const bedId=registry.tagToBed?.[section.dataset.tagId];
+const bed=registry.beds?.[bedId];
+if(!bed||!Array.isArray(bed.plants)||!bed.plants.length)return;
 const months=['April','May','June','July','August','September','October'];
-const notes=[
- 'This sample does not chart a spring flower here. Rosemary is shown for foliage, not a verified bloom window.',
- 'Ornamental alliums can begin towards the end of May.',
- 'Alliums carry colour into June. Lavender joins towards the end of the month.',
- 'This is the likely overlap: lavender at its summer peak and later alliums still flowering.',
- 'Lavender’s peak can continue into early August. Allium seed heads can still give the bed structure.',
- 'There’s no confirmed flower window for the sample planting this month. Try the catmint overlay to explore a possible repeat flush.',
- 'A gap in flowering is not a bare garden: rosemary foliage and retained allium seed heads can still have a role.'
-];
-const data=[
- {key:'alliums',name:'Alliums',months:[0,1,2,2,0,0,0],when:'Late May to July; seed heads can last longer.',fit:'Adds height and late-spring colour before lavender reaches its peak. July can overlap; this is not a strict handover.',path:'alliums'},
- {key:'lavender',name:'Lavender',months:[0,0,1,2,1,0,0],when:'Typical peak: late June to early August.',fit:'The profile favours sun and free-draining soil and lists Chinnor as a strong local match. That’s a regional clue, not a test of this bed.',path:'lavender'},
- {key:'rosemary',name:'Rosemary',months:null,when:'Shown for foliage, not a flowering forecast.',fit:'One of the lavender profile’s suggested neighbours: it shares sunny, free-draining conditions. Included for structure, not to fill a flower gap.',path:'rosemary'},
- {key:'catmint',name:'Catmint',months:[0,1,2,2,0,1,0],when:'Late May to July; possible repeat into September.',fit:'A companion listed in the lavender profile. It can suit this sunny, free-draining bed. A repeat flush is possible, not assured, and the outline is a proposal, not a planted specimen.',path:'nepeta'}
-];
-let month=3, proposed=false, chosen='lavender';
+const planted=[...new Set(bed.plants)];
+const candidate=(Array.isArray(bed.proposals)?bed.proposals:[]).find(k=>!planted.includes(k)&&registry.profiles?.[k]);
+const valid=k=>typeof k==='string' && Object.hasOwn(registry.profiles??{},k) && typeof registry.profiles[k].name==='string' && /^[a-z0-9-]+$/.test(registry.profiles[k].path);
+if(!planted.every(valid)||(candidate&&!valid(candidate)))return;
+const data=[...planted,...(candidate?[candidate]:[])].map(key=>({key,...registry.profiles[key]}));
+const candidateProfile=data.find(x=>x.key===candidate);
+const standardSchematic=bed.illustration==='schematic-lavender-bed'&&planted.length===3&&['lavender','alliums','rosemary'].every(k=>planted.includes(k));
+id('bt-plot').hidden=!standardSchematic;
+id('bt-evidence').textContent=bed.label+' · '+bed.source;
+for(const item of Array.isArray(bed.context)?bed.context:[]){const pill=document.createElement('span');pill.className='bt-tag';pill.textContent=item;id('bt-context').append(pill);}
+if(typeof bed.photo==='string' && /^images(?:-ppt)?\/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png)$/i.test(bed.photo) && !bed.photo.split('/').includes('..')){
+ const photo=id('bt-photo'), img=photo.querySelector('img');img.alt='Bed overview, not a measured map';img.loading='lazy';
+ img.onload=()=>{photo.hidden=false;id('bt-plot').hidden=true;};
+ img.src='../../'+bed.photo;photo.querySelector('figcaption').textContent='Bed photo · snapshot, not an up-to-date layout';
+}
+id('bt-whatif').hidden=!candidate;
+if(candidate)id('bt-whatif').textContent='What if we add '+candidateProfile.name.toLowerCase()+'?';
+let month=3, proposed=false, chosen=planted.includes('lavender')?'lavender':planted[0];
+const defaultChoice=chosen;
 const make=(tag, text, cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 function setMonth(i){month=i;render();}
 id('bt-range').addEventListener('input',e=>setMonth(Number(e.target.value)));
@@ -115,19 +125,21 @@ const monthButtons=months.map((label,i)=>{
  const b=make('button',label.slice(0,3));b.type='button';b.setAttribute('aria-label',label);
  b.addEventListener('click',()=>setMonth(i));id('bt-months').append(b);return b;
 });
-function showPlan(next){proposed=next;if(next){chosen='catmint';month=5;}else if(chosen==='catmint'){chosen='lavender';}render();}
+function showPlan(next){proposed=next;if(next&&candidate){chosen=candidate;const later=(candidateProfile.months??[]).reduce((last,n,i)=>n>0?i:last,-1);if(later>=0)month=later;}else if(chosen===candidate){chosen=defaultChoice;}render();}
 id('bt-planted').onclick=()=>showPlan(false);id('bt-whatif').onclick=()=>showPlan(true);
 function render() {
  id('bt-range').value=month;id('bt-range').setAttribute('aria-valuetext',months[month]);
  monthButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===month)));
  id('bt-planted').setAttribute('aria-pressed',String(!proposed));id('bt-whatif').setAttribute('aria-pressed',String(proposed));
- id('bt-plot').classList.toggle('bt-with-candidate',proposed);
+ id('bt-plot').classList.toggle('bt-with-candidate',proposed&&candidate==='catmint');
  id('bt-month-name').textContent=months[month];
- id('bt-month-note').textContent=proposed&&month===5?'What if: a second catmint flush could add September colour. The dotted plant is a suggestion, not a record.':notes[month];
- id('bt-art-title').textContent='Illustrated sample border in '+months[month]+(proposed?' with a dashed outline for proposed catmint':'');
- const visible=data.filter(x=>x.key!=='catmint'||proposed);
+ let expected=data.filter(x=>planted.includes(x.key)&&x.months?.[month]).map(x=>x.name);
+ id('bt-month-note').textContent=proposed&&candidateProfile?.months?.[month]?'What if: '+candidateProfile.name+' could add colour this month. It is a suggestion, not a record.':expected.length?'Typical flowering windows: '+expected.join(' and ')+'.':'No listed flower window for the sample planting this month. Foliage and seed heads can still give the bed structure.';
+ id('bt-art-title').textContent='Illustrated sample border in '+months[month]+(proposed&&candidate==='catmint'?' with a dashed outline for proposed catmint':'');
+ const visible=data.filter(x=>x.key!==candidate||proposed);
  for(const plant of data){
   const symbol=id(plant.key==='catmint'?'bt-candidate':'bt-art-'+plant.key);
+  if(!symbol)continue;
   symbol.classList.toggle('bt-bloom',Boolean(plant.months?.[month]));
   symbol.classList.toggle('bt-active',plant.key===chosen);
  }
@@ -139,14 +151,15 @@ function render() {
   if(!plant.months)continue;
   const row=make('div',null,'bt-row'),title=make('span',plant.name,'bt-row-title'),bars=make('div',null,'bt-timing');
   bars.setAttribute('role','img');bars.setAttribute('aria-label',plant.name+' flowering: '+plant.when);
-  plant.months.forEach((n,i)=>bars.append(make('span',null,'bt-cell'+(n===2?' on':n===1?' partial':'')+(i===month?' now':'')+(plant.key==='catmint'&&n?' candidate':''))));
+  plant.months.forEach((n,i)=>bars.append(make('span',null,'bt-cell'+(n===2?' on':n===1?' partial':'')+(i===month?' now':'')+(plant.key===candidate&&n?' candidate':''))));
   row.append(title,bars);id('bt-timings').append(row);
  }
  const plant=data.find(x=>x.key===chosen), card=id('bt-why');
  const a=make('a','Read Plant Library profile');a.href='../../plants/'+plant.path+'.html';a.className='small';
- card.replaceChildren(make('strong',plant.name+(chosen==='catmint'?' · Proposed addition':' · Why it’s here')),make('p',plant.fit,'small'),make('p',plant.when,'small'),a);
+ card.replaceChildren(make('strong',plant.name+(chosen===candidate?' · Proposed addition':' · Why it’s here')),make('p',plant.fit,'small'),make('p',plant.when,'small'),a);
 }
 render();
+section.hidden=false;id('bt-jump').hidden=false;
 })();
 </script>
 <section class="panel" aria-labelledby="chapter-title"><div class="label">02 · The plant record</div><h2 id="chapter-title">A garden through the seasons</h2>
