@@ -189,7 +189,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
       });
       var data = await res.json();
       if (data.ok) {
-        window.location.assign(data.redirect || '/portal/');
+        var plantag = params.get('plantag') || '';
+        window.location.assign(/^CGM-[A-Z0-9]{2,12}-[0-9]{3,8}$/.test(plantag)
+          ? '/plantag/?tag=' + encodeURIComponent(plantag) : data.redirect || '/portal/');
       } else {
         showAlert(data.error || 'Something went wrong. Please try again.', 'error');
       }
