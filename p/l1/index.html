@@ -10,39 +10,89 @@
 <title>Lavender Living Portrait | CGM Garden Passport</title>
 <style>
 :root{color-scheme:light;--ink:#17342a;--muted:#486057;--paper:#f5f3ea;--card:#fffdf7;--line:#d6dece;--purple:#5a4380;--lilac:#efe8f7;--green:#215844}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:61rem;margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 3rem}.mast{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.15rem 0 1rem;font-weight:750}.status,.label{font-size:.74rem;letter-spacing:.075em;text-transform:uppercase;font-weight:800}.status{padding:.35rem .65rem;border-radius:2rem;background:var(--lilac);color:var(--purple);text-align:center}.hero{overflow:hidden;border-radius:1.3rem;background:#17342a;color:#fff;display:grid}.hero img{width:100%;height:clamp(14rem,55vw,25rem);object-fit:cover;display:block}.hero-copy{padding:1.15rem 1.45rem 1.3rem}.hero h1{font:400 clamp(3rem,9vw,5.6rem)/1 Georgia,serif;margin:.2rem 0 .45rem}.hero p{margin:.35rem 0;color:#e1eddf}.tag{font: .78rem ui-monospace,monospace;letter-spacing:.08em;color:#d4e2d1}.demo{background:var(--lilac);color:#432e68;padding:.7rem .9rem;border-radius:.7rem;margin:1rem 0}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:0}.facts div{border:1px solid var(--line);border-radius:.8rem;background:var(--card);padding:.65rem .75rem}.facts dt{color:var(--muted);font-size:.75rem;font-weight:700}.facts dd{margin:.24rem 0 0;font-weight:750;overflow-wrap:anywhere}.panel{margin-top:.95rem;border:1px solid var(--line);background:var(--card);border-radius:1.1rem;padding:clamp(.85rem,3vw,1.5rem)}h2{font:400 clamp(1.75rem,5vw,2.4rem)/1.1 Georgia,serif;margin:.22rem 0 .65rem}p{margin:.35rem 0 .7rem}.label,.muted{color:var(--muted)}.small{font-size:.86rem}.care{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:.5rem 0}.care div{background:#eff3e9;padding:.7rem .8rem;border-radius:.65rem}.care strong{display:block}a{color:var(--green);text-underline-offset:.2em}.lab{display:grid;gap:.95rem}@media(min-width:760px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.health{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:750}.health output{background:var(--lilac);color:var(--purple);border-radius:1rem;padding:.25rem .65rem;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--purple);min-height:44px;margin:.15rem 0 0}.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.65rem}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750}.chips{display:flex;flex-wrap:wrap;gap:.25rem .45rem;margin:.3rem 0 .65rem}.chips label{display:flex;align-items:center;gap:.25rem;min-height:44px;border:1px solid var(--line);padding:.25rem .53rem;border-radius:1.5rem;font-size:.88rem}.chips input{accent-color:var(--purple)}button,.jump{font:inherit;font-weight:750;cursor:pointer;padding:.55rem .85rem;min-height:44px;border-radius:.65rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}button.primary,.jump{background:var(--green);color:#fff;border-color:var(--green)}.jump{display:inline-flex;align-items:center;margin:.45rem 0 .15rem;text-decoration:none}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.notice{min-height:1.4rem;margin:.55rem 0 0}.trend{margin:.4rem 0 .65rem;padding:.65rem .7rem;border-radius:.7rem;background:#f2edf7}.trend p{margin:0}.chart{height:67px;margin-top:.35rem;display:flex;align-items:end;gap:.3rem}.bar{min-width:0;flex:1;max-width:2.4rem;background:#77599b;border-radius:.28rem .28rem 0 0}.bar:last-child{background:var(--green)}.history{overflow:auto;max-height:18rem;border-top:1px solid var(--line);padding:.18rem .3rem .25rem 0;scrollbar-color:#86749c #eee9f2}.history ol{padding:0;margin:0;list-style:none}.history li{padding:.55rem .22rem;border-bottom:1px solid var(--line)}.entry{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline}.rating{font-weight:800;color:var(--purple);white-space:nowrap}.issues{font-size:.88rem;color:var(--muted);margin:0}:focus-visible{outline:3px solid #8854b8;outline-offset:3px}footer{margin-top:1.2rem}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:61rem;margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 3rem}.mast{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.15rem 0 1rem;font-weight:750}.status,.label{font-size:.74rem;letter-spacing:.075em;text-transform:uppercase;font-weight:800}.status{padding:.35rem .65rem;border-radius:0;background:var(--lilac);color:var(--purple);text-align:center}.hero{overflow:hidden;border-radius:0;background:#17342a;color:#fff;display:grid}.hero img{width:100%;height:clamp(14rem,55vw,25rem);object-fit:cover;display:block}.hero-copy{padding:1.15rem 1.45rem 1.3rem}.hero h1{font:400 clamp(3rem,9vw,5.6rem)/1 Georgia,serif;margin:.2rem 0 .45rem}.hero p{margin:.35rem 0;color:#e1eddf}.tag{font: .78rem ui-monospace,monospace;letter-spacing:.08em;color:#d4e2d1}.demo{background:var(--lilac);color:#432e68;padding:.7rem .9rem;border-radius:0;margin:1rem 0}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:0}.facts div{border:1px solid var(--line);border-radius:0;background:var(--card);padding:.65rem .75rem}.facts dt{color:var(--muted);font-size:.75rem;font-weight:700}.facts dd{margin:.24rem 0 0;font-weight:750;overflow-wrap:anywhere}.panel{margin-top:.95rem;border:1px solid var(--line);background:var(--card);border-radius:0;padding:clamp(.85rem,3vw,1.5rem)}h2{font:400 clamp(1.75rem,5vw,2.4rem)/1.1 Georgia,serif;margin:.22rem 0 .65rem}p{margin:.35rem 0 .7rem}.label,.muted{color:var(--muted)}.small{font-size:.86rem}.care{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:.5rem 0}.care div{background:#eff3e9;padding:.7rem .8rem;border-radius:0}.care strong{display:block}a{color:var(--green);text-underline-offset:.2em}.lab{display:grid;gap:.95rem}@media(min-width:760px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.health{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:750}.health output{background:var(--lilac);color:var(--purple);border-radius:0;padding:.25rem .65rem;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--purple);min-height:44px;margin:.15rem 0 0}.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.65rem}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750}.chips{display:flex;flex-wrap:wrap;gap:.25rem .45rem;margin:.3rem 0 .65rem}.chips label{display:flex;align-items:center;gap:.25rem;min-height:44px;border:1px solid var(--line);padding:.25rem .53rem;border-radius:0;font-size:.88rem}.chips input{accent-color:var(--purple)}button,.jump{font:inherit;font-weight:750;cursor:pointer;padding:.55rem .85rem;min-height:44px;border-radius:0;border:1px solid var(--line);background:var(--card);color:var(--ink)}button.primary,.jump{background:var(--green);color:#fff;border-color:var(--green)}.jump{display:inline-flex;align-items:center;margin:.45rem 0 .15rem;text-decoration:none}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.notice{min-height:1.4rem;margin:.55rem 0 0}.trend{margin:.4rem 0 .65rem;padding:.65rem .7rem;border-radius:0;background:#f2edf7}.trend p{margin:0}.chart{height:67px;margin-top:.35rem;display:flex;align-items:end;gap:.3rem}.bar{min-width:0;flex:1;max-width:2.4rem;background:#77599b;border-radius:0}.bar:last-child{background:var(--green)}.history{overflow:auto;max-height:18rem;border-top:1px solid var(--line);padding:.18rem .3rem .25rem 0;scrollbar-color:#86749c #eee9f2}.history ol{padding:0;margin:0;list-style:none}.history li{padding:.55rem .22rem;border-bottom:1px solid var(--line)}.entry{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline}.rating{font-weight:800;color:var(--purple);white-space:nowrap}.issues{font-size:.88rem;color:var(--muted);margin:0}:focus-visible{outline:3px solid #8854b8;outline-offset:3px}footer{margin-top:1.2rem}
 
-:root{--accent:#c5a6de;--dust:#f1e9f5}.mast{letter-spacing:.015em}.hero{position:relative;min-height:clamp(23rem,65vw,39rem);display:flex;align-items:end;isolation:isolate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d241444 0%,transparent 32%,#101d14bb 72%,#142b21 100%)}.hero img{position:absolute;inset:0;z-index:-2;height:100%;object-position:center 45%}.hero-copy{width:100%;padding:clamp(1rem,5vw,2.7rem)}.hero h1{letter-spacing:-.05em}.hero .jump{background:#e2e8c9;color:#203b2e;border-color:#e2e8c9}.photo-credit{position:absolute;top:.8rem;right:.8rem;background:#182d25ed;color:white;border-radius:20px;padding:.3rem .6rem;font-size:.73rem}.passport-kicker{display:flex;gap:.45rem;align-items:center;margin-bottom:.65rem;color:#ede4fb;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750}.passport-kicker:before{content:"✦";color:var(--accent);font-size:1.04rem}
-.portrait{background:#192b28;color:#f8f6ef;border-color:#192b28}.portrait .label,.portrait .muted{color:#d5c9e6}.portrait h2{color:#fff}.scene{position:relative;aspect-ratio:1.8;min-height:9.5rem;overflow:hidden;border-radius:.9rem;isolation:isolate;margin:.8rem 0 .45rem;background:#314a42;--split:50%}.scene{touch-action:pan-y}.scene img{position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:cover;object-position:center}.portrait .credits a{color:inherit}.portrait .credits{font-size:.77rem;margin:.45rem 0 0}.scene .early{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.split{position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff;pointer-events:none}.split:after{content:"↔";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border-radius:100%;background:#fff;color:#2e3444;width:2.4rem;height:2.4rem;display:grid;place-items:center;font-weight:900}.scene-tag{position:absolute;bottom:.4rem;background:#172b24ec;padding:.18rem .45rem;border-radius:.3rem;font-size:.73rem}.scene-tag:first-of-type{left:.45rem}.scene-tag.right{right:.45rem}.compare-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem .8rem}.compare-bar label{font-weight:750}.compare-bar output{color:#e4d4f1;font-size:.85rem}.compare-bar input{grid-column:1/-1;accent-color:#d6bae9;touch-action:pan-y}.switch{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.switch button[aria-pressed=true]{background:#e9def5;color:#42275e;border-color:#a996ba}.section-hero{padding:.75rem .9rem;border-radius:.7rem;border:1px solid #d7dcca;background:#eef2e7}.section-hero strong{display:block;color:#234e3d}.season-flag{display:inline-block;color:#5a3877;background:#f1e7f7;border-radius:80px;padding:.13rem .5rem;font-size:.72rem;font-weight:780}.story-list{list-style:none;padding:0 0 0 .2rem;margin:.7rem 0 0}.story-list li{position:relative;border-left:2px solid #d9c9e5;padding:.1rem .7rem .75rem 1rem;margin:0 0 0 .34rem}.story-list li:before{content:"";width:.63rem;height:.63rem;background:#74508e;border:2px solid #fffdf7;border-radius:50%;position:absolute;left:-.44rem;top:.35rem}.story-list li:last-child{padding-bottom:.25rem}.story-list h3{margin:.12rem 0 .14rem;font-size:1rem}.story-list p{margin:0}.story-list time{font-weight:700;color:#476357}.story-pill{font-size:.72rem;font-weight:750;padding:.15rem .4rem;border-radius:.4rem;background:#f1e7f7;color:#583876}.story-pill.care-pill{background:#e7efe4;color:#235540}.story-pill.reference-pill{background:#f6ead3;color:#5e4720}.milestones{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}.milestones button{font-size:.9rem}.diary{margin-top:1rem}.diary summary{min-height:44px;display:list-item;padding:.6rem .45rem;cursor:pointer;font-weight:750;color:#254939}.diary summary::marker{color:#765792}.diary .lab{margin-top:.1rem}.diary .panel{margin-top:0}.fine{margin-bottom:0}
+:root{--accent:#c5a6de;--dust:#f1e9f5}.mast{letter-spacing:.015em}.hero{position:relative;min-height:clamp(23rem,65vw,39rem);display:flex;align-items:end;isolation:isolate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d241444 0%,transparent 32%,#101d14bb 72%,#142b21 100%)}.hero img{position:absolute;inset:0;z-index:-2;height:100%;object-position:center 45%}.hero-copy{width:100%;padding:clamp(1rem,5vw,2.7rem)}.hero h1{letter-spacing:-.05em}.hero .jump{background:#e2e8c9;color:#203b2e;border-color:#e2e8c9}.photo-credit{position:absolute;top:.8rem;right:.8rem;background:#182d25ed;color:white;border-radius:0;padding:.3rem .6rem;font-size:.73rem}.passport-kicker{display:flex;gap:.45rem;align-items:center;margin-bottom:.65rem;color:#ede4fb;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750}.passport-kicker:before{content:"✦";color:var(--accent);font-size:1.04rem}
+.portrait{background:#192b28;color:#f8f6ef;border-color:#192b28}.portrait .label,.portrait .muted{color:#d5c9e6}.portrait h2{color:#fff}.scene{position:relative;aspect-ratio:1.8;min-height:9.5rem;overflow:hidden;border-radius:0;isolation:isolate;margin:.8rem 0 .45rem;background:#314a42;--split:50%}.scene{touch-action:pan-y}.scene img{position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:cover;object-position:center}.portrait .credits a{color:inherit}.portrait .credits{font-size:.77rem;margin:.45rem 0 0}.scene .early{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.split{position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff;pointer-events:none}.split:after{content:"↔";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border-radius:0;background:#fff;color:#2e3444;width:2.4rem;height:2.4rem;display:grid;place-items:center;font-weight:900}.scene-tag{position:absolute;bottom:.4rem;background:#172b24ec;padding:.18rem .45rem;border-radius:0;font-size:.73rem}.scene-tag:first-of-type{left:.45rem}.scene-tag.right{right:.45rem}.compare-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem .8rem}.compare-bar label{font-weight:750}.compare-bar output{color:#e4d4f1;font-size:.85rem}.compare-bar input{grid-column:1/-1;accent-color:#d6bae9;touch-action:pan-y}.switch{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.switch button[aria-pressed=true]{background:#e9def5;color:#42275e;border-color:#a996ba}.section-hero{padding:.75rem .9rem;border-radius:0;border:1px solid #d7dcca;background:#eef2e7}.section-hero strong{display:block;color:#234e3d}.season-flag{display:inline-block;color:#5a3877;background:#f1e7f7;border-radius:0;padding:.13rem .5rem;font-size:.72rem;font-weight:780}.story-list{list-style:none;padding:0 0 0 .2rem;margin:.7rem 0 0}.story-list li{position:relative;border-left:2px solid #d9c9e5;padding:.1rem .7rem .75rem 1rem;margin:0 0 0 .34rem}.story-list li:before{content:"";width:.63rem;height:.63rem;background:#74508e;border:2px solid #fffdf7;border-radius:0;position:absolute;left:-.44rem;top:.35rem}.story-list li:last-child{padding-bottom:.25rem}.story-list h3{margin:.12rem 0 .14rem;font-size:1rem}.story-list p{margin:0}.story-list time{font-weight:700;color:#476357}.story-pill{font-size:.72rem;font-weight:750;padding:.15rem .4rem;border-radius:0;background:#f1e7f7;color:#583876}.story-pill.care-pill{background:#e7efe4;color:#235540}.story-pill.reference-pill{background:#f6ead3;color:#5e4720}.milestones{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}.milestones button{font-size:.9rem}.diary{margin-top:1rem}.diary summary{min-height:44px;display:list-item;padding:.6rem .45rem;cursor:pointer;font-weight:750;color:#254939}.diary summary::marker{color:#765792}.diary .lab{margin-top:.1rem}.diary .panel{margin-top:0}.fine{margin-bottom:0}
+</style>
+<style id="passport-editorial-v1">
+.passport-clean{max-width:58rem;--paper:#f6f5ef;--card:#fffefa;--ink:#162c22;--green:#22523e;--muted:#344e42;--line:#bfcbbf;font-family:Arial,Helvetica,sans-serif;font-size:1.125rem;line-height:1.55}
+body{background:#f6f5ef}
+.passport-clean :is(h1,h2,h3,h4,.bt-caption strong,.tag,.bt-ideas-head h3){font-family:inherit;font-weight:700;letter-spacing:normal}
+.passport-clean h1{font-size:clamp(2.55rem,6vw,4.4rem);line-height:1.02}
+.passport-clean h2{font-size:clamp(1.55rem,4vw,2.05rem);line-height:1.22}
+.passport-clean h3{font-size:1.22rem;line-height:1.3}
+.passport-clean .mast{padding:.35rem 0 .9rem;border-top:4px solid #22523e;align-items:baseline}
+.passport-clean :is(.label,.status,.tag,.small,.photo-credit,.facts dt,.scale,.issues){font-size:.95rem;letter-spacing:0;text-transform:none}
+.passport-clean .status{color:#314e40;background:transparent;padding:0}
+.passport-clean .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:#18392d}
+.passport-clean .hero::after{display:none}
+.passport-clean .hero img{position:static;width:100%;height:clamp(10.5rem,43vw,21rem);object-position:center 42%;z-index:auto}
+.passport-clean .hero-copy{padding:1.15rem clamp(1rem,4vw,2.1rem) 1.3rem}
+.passport-clean .photo-credit{right:0;top:0;padding:.2rem .5rem}
+.passport-clean .passport-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.passport-clean .hero .jump{background:#fcfaf3;color:#18392d;border:1px solid #fcfaf3;margin:0}
+.passport-clean .hero .secondary{background:transparent;color:#fff}
+.passport-clean .demo{background:transparent;padding:.45rem 0;margin:.25rem 0;color:#344e42}
+.passport-clean .facts{gap:0;border:1px solid var(--line);background:var(--card)}
+.passport-clean .facts div{border:0;padding:.5rem .62rem}
+.passport-clean .facts div+div{border-left:1px solid var(--line)}
+.passport-clean .facts dd{line-height:1.3;margin:.22rem 0}
+.passport-clean :is(.panel,.disclosure,.diary){margin-top:1.05rem}
+.passport-clean .disclosure{background:var(--card);border:1px solid var(--line)}
+.passport-clean :is(.disclosure,.diary)>summary{padding:.72rem .85rem;min-height:48px;cursor:pointer;color:#173d2e;font-weight:700}
+.passport-clean .diary>summary{border:1px solid var(--line);background:#fffefa;margin-bottom:.45rem}
+.passport-clean .disclosure>.panel{margin:0;border:0;border-top:1px solid var(--line)}
+.passport-clean .portrait{background:#fdfbf5;color:var(--ink);border-color:var(--line)}
+.passport-clean .portrait :is(h2,.label,.muted){color:var(--ink)}
+.passport-clean .compare-bar output{color:#27493a;font-size:.95rem}.passport-clean .scene-tag{color:#fff;font-size:.88rem}
+.passport-clean .credits{font-size:.85rem}
+.passport-clean :is(button,select,.jump,.chips label){min-height:48px}
+.passport-clean :is(.chips label,.bt-idea,.bt-ideas-filters label,.bt-row-title){font-size:.98rem}
+.passport-clean .bt-idea{flex-basis:11rem;line-height:1.38}.passport-clean .bt-idea img{height:5rem}
+.passport-clean :is(.bt-idea .bt-mini-badge,.bt-card-status,.wx-chip,.bt-range-label){font-size:.85rem}
+.passport-clean #border-clock .bt-months button{font-size:.84rem}
+.passport-clean .bt-why :is(p,a){color:#204532}
+.passport-clean .diary .history{max-height:11.5rem}
+.passport-clean :is([id],summary){scroll-margin-top:1rem}
+.passport-clean :focus-visible{outline:3px solid #9a5bc3;outline-offset:3px}
+@media(min-width:50rem){.passport-clean .hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.passport-clean .hero img{height:100%;min-height:15rem}.passport-clean .hero-copy{align-self:center}.passport-clean .photo-credit{right:auto;left:0}}
+@media(max-width:25rem){.passport-clean .facts dt{font-size:.83rem}.passport-clean .facts dd{font-size:.95rem}.passport-clean .passport-links a{padding:.5rem .65rem}.passport-clean .scene-tag{font-size:.78rem}.passport-clean .hero-copy{padding-top:.85rem}}
 </style>
 </head>
 <body>
-<main>
-<div class="mast"><span>CGM · Garden Passport</span><span class="status">Active client demo</span></div>
+<main class="passport-clean" id="passport-top">
+<div class="mast"><span>CGM · Garden Passport</span><span class="status">Sample garden</span></div>
 <header class="hero">
 <img src="../../images-ppt/a78848e0a320.webp" srcset="../../images-ppt/responsive/a78848e0a320-480w.webp 480w, ../../images-ppt/responsive/a78848e0a320-800w.webp 800w, ../../images-ppt/a78848e0a320.webp 1200w" sizes="(max-width: 980px) 100vw, 980px" alt="Lavender from the Chiltern Plant Library" width="800" height="600" fetchpriority="high">
-<span class="photo-credit">Plant Library reference photo</span><div class="hero-copy"><div class="passport-kicker">Garden specimen 001</div><div class="tag">CGM-LAV-001</div><h1>Lavender</h1><p>English lavender · <i>Lavandula angustifolia</i> ‘Hidcote’</p><a class="jump" href="#portrait-title">Explore the Living Portrait</a> <a class="jump bt-jump" href="#garden-weather">Today’s care</a> <a class="jump bt-jump" id="bt-jump" href="#border-clock" hidden>Explore the border</a></div>
+<span class="photo-credit">Plant Library photo</span><div class="hero-copy"><div class="tag">Plant tag CGM-LAV-001</div><h1>Lavender</h1><p>English lavender ‘Hidcote’</p><nav class="passport-links" aria-label="On this page"><a class="jump" href="#care-heading">Care guide</a><a class="jump secondary" href="#diary">Record a check-in</a></nav></div>
 </header>
-<p class="demo small"><strong>Demo with sample data.</strong> Check-ins stay in this browser tab. Nothing is uploaded or sent to CGM.</p>
+<p class="demo small"><strong>Demo:</strong> these are sample plant records. Check-ins aren’t sent to CGM.</p>
 <dl class="facts" aria-label="Sample plant record"><div><dt>Date planted</dt><dd><time datetime="2026-04-18">18 Apr 2026</time></dd></div><div><dt>Original pot</dt><dd>3 litres</dd></div><div><dt>Variety</dt><dd>‘Hidcote’</dd></div></dl>
-<section class="panel portrait" aria-labelledby="portrait-title"><div class="label">01 · The Living Portrait</div><h2 id="portrait-title">From nursery pot to border</h2><p class="muted small">Real reference photos of two different English lavender plants, not a record of this tagged plant.</p>
+<section class="panel" aria-labelledby="chapter-title"><div class="label">Seasonal advice</div><h2 id="chapter-title">What to do this season</h2>
+<div class="switch" aria-label="Plant record views"><button id="season-btn" type="button" aria-controls="season-view" aria-pressed="true">This season</button><button id="story-btn" type="button" aria-controls="story-view" aria-pressed="false">Plant history</button></div>
+<div id="season-view"><div class="section-hero"><span class="season-flag" id="season-label">Seasonal guidance</span><strong id="season-title">Keep the roots out of standing water</strong><p id="season-copy" class="small fine">Make sure excess water drains away. This is general lavender care, not a condition report.</p></div><p class="small"><strong>Latest recorded care:</strong> <span>24 August · Light trim after flowering (sample).</span></p><p id="season-health" class="small muted">Sample check-in: 8 / 10 on 5 Dec 2026.</p></div>
+<div id="story-view" hidden><p class="small muted">A sample timeline. Owner observations, CGM work and seasonal guidance are labelled separately.</p>
+<div class="milestones" aria-label="Add a demo milestone"><button type="button" data-milestone="First flowers">+ First flowers</button><button type="button" data-milestone="Pollinators spotted">+ Pollinators spotted</button><button type="button" data-milestone="New growth">+ New growth</button></div><p class="notice small" id="milestone-status" role="status"></p><ol id="story-list" class="story-list"></ol></div>
+</section>
+<section class="panel portrait" aria-labelledby="portrait-title"><div class="label">Plant growth</div><h2 id="portrait-title">From nursery pot to border</h2><p class="muted small">Reference photos of two different lavender plants.</p>
 <div id="scene" class="scene"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Lavandula-angustifolia-flowering.JPG" width="600" height="432" alt="Established English lavender with a dense display of purple flower spikes" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="early" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Starr_080117-1591_Lavandula_angustifolia.jpg/960px-Starr_080117-1591_Lavandula_angustifolia.jpg" width="960" height="720" alt="Small English lavender plant in a square nursery pot" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="split" aria-hidden="true"></span><span class="scene-tag" style="left:.45rem">Planting day</span><span class="scene-tag right">First summer</span></div>
-<div class="compare-bar"><label for="compare">Swipe to compare</label><output id="compare-output" for="compare">Half and half</output><input type="range" min="0" max="100" value="50" id="compare" aria-label="Compare planting day and first summer"></div>
+<div class="compare-bar"><label for="compare">Compare the photos</label><output id="compare-output" for="compare">Half and half</output><input type="range" min="0" max="100" value="50" id="compare" aria-label="Compare planting day and first summer"></div>
 <p class="credits muted">Photos (cropped to fit): <a href="https://commons.wikimedia.org/wiki/File:Starr_080117-1591_Lavandula_angustifolia.jpg">Forest &amp; Kim Starr</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Lavandula-angustifolia-flowering.JPG">Sten Porse</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
-<p class="small muted fine">A live portrait would use two dated photos of the same plant, when available.</p></section>
+</section>
 <style>
 .bt-jump{margin-left:.35rem}.bt-jump[hidden]{display:none}
 #border-clock{background:#1b352d;color:#f7f8e9;position:relative;overflow:hidden}
 #border-clock .label,#border-clock .bt-muted{color:#d2dfcc}
-#border-clock .bt-tag{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;background:#dce6c3;color:#233f31;border-radius:20px;padding:.2rem .55rem;margin:0 .2rem .2rem 0}
+#border-clock .bt-tag{display:inline-block;font-size:.73rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;background:#dce6c3;color:#233f31;border-radius:0;padding:.2rem .55rem;margin:0 .2rem .2rem 0}
 #border-clock h2{color:#fff;margin-top:.35rem}
 .bt-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
 #border-clock button{min-height:44px;background:#2c493e;color:#fff;border-color:#587266}
 #border-clock button[aria-pressed=true]{background:#e2ebcc;color:#1b382b;border-color:#e2ebcc}
 .bt-roster{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 .35rem}
-#border-clock .bt-roster button{flex:1 1 8rem;text-align:left;display:grid;grid-template-columns:1.55rem 1fr;column-gap:.45rem;align-items:start;padding:.57rem .55rem;border-radius:.72rem}
-#border-clock .bt-card-mark{display:grid;place-items:center;min-height:1.4rem;background:#476456;color:#f5efd6;border-radius:.45rem;font-weight:800}
+#border-clock .bt-roster button{flex:1 1 8rem;text-align:left;display:grid;grid-template-columns:1.55rem 1fr;column-gap:.45rem;align-items:start;padding:.57rem .55rem;border-radius:0}
+#border-clock .bt-card-mark{display:grid;place-items:center;min-height:1.4rem;background:#476456;color:#f5efd6;border-radius:0;font-weight:800}
 #border-clock .bt-card-bloom .bt-card-mark{background:#d6bae9;color:#34213d}
 #border-clock .bt-card-proposed{border-style:dashed}
 #border-clock .bt-card-status{display:block;font-size:.73rem;font-weight:550;line-height:1.3}
@@ -51,13 +101,13 @@
 #border-clock .bt-months button{padding:.25rem .02rem;font-size:clamp(.65rem,2.4vw,.86rem);min-width:0}
 .bt-row{display:grid;grid-template-columns:minmax(5.5rem,25%) 1fr;gap:.45rem;align-items:center;margin:.3rem 0}
 .bt-row-title{font-size:.77rem;line-height:1.15}
-.bt-timing{background:#263f35;border-radius:.3rem;padding:.17rem}
-.bt-cell{height:.73rem;border-radius:.19rem;background:#3e5a4b}
+.bt-timing{background:#263f35;border-radius:0;padding:.17rem}
+.bt-cell{height:.73rem;border-radius:0;background:#3e5a4b}
 .bt-cell.on{background:#c6a9dd}.bt-cell.partial{background:repeating-linear-gradient(130deg,#c6a9dd 0 3px,#705e83 3px 6px)}
 .bt-cell.now{outline:1px solid #eff6da}.bt-cell.candidate{border:1px dashed #e1efb5;background:transparent}.bt-cell.candidate.on{background:#b4cf91;color:#172d22}.bt-cell.candidate.partial{background:repeating-linear-gradient(130deg,#b4cf91 0 3px,#374f3d 3px 6px)}
 .bt-caption{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.75rem 0 .3rem}
 .bt-caption strong{font-family:Georgia,serif;font-size:1.3rem}
-.bt-why{background:#eff1e3;color:#20382c;border-radius:.75rem;padding:.73rem .85rem;margin:.7rem 0 0}
+.bt-why{background:#eff1e3;color:#20382c;border-radius:0;padding:.73rem .85rem;margin:.7rem 0 0}
 .bt-why a{color:#225440}
 .bt-plant-buttons{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.7rem}
 #border-clock .bt-plant-buttons button{font-size:.83rem;padding:.2rem .54rem}
@@ -67,9 +117,9 @@
 </style>
 <style>
 .wx{background:#e8efe7;border-color:#cddacf}.wx-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.wx-toolbar button[aria-pressed=true]{background:#215844;color:white;border-color:#215844}
-.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}.wx-card{border:1px solid #d2dfd1;background:#fffdf7;border-radius:.75rem;padding:.7rem .8rem}.wx-card h3{margin:.19rem 0;font-size:1.04rem}.wx-card p{margin:.25rem 0}.wx-chip{display:inline-block;background:#e8efe6;border-radius:20px;padding:.13rem .5rem;font-size:.73rem;font-weight:760;color:#254937}.wx-example{display:grid;gap:.4rem;margin:.6rem 0}.wx-example select{max-width:100%;font:inherit;padding:.45rem .6rem;border-radius:.5rem;border:1px solid #8a9b8b;background:#fff;color:#203e31;min-height:44px}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}.wx-card{border:1px solid #d2dfd1;background:#fffdf7;border-radius:0;padding:.7rem .8rem}.wx-card h3{margin:.19rem 0;font-size:1.04rem}.wx-card p{margin:.25rem 0}.wx-chip{display:inline-block;background:#e8efe6;border-radius:0;padding:.13rem .5rem;font-size:.73rem;font-weight:760;color:#254937}.wx-example{display:grid;gap:.4rem;margin:.6rem 0}.wx-example select{max-width:100%;font:inherit;padding:.45rem .6rem;border-radius:0;border:1px solid #8a9b8b;background:#fff;color:#203e31;min-height:44px}
 </style>
-<section class="panel wx" id="garden-weather" aria-labelledby="wx-title"><div class="label">Weather-aware care · Pilot</div><h2 id="wx-title">Today in this garden</h2>
+<details class="disclosure" id="weather-details"><summary>Local rain and watering</summary><section class="panel wx" id="garden-weather" aria-labelledby="wx-title"><div class="label">Weather-aware care · Pilot</div><h2 id="wx-title">Today in this garden</h2>
 <p class="small muted">Amersham example. Town-level weather only. This page does not use your location or send reminders.</p>
 <div class="wx-toolbar"><button type="button" id="wx-live-tab" aria-pressed="true" aria-controls="wx-live">Local rainfall</button><button type="button" id="wx-demo-tab" aria-pressed="false" aria-controls="wx-demo">Try example weather</button></div>
 <div id="wx-demo" hidden><label class="wx-example" for="wx-example"><strong>Example conditions, not today’s forecast</strong><select id="wx-example"><option value="rain">Wet day · 12 mm of rain</option><option value="dry">Dry day · 0 mm of rain</option><option value="frost">Frost example · −1°C overnight</option><option value="stale">Weather feed out of date</option></select></label></div>
@@ -80,7 +130,7 @@
 </div>
 <p class="small muted" id="wx-time">Waiting for the gauge.</p><button type="button" id="wx-retry" hidden>Retry rainfall check</button>
 <p class="small"><a href="https://environment.data.gov.uk/flood-monitoring/doc/rainfall">This uses Environment Agency rainfall data from the real-time data API (Beta)</a> · <a href="https://www.rhs.org.uk/plants/types/ferns/tree-ferns/growing-guide">RHS tree fern care</a></p>
-</section>
+</section></details>
 <script>
 (() => {
  'use strict';
@@ -168,14 +218,14 @@
 })();
 </script>
 <style>
-.bt-ideas-panel{margin:1rem 0 .15rem;border-top:1px solid #6d8274;padding-top:.8rem}.bt-ideas-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}.bt-ideas-head h3{margin:.3rem 0;font:400 clamp(1.3rem,4vw,1.8rem) Georgia,serif}.bt-ideas-nav{display:flex;gap:.25rem}.bt-ideas-nav button{min-width:44px}.bt-ideas-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.55rem 0}.bt-ideas-filters label{font-size:.78rem;font-weight:750}.bt-ideas-filters select{width:100%;min-height:44px;border-radius:.52rem;padding:.3rem .35rem;background:#fffdf7;color:#17342a;font:inherit;border:1px solid #90a197}.bt-idea-row{display:flex;gap:.48rem;overflow:auto;scroll-snap-type:x mandatory;margin:.45rem 0 .25rem;padding:.25rem .13rem .65rem;scrollbar-color:#ae99bd #3d584a;overscroll-behavior-inline:contain}.bt-idea{flex:0 0 9.25rem;min-width:0;scroll-snap-align:start;border:1px solid #779281;background:#e9eee0;color:#18382d;border-radius:.65rem;padding:.43rem;font-size:.77rem;line-height:1.28}.bt-idea img{display:block;width:100%;height:4.3rem;object-fit:cover;border-radius:.35rem;background:#d0dbcc}.bt-idea a{color:#17462f;display:block;font-weight:750}.bt-idea a span{display:block;margin-top:.3rem;min-height:2.1em}.bt-idea p{margin:.3rem 0}.bt-idea .bt-mini-badge{display:inline-block;background:#d3e2b8;color:#253e25;border-radius:.3rem;padding:.13rem .27rem;font-size:.68rem;font-weight:750}.bt-idea .maybe{background:#eedcc0;color:#563822}.bt-idea .browse{background:#e3d7ec;color:#583975}
+.bt-ideas-panel{margin:1rem 0 .15rem;border-top:1px solid #6d8274;padding-top:.8rem}.bt-ideas-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}.bt-ideas-head h3{margin:.3rem 0;font:400 clamp(1.3rem,4vw,1.8rem) Georgia,serif}.bt-ideas-nav{display:flex;gap:.25rem}.bt-ideas-nav button{min-width:44px}.bt-ideas-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.55rem 0}.bt-ideas-filters label{font-size:.78rem;font-weight:750}.bt-ideas-filters select{width:100%;min-height:44px;border-radius:0;padding:.3rem .35rem;background:#fffdf7;color:#17342a;font:inherit;border:1px solid #90a197}.bt-idea-row{display:flex;gap:.48rem;overflow:auto;scroll-snap-type:x mandatory;margin:.45rem 0 .25rem;padding:.25rem .13rem .65rem;scrollbar-color:#ae99bd #3d584a;overscroll-behavior-inline:contain}.bt-idea{flex:0 0 9.25rem;min-width:0;scroll-snap-align:start;border:1px solid #779281;background:#e9eee0;color:#18382d;border-radius:0;padding:.43rem;font-size:.77rem;line-height:1.28}.bt-idea img{display:block;width:100%;height:4.3rem;object-fit:cover;border-radius:0;background:#d0dbcc}.bt-idea a{color:#17462f;display:block;font-weight:750}.bt-idea a span{display:block;margin-top:.3rem;min-height:2.1em}.bt-idea p{margin:.3rem 0}.bt-idea .bt-mini-badge{display:inline-block;background:#d3e2b8;color:#253e25;border-radius:0;padding:.13rem .27rem;font-size:.68rem;font-weight:750}.bt-idea .maybe{background:#eedcc0;color:#563822}.bt-idea .browse{background:#e3d7ec;color:#583975}
 </style>
-<section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
+<details class="disclosure" id="border-details" hidden><summary>Border planner and plant ideas</summary><section hidden class="panel" id="border-clock" data-tag-id="CGM-LAV-001" aria-labelledby="bt-heading">
 <div class="label">Plant Library · Border study</div><h2 id="bt-heading">Border Time Machine</h2>
-<p class="bt-muted small">See what’s in the bed and what may flower together. Cards are alphabetical, not a planting layout.</p>
+<p class="bt-muted small">See what typically flowers each month in this sample bed.</p>
 <p class="bt-muted small" id="bt-evidence"></p><div id="bt-context" aria-label="Bed conditions"></div>
 <div class="bt-toolbar" aria-label="Sample border views"><button id="bt-planted" type="button" aria-pressed="true">What’s planted</button><button id="bt-whatif" type="button" aria-pressed="false">What if we add catmint?</button></div>
-<figure id="bt-photo" hidden><img alt="" style="width:100%;height:auto;border-radius:.9rem"><figcaption class="bt-muted small"></figcaption></figure><div class="bt-roster" id="bt-plant-buttons" aria-label="Plants in this bed, alphabetical"></div>
+<figure id="bt-photo" hidden><img alt="" style="width:100%;height:auto;border-radius:0"><figcaption class="bt-muted small"></figcaption></figure><div class="bt-roster" id="bt-plant-buttons" aria-label="Plants in this bed, alphabetical"></div>
 <label class="bt-range-label" for="bt-range">Move through the growing season</label><input id="bt-range" type="range" min="0" max="6" step="1" value="3">
 <div class="bt-months" id="bt-months" aria-label="Choose a month"></div>
 <div class="bt-caption"><strong id="bt-month-name">July</strong><span class="bt-muted small">Typical windows, not observed bloom dates</span></div>
@@ -192,7 +242,7 @@
 <small id="bt-idea-count" class="bt-muted" role="status"></small><div id="bt-idea-row" class="bt-idea-row" role="region" aria-label="Plant Library photo ideas" tabindex="0"></div>
 <small class="bt-muted">Photos are from the Chiltern Plant Library. Colour and height may vary by variety. This public demo does not send requests.</small></section>
 <noscript><p>Enable JavaScript to compare months. The main lavender care guide remains available below.</p></noscript>
-</section>
+</section></details>
 <script>
 (async () => {
 'use strict';
@@ -280,23 +330,28 @@ function render() {
  card.replaceChildren(make('strong',plant.name+(chosen===candidate?' · Proposed addition':' · Why it’s here')),make('p',plant.fit,'small'),make('p',plant.when,'small'),a);
 }
 render();
-section.hidden=false;id('bt-jump').hidden=false;
+section.hidden=false;
+const disclosure = id('border-details');
+disclosure.hidden = false;
+function revealBorder(){
+  if(!/^#bt-|^#border-clock$|^#bt-heading$/.test(location.hash))return;
+  disclosure.open=true;
+  const target=id(location.hash.slice(1));
+  if(target)requestAnimationFrame(()=>target.scrollIntoView());
+}
+revealBorder();
+window.addEventListener('hashchange',revealBorder);
 })();
 </script>
-<section class="panel" aria-labelledby="chapter-title"><div class="label">02 · The plant record</div><h2 id="chapter-title">A garden through the seasons</h2>
-<div class="switch" aria-label="Plant record views"><button id="season-btn" type="button" aria-controls="season-view" aria-pressed="true">This season</button><button id="story-btn" type="button" aria-controls="story-view" aria-pressed="false">Its story</button></div>
-<div id="season-view"><div class="section-hero"><span class="season-flag" id="season-label">Seasonal guidance</span><strong id="season-title">Keep the roots out of standing water</strong><p id="season-copy" class="small fine">Make sure excess water drains away. This is general lavender care, not a condition report.</p></div><p class="small"><strong>Latest recorded care:</strong> <span>24 August · Light trim after flowering (sample).</span></p><p id="season-health" class="small muted">Sample check-in: 8 / 10 on 5 Dec 2026.</p></div>
-<div id="story-view" hidden><p class="small muted">A sample timeline. Owner observations, CGM work and seasonal guidance are labelled separately.</p>
-<div class="milestones" aria-label="Add a demo milestone"><button type="button" data-milestone="First flowers">+ First flowers</button><button type="button" data-milestone="Pollinators spotted">+ Pollinators spotted</button><button type="button" data-milestone="New growth">+ New growth</button></div><p class="notice small" id="milestone-status" role="status"></p><ol id="story-list" class="story-list"></ol></div>
-</section>
-<details class="diary" id="diary" open><summary>03 · Log an observation and view the health diary</summary><div class="lab">
+
+<details class="diary" id="diary" open><summary>03 · Plant check-in and history</summary><div class="lab">
 <section class="panel" id="check-in" aria-labelledby="check-heading"><div class="label">Observation</div><h2 id="check-heading">How’s it looking?</h2>
 <form id="check-form">
 <div class="health"><label for="health">Overall health</label><output id="score" for="health">7 / 10</output></div>
 <input id="health" type="range" name="health" min="1" max="10" value="7" aria-describedby="score-scale"><div class="scale" id="score-scale"><span>1 · Struggling</span><span>10 · Thriving</span></div>
 <fieldset><legend>Notice anything unusual?</legend><div class="chips">
 <label><input type="checkbox" name="symptom" value="Wilting">Wilting</label><label><input type="checkbox" name="symptom" value="Yellow leaves">Yellow leaves</label><label><input type="checkbox" name="symptom" value="Leaf spots">Leaf spots</label><label><input type="checkbox" name="symptom" value="Pests">Pests</label><label><input type="checkbox" name="symptom" value="Possible disease">Possible disease</label>
-</div></fieldset><p class="small muted">Choose what you see. You don’t need to diagnose it.</p>
+</div></fieldset><p class="small muted">Tick anything you noticed.</p>
 <div class="actions"><button class="primary" type="submit" disabled>Save check-in</button><button type="button" id="demo-reset" disabled>Reset demo</button></div>
 <p role="status" class="notice small muted" id="feedback"></p>
 <noscript><p>Enable JavaScript to try the demo check-in. The care guide is still available below.</p></noscript>
@@ -307,11 +362,15 @@ section.hidden=false;id('bt-jump').hidden=false;
 <div class="history" tabindex="0" role="region" aria-label="Scrollable lavender check-in history"><ol id="entries"></ol></div>
 </section>
 </div></details>
-<section class="panel" aria-labelledby="care-heading"><div class="label">Care recommendations</div><h2 id="care-heading">Keep it sunny and free-draining</h2>
+<section class="panel" aria-labelledby="care-heading"><div class="label">Care recommendations</div><h2 id="care-heading">Lavender care guide</h2>
 <div class="care"><div><strong>Sun &amp; position</strong>Choose full sun and soil or compost that drains freely.</div><div><strong>Watering</strong>Water during dry spells while it establishes. Check pots more often in summer and don’t let them sit in water.</div><div><strong>Pruning</strong>Trim after flowering in late summer. Leave green growth and avoid cutting into old, bare wood.</div></div>
 <p class="small"><a href="../../plants/lavender.html">Chiltern Plant Library profile</a> · <a href="https://www.rhs.org.uk/plants/lavender/growing-guide">RHS lavender care</a></p></section>
 <footer class="small muted">CGM Garden Passport · Prototype. No live account, client data or alerts.</footer>
 </main>
+<script>
+function openWeatherAnchor(){if(location.hash==="#garden-weather"||location.hash==="#wx-title"){document.getElementById("weather-details").open=true;requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());}}
+openWeatherAnchor();window.addEventListener("hashchange",openWeatherAnchor);
+</script>
 <script>
 (() => {
 'use strict';
