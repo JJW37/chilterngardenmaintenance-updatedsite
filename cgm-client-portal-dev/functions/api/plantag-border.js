@@ -12,6 +12,244 @@ const catalog={
  nepeta:{name:'Catmint',typical:slots(3,7),possible:[10,11],path:'nepeta',light:['sun','partial'],drainage:['free'],fit:'Suits well-drained beds. A September repeat flush is possible, not assured.'},
  salvia:{name:'Perennial salvia',typical:slots(4,11),possible:[],path:'salvia',light:['sun'],drainage:['free'],fit:'Adds flowers into September in a sunny, well-drained bed.'},
 };
+const photos={
+  "verbena-bonariensis": {
+    "colors": [
+      "purple"
+    ],
+    "height": "120–180 cm",
+    "maxCm": 180,
+    "bloom": "Aug–Oct",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/16a92f64580f-480w.webp",
+    "path": "verbena-bonariensis"
+  },
+  "salvia": {
+    "colors": [
+      "purple",
+      "blue"
+    ],
+    "height": "50–80 cm",
+    "maxCm": 80,
+    "bloom": "Jun–Sep",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/9bc1dd07cd6c-480w.webp",
+    "path": "salvia"
+  },
+  "nepeta": {
+    "colors": [
+      "purple",
+      "blue"
+    ],
+    "height": "40–60 cm",
+    "maxCm": 60,
+    "bloom": "Late May–Jul; possible Sep repeat",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7833d08c494b-480w.webp",
+    "path": "nepeta"
+  },
+  "echinacea": {
+    "name": "Echinacea",
+    "typical": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "possible": [],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "July to September flowering and a sunny, free-draining position.",
+    "colors": [
+      "pink",
+      "purple"
+    ],
+    "height": "60–120 cm",
+    "maxCm": 120,
+    "bloom": "Jul–Sep",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/22cd5432125b-480w.webp",
+    "path": "echinacea"
+  },
+  "rudbeckia": {
+    "name": "Rudbeckia",
+    "typical": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "possible": [],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "Yellow daisies through the late-summer to autumn gap.",
+    "colors": [
+      "yellow"
+    ],
+    "height": "60–100 cm",
+    "maxCm": 100,
+    "bloom": "Aug–Oct",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/e929288d43b4-480w.webp",
+    "path": "rudbeckia"
+  },
+  "dahlia": {
+    "name": "Dahlia",
+    "typical": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "possible": [
+      12,
+      13
+    ],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "Flowering peaks in September. Later colour depends on frost, and winter protection may be needed.",
+    "colors": [
+      "pink",
+      "red",
+      "orange",
+      "yellow",
+      "white",
+      "purple"
+    ],
+    "height": "40–150 cm by variety",
+    "maxCm": 150,
+    "bloom": "Jul–Oct, up to frost",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/1f1c201e21db-480w.webp",
+    "path": "dahlia"
+  },
+  "thyme": {
+    "name": "Thyme",
+    "typical": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "possible": [],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "Low growing and an early summer flower; it won’t fill a September gap.",
+    "colors": [
+      "pink"
+    ],
+    "height": "20–30 cm",
+    "maxCm": 30,
+    "bloom": "Jun–Jul",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/2d7c3dbb46ba-480w.webp",
+    "path": "thyme"
+  },
+  "oregano": {
+    "name": "Oregano",
+    "typical": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "possible": [],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "A low-growing sun lover with pink summer flowers into September.",
+    "colors": [
+      "pink"
+    ],
+    "height": "30–60 cm",
+    "maxCm": 60,
+    "bloom": "Jul–Sep",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/773682be84d2-480w.webp",
+    "path": "oregano"
+  },
+  "agapanthus": {
+    "name": "Agapanthus",
+    "typical": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "possible": [],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "Summer to early autumn flowers; select a hardy variety and check winter exposure.",
+    "colors": [
+      "blue",
+      "white"
+    ],
+    "height": "60–100 cm",
+    "maxCm": 100,
+    "bloom": "Jul–Sep",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/55d3c52d51fd-480w.webp",
+    "path": "agapanthus"
+  },
+  "roses": {
+    "name": "Repeat-flowering rose",
+    "typical": [],
+    "possible": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "light": [
+      "sun"
+    ],
+    "drainage": [
+      "free"
+    ],
+    "fit": "September colour depends on choosing a repeat-flowering variety; check its mature size before planting.",
+    "colors": [
+      "pink",
+      "red",
+      "yellow",
+      "white",
+      "orange"
+    ],
+    "height": "60–300 cm by type",
+    "maxCm": 300,
+    "bloom": "Jun–Sep, repeat varieties only",
+    "photo": "https://jjw37.github.io/chilterngardenmaintenance-updatedsite/images-ppt/responsive/7f2fb4df23a9-480w.webp",
+    "path": "roses"
+  }
+};
+for(const [id,entry] of Object.entries(photos)) catalog[id]={...catalog[id],...entry};
 // Used only while this isolated dummy preview has no dedicated KV binding.
 const demo={
  'CGM-LAV-001':{key:'amersham-demo-sunny',gardenId:91,title:'Amersham sunny border',light:'sun',drainage:'free',plants:['lavender','alliums','rosemary']},
@@ -26,11 +264,15 @@ export function planBed(bed,gap){
  const gapSlots=season.filter(x=>x.count===0).map(x=>x.i);
  const peakMonths=MONTHS.map((label,i)=>({label,score:season[2*i].count+season[2*i+1].count})).sort((a,b)=>b.score-a.score);
  const validFocus=gapSlots.includes(gap)?gap:gapSlots.includes(11)?11:gapSlots.find(i=>i>=8)??gapSlots[0]??null;
- const suggestions=validFocus===null?[]:Object.entries(catalog).filter(([key,p])=>!keys.includes(key)&&p.light.includes(bed.light)&&p.drainage.includes(bed.drainage))
-  .map(([id,p])=>({id,name:p.name,profile:LIB+p.path+'.html',reason:p.fit,fill:p.typical.filter(i=>gapSlots.includes(i)),possible:p.possible.includes(validFocus),target:validFocus}))
-  .filter(p=>p.fill.includes(validFocus)||p.possible)
-  .sort((a,b)=>Number(a.possible)-Number(b.possible)||b.fill.length-a.fill.length).slice(0,3);
- return {items,season,gaps:gapSlots,focus:validFocus,suggestions,peak:peakMonths[0].score?peakMonths[0].label:null,unknownCount:items.length-data.length};
+ const cards=Object.entries(catalog)
+  .filter(([key,p])=>p.photo&&!keys.includes(key)&&p.light.includes(bed.light)&&p.drainage.includes(bed.drainage))
+  .map(([id,p])=>{
+    const match=validFocus!==null&&!keys.includes(id)?p.typical.includes(validFocus)?'typical':p.possible.includes(validFocus)?'possible':'browse':'browse';
+    return {id,name:p.name,profile:LIB+p.path+'.html',photo:p.photo,colors:p.colors,height:p.height,maxCm:p.maxCm,bloom:p.bloom,reason:p.fit,match,target:validFocus,coverage:p.typical.filter(i=>gapSlots.includes(i)).length};
+  })
+  .sort((a,b)=>({typical:0,possible:1,browse:2}[a.match]-{typical:0,possible:1,browse:2}[b.match])||b.coverage-a.coverage);
+ const suggestions=cards.filter(x=>x.match!=='browse');
+ return {items,season,gaps:gapSlots,focus:validFocus,suggestions,cards,peak:peakMonths[0].score?peakMonths[0].label:null,unknownCount:items.length-data.length};
 }
 const json=(status,x)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
 const fail=(status,error)=>json(status,{ok:false,error});
